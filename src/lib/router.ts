@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
-export type Page = 'home' | 'days' | 'bookings' | 'todos' | 'map' | 'money' | 'run' | 'food'
+export type Page = 'home' | 'days' | 'bookings' | 'todos' | 'map' | 'money' | 'run' | 'food' | 'tips'
 
-const PAGES: Page[] = ['home', 'days', 'bookings', 'todos', 'map', 'money', 'run', 'food']
+const PAGES: Page[] = ['home', 'days', 'bookings', 'todos', 'map', 'money', 'run', 'food', 'tips']
 
 export interface Route {
   page: Page

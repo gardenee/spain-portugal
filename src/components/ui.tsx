@@ -104,10 +104,11 @@ export function PageTitle({ children, right }: { children: ReactNode; right?: Re
   )
 }
 
-export function ListTabs({ current, right }: { current: 'todos' | 'food'; right?: ReactNode }) {
+export function ListTabs({ current, right }: { current: 'todos' | 'food' | 'tips'; right?: ReactNode }) {
   const tabs = [
     { page: 'todos', label: '할 일' },
     { page: 'food', label: '음식' },
+    { page: 'tips', label: '팁' },
   ] as const
   return (
     <div className="mx-1 mt-1 mb-3 flex items-center justify-between gap-3">

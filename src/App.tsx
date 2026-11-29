@@ -1,4 +1,4 @@
-import { CalendarDays, Footprints, House, ListChecks, Map, ReceiptText, Utensils, Wallet, type LucideIcon } from 'lucide-react'
+import { CalendarDays, Footprints, House, ListChecks, Map, Lightbulb, ReceiptText, Utensils, Wallet, type LucideIcon } from 'lucide-react'
 import { lazy, Suspense, useEffect } from 'react'
 import { cx } from './components/meta'
 import { href, useRoute, type Page } from './lib/router'
@@ -15,6 +15,7 @@ const Todos = lazy(() => import('./pages/Todos').then((m) => ({ default: m.Todos
 const Money = lazy(() => import('./pages/Money').then((m) => ({ default: m.Money })))
 const Run = lazy(() => import('./pages/Run').then((m) => ({ default: m.Run })))
 const Food = lazy(() => import('./pages/Food').then((m) => ({ default: m.Food })))
+const Tips = lazy(() => import('./pages/Tips').then((m) => ({ default: m.Tips })))
 
 const TABS: { page: Page; label: string; icon: LucideIcon }[] = [
   { page: 'home', label: '홈', icon: House },
@@ -46,7 +47,7 @@ function Sidebar({ page }: { page: Page }) {
         <br />
         Portugal
       </a>
-      {[...TABS, { page: 'run' as Page, label: '러닝', icon: Footprints }, { page: 'food' as Page, label: '음식', icon: Utensils }].map(({ page: p, label, icon: Icon }) => (
+      {[...TABS, { page: 'run' as Page, label: '러닝', icon: Footprints }, { page: 'food' as Page, label: '음식', icon: Utensils }, { page: 'tips' as Page, label: '팁', icon: Lightbulb }].map(({ page: p, label, icon: Icon }) => (
         <a key={p} href={href(p)} className={cx('flex h-11 items-center gap-3 rounded-[12px] px-3 text-[15px] font-semibold', p === page ? 'bg-surface text-ink shadow-1' : 'text-ink-2')}>
           <Icon className="size-5" />
           {label}
@@ -65,8 +66,8 @@ function TabBar({ page }: { page: Page }) {
   return (
     <nav className="fixed inset-x-4 bottom-[max(10px,env(safe-area-inset-bottom))] z-[1000] flex justify-around rounded-[24px] bg-white px-1.5 py-2.5 shadow-2 lg:hidden">
       {TABS.map(({ page: p, label, icon: Icon }) => (
-        <a key={p} href={href(p)} className={cx('flex flex-1 flex-col items-center gap-1 text-[11px] font-semibold', p === (page === 'run' ? 'map' : page === 'food' ? 'todos' : page) ? 'text-ink' : 'text-muted')}>
-          <Icon className="size-[22px]" strokeWidth={p === (page === 'run' ? 'map' : page === 'food' ? 'todos' : page) ? 2.3 : 1.9} />
+        <a key={p} href={href(p)} className={cx('flex flex-1 flex-col items-center gap-1 text-[11px] font-semibold', p === (page === 'run' ? 'map' : (page === 'food' || page === 'tips') ? 'todos' : page) ? 'text-ink' : 'text-muted')}>
+          <Icon className="size-[22px]" strokeWidth={p === (page === 'run' ? 'map' : (page === 'food' || page === 'tips') ? 'todos' : page) ? 2.3 : 1.9} />
           {label}
         </a>
       ))}
@@ -98,6 +99,7 @@ export default function App() {
           {page === 'money' && <Money />}
           {page === 'run' && <Run key={param} param={param} />}
           {page === 'food' && <Food param={param} />}
+          {page === 'tips' && <Tips />}
         </main>
         )}
       </Suspense>
