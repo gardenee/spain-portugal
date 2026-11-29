@@ -1,5 +1,7 @@
 # Spain & Portugal
 
+[![CI](https://github.com/gardenee/spain-portugal/actions/workflows/ci.yml/badge.svg)](https://github.com/gardenee/spain-portugal/actions/workflows/ci.yml)
+
 스페인, 포르투갈 신혼여행에서 쓰는 여행 허브 웹앱이에요. 예약, 일정, 할 일, 지도, 가계부, 러닝 코스, 음식을 한곳에서 보고, 둘이 같은 내용을 함께 고쳐요. 폰에 설치해서 오프라인으로도 써요.
 
 ## 실행
