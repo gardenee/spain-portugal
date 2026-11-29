@@ -1,0 +1,214 @@
+{
+ "bcn-sagrada": {
+  "kind": "성당",
+  "note": "오전에 가면 동쪽 스테인드글라스 빛이 예뻐요",
+  "closed": "연중무휴",
+  "price": "입장 26유로부터",
+  "reserve": true
+ },
+ "bcn-guell": {
+  "kind": "공원",
+  "note": "모자이크 광장은 입장 시간대가 정해져 있어요",
+  "closed": "연중무휴",
+  "price": "입장 18유로",
+  "reserve": true
+ },
+ "bcn-batllo": {
+  "kind": "건축물",
+  "note": "밤에 보는 용 비늘 지붕 외관이 멋져요",
+  "closed": "연중무휴",
+  "price": "입장 35유로부터",
+  "reserve": true
+ },
+ "bcn-pedrera": {
+  "kind": "건축물",
+  "note": "굴뚝 병사들이 서 있는 옥상이 하이라이트",
+  "closed": "연중무휴",
+  "price": "입장 29유로부터",
+  "reserve": true
+ },
+ "bcn-gotic": {
+  "kind": "구시가지",
+  "note": "대성당 지붕 테라스에서 골목이 내려다보여요",
+  "price": "대성당 입장 15유로 안팎"
+ },
+ "bcn-boqueria": {
+  "kind": "시장",
+  "note": "안쪽 바르 카운터에서 바로 먹는 게 진짜",
+  "closed": "일요일 휴무",
+  "price": "1인 15~30유로",
+  "mustTry": "하몽, 해산물 타파스, 생과일주스"
+ },
+ "mad-prado": {
+  "kind": "미술관",
+  "note": "벨라스케스 시녀들과 고야 검은 그림은 꼭",
+  "closed": "5월 1일 휴관",
+  "price": "입장 15유로",
+  "reserve": true
+ },
+ "mad-reina": {
+  "kind": "미술관",
+  "note": "피카소 게르니카를 직접 볼 수 있는 곳",
+  "closed": "화요일 휴관, 5월 1일 휴관",
+  "price": "입장 12유로"
+ },
+ "mad-palacio": {
+  "kind": "궁전",
+  "note": "왕실 무기고와 왕좌의 방이 화려해요",
+  "closed": "5월 1일 휴관, 공식 행사일 휴관",
+  "price": "입장 14유로",
+  "reserve": true
+ },
+ "mad-mayor": {
+  "kind": "광장",
+  "note": "근처 골목 오징어 샌드위치 가게가 명물"
+ },
+ "mad-sanmiguel": {
+  "kind": "시장",
+  "note": "여러 가게를 돌며 한입씩 맛보기 좋아요",
+  "closed": "연중무휴",
+  "price": "1인 20~35유로",
+  "mustTry": "올리브 꼬치, 굴, 하몽, 크로케타"
+ },
+ "mad-sangines": {
+  "kind": "추로스 카페",
+  "note": "1894년부터 24시간 문 여는 추로스 집",
+  "closed": "연중무휴",
+  "price": "1인 5~8유로",
+  "mustTry": "추로스 콘 초콜라테, 포라스"
+ },
+ "opo-saobento": {
+  "kind": "기차역",
+  "note": "대합실 벽을 덮은 아줄레주 타일이 압권"
+ },
+ "opo-clerigos": {
+  "kind": "전망대",
+  "note": "계단 240개를 오르면 포르투 지붕이 한눈에",
+  "closed": "연중무휴",
+  "price": "입장 10유로 안팎"
+ },
+ "opo-lello": {
+  "kind": "서점",
+  "note": "입장권 금액은 책 살 때 차감돼요",
+  "closed": "연중무휴",
+  "price": "입장 10~16유로",
+  "reserve": true
+ },
+ "opo-ribeira": {
+  "kind": "강변",
+  "note": "해 질 녘 강가 테라스에서 와인 한잔"
+ },
+ "opo-morro": {
+  "kind": "전망 정원",
+  "note": "동 루이스 다리 너머 노을 명소예요"
+ },
+ "opo-bolhao": {
+  "kind": "시장",
+  "note": "새로 단장한 시장, 2층에서 식사하기 좋아요",
+  "closed": "일요일 휴무",
+  "price": "1인 10~20유로",
+  "mustTry": "정어리 통조림, 치즈, 포르투 와인"
+ },
+ "opo-santiago": {
+  "kind": "레스토랑",
+  "note": "프란세지냐 맛집, 저녁엔 줄이 길어요",
+  "closed": "일요일 휴무",
+  "price": "1인 15~20유로",
+  "mustTry": "프란세지냐"
+ },
+ "opo-majestic": {
+  "kind": "카페",
+  "note": "1921년 문을 연 벨에포크풍 카페",
+  "closed": "일요일 휴무",
+  "price": "1인 10~25유로",
+  "mustTry": "에그타르트, 커피, 프란세지냐"
+ },
+ "lis-comercio": {
+  "kind": "광장",
+  "note": "아우구스타 개선문 위에 오르면 강이 보여요"
+ },
+ "lis-castelo": {
+  "kind": "성",
+  "note": "리스본에서 가장 높은 언덕의 성벽 산책",
+  "closed": "5월 1일 휴무",
+  "price": "입장 15유로"
+ },
+ "lis-luzia": {
+  "kind": "전망대",
+  "note": "알파마 지붕과 강이 함께 보이는 테라스"
+ },
+ "lis-belem": {
+  "kind": "요새",
+  "note": "2026년 복원 후 재개관, 하루 입장 인원 제한",
+  "closed": "월요일 휴관, 5월 1일 휴관",
+  "price": "입장 10유로대",
+  "reserve": true
+ },
+ "lis-jeronimos": {
+  "kind": "수도원",
+  "note": "마누엘 양식 회랑이 정말 섬세해요",
+  "closed": "월요일 휴관, 5월 1일 휴관",
+  "price": "입장 18유로 안팎",
+  "reserve": true
+ },
+ "lis-lxfactory": {
+  "kind": "복합문화공간",
+  "note": "옛 공장 속 서점 레르 데바가르가 볼거리"
+ },
+ "lis-timeout": {
+  "kind": "푸드홀",
+  "note": "리스본 유명 셰프 가게를 한곳에서",
+  "closed": "연중무휴",
+  "price": "1인 15~30유로",
+  "mustTry": "문어 요리, 바칼라우, 비파나"
+ },
+ "lis-pasteis": {
+  "kind": "베이커리",
+  "note": "포장 줄 말고 안쪽 홀 줄이 더 빨라요",
+  "closed": "연중무휴",
+  "price": "1개 1.5유로 안팎",
+  "mustTry": "파스테이스 드 벨렝"
+ },
+ "lis-manteigaria": {
+  "kind": "베이커리",
+  "note": "갓 구운 에그타르트가 계속 나와요",
+  "closed": "연중무휴",
+  "price": "1개 1.5유로 안팎",
+  "mustTry": "파스텔 드 나타"
+ },
+ "agp-alcazaba": {
+  "kind": "요새",
+  "note": "무어 시대 정원과 분수가 이어진 성채",
+  "price": "입장 4유로 안팎, 히브랄파로 통합권 있음"
+ },
+ "agp-gibralfaro": {
+  "kind": "성",
+  "note": "성벽 위에서 투우장과 항구가 내려다보여요",
+  "price": "입장 4유로 안팎"
+ },
+ "agp-picasso": {
+  "kind": "미술관",
+  "note": "피카소가 태어난 도시의 대표 미술관",
+  "price": "입장 12유로 안팎"
+ },
+ "agp-cathedral": {
+  "kind": "성당",
+  "note": "지붕 투어로 오르면 시내 전망이 좋아요",
+  "price": "입장 10유로 안팎, 지붕 별도"
+ },
+ "agp-malagueta": {
+  "kind": "해변",
+  "note": "해변 치링기토에서 정어리 꼬치구이 한입"
+ },
+ "agp-muelle": {
+  "kind": "항구 산책로",
+  "note": "퐁피두 큐브와 요트 사이 바닷가 산책"
+ },
+ "agp-pimpi": {
+  "kind": "타파스 바",
+  "note": "벽 가득 유명인 사인이 붙은 말라가 명소",
+  "closed": "연중무휴",
+  "price": "1인 20~35유로",
+  "mustTry": "말라가 스위트 와인, 하몽, 튀긴 생선"
+ }
+}

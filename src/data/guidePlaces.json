@@ -1,0 +1,3651 @@
+[
+ {
+  "id": "bcn-palau-musica",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "공연장",
+  "name": "카탈루냐 음악당",
+  "nameLocal": "Palau de la Música Catalana",
+  "latlng": [
+   41.38758,
+   2.17523
+  ],
+  "address": "Carrer del Palau de la Música 4-6, 08003 Barcelona, Spain",
+  "note": "스테인드글라스 천장이 압도적인 모데르니스메 공연장",
+  "reserve": true
+ },
+ {
+  "id": "bcn-sant-pau",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "건축물",
+  "name": "산트 파우 병원",
+  "nameLocal": "Sant Pau Recinte Modernista",
+  "latlng": [
+   41.41267,
+   2.17434
+  ],
+  "address": "Carrer de Sant Antoni Maria Claret 167, 08025 Barcelona, Spain",
+  "note": "동화 같은 타일 지붕이 펼쳐진 옛 병원 단지",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "bcn-museu-picasso",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "피카소 미술관",
+  "nameLocal": "Museu Picasso",
+  "latlng": [
+   41.3849,
+   2.18117
+  ],
+  "address": "Carrer de Montcada 15-23, 08003 Barcelona, Spain",
+  "note": "피카소의 청년 시절 작품을 모아 둔 중세 저택",
+  "closed": "월요일 휴무",
+  "reserve": true
+ },
+ {
+  "id": "bcn-mnac",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "카탈루냐 미술관",
+  "nameLocal": "Museu Nacional d'Art de Catalunya",
+  "latlng": [
+   41.3686,
+   2.15346
+  ],
+  "address": "Palau Nacional, Parc de Montjuïc s/n, 08038 Barcelona, Spain",
+  "note": "궁전 앞 계단에서 보는 도시 전망이 일품",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "bcn-fundacio-miro",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "호안 미로 미술관",
+  "nameLocal": "Fundació Joan Miró",
+  "latlng": [
+   41.36864,
+   2.16008
+  ],
+  "address": "Parc de Montjuïc s/n, 08038 Barcelona, Spain",
+  "note": "몬주익 언덕 위 하얀 건물에서 만나는 미로",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "bcn-santa-maria-mar",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "성당",
+  "name": "산타 마리아 델 마르 성당",
+  "nameLocal": "Basílica de Santa Maria del Mar",
+  "latlng": [
+   41.38351,
+   2.18179
+  ],
+  "address": "Plaça de Santa Maria 1, 08003 Barcelona, Spain",
+  "note": "지붕 투어로 보른 지구를 내려다보는 고딕 성당"
+ },
+ {
+  "id": "bcn-castell-montjuic",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "몬주익 성",
+  "nameLocal": "Castell de Montjuïc",
+  "latlng": [
+   41.3632,
+   2.1669
+  ],
+  "address": "Carretera de Montjuïc 66, 08038 Barcelona, Spain",
+  "note": "케이블카 타고 올라가 항구와 바다를 한눈에",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "bcn-tibidabo",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "티비다보",
+  "nameLocal": "Tibidabo",
+  "latlng": [
+   41.42141,
+   2.1188
+  ],
+  "address": "Plaça del Tibidabo 3-4, 08035 Barcelona, Spain",
+  "note": "도시에서 가장 높은 언덕의 성당과 놀이공원"
+ },
+ {
+  "id": "bcn-mercat-sant-antoni",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "시장",
+  "name": "산 안토니 시장",
+  "nameLocal": "Mercat de Sant Antoni",
+  "latlng": [
+   41.37895,
+   2.16228
+  ],
+  "address": "Carrer del Comte d'Urgell 1, 08011 Barcelona, Spain",
+  "note": "현지인이 장 보는 시장, 일요일엔 헌책 장터"
+ },
+ {
+  "id": "bcn-mercat-santa-caterina",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "시장",
+  "name": "산타 카테리나 시장",
+  "nameLocal": "Mercat de Santa Caterina",
+  "latlng": [
+   41.38636,
+   2.17816
+  ],
+  "address": "Avinguda de Francesc Cambó 16, 08003 Barcelona, Spain",
+  "note": "알록달록 물결 지붕이 예쁜 동네 시장",
+  "closed": "일요일 휴무"
+ },
+ {
+  "id": "bcn-el-born-ccm",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "문화센터",
+  "name": "엘 보른 문화센터",
+  "nameLocal": "El Born Centre de Cultura i Memòria",
+  "latlng": [
+   41.38571,
+   2.18364
+  ],
+  "address": "Plaça Comercial 12, 08003 Barcelona, Spain",
+  "note": "옛 시장 아래 1700년대 거리 유적이 그대로",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "bcn-barceloneta-beach",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "해변",
+  "name": "바르셀로네타 해변",
+  "nameLocal": "Platja de la Barceloneta",
+  "latlng": [
+   41.37894,
+   2.19216
+  ],
+  "address": "Passeig Marítim de la Barceloneta, 08003 Barcelona, Spain",
+  "note": "도심에서 바로 닿는 지중해 산책길"
+ },
+ {
+  "id": "bcn-ciutadella",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "공원",
+  "name": "시우타데야 공원",
+  "nameLocal": "Parc de la Ciutadella",
+  "latlng": [
+   41.38632,
+   2.18537
+  ],
+  "address": "Passeig de Picasso 21, 08003 Barcelona, Spain",
+  "note": "폭포 분수와 호수 보트가 있는 도심 속 쉼표"
+ },
+ {
+  "id": "bcn-gracia",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "동네 산책",
+  "name": "그라시아 지구",
+  "nameLocal": "Plaça del Sol",
+  "latlng": [
+   41.40162,
+   2.15671
+  ],
+  "address": "Plaça del Sol, 08012 Barcelona, Spain",
+  "note": "작은 광장과 골목 가게가 이어지는 현지인 동네"
+ },
+ {
+  "id": "bcn-bar-canete",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "바르 카녜테",
+  "nameLocal": "Bar Cañete",
+  "latlng": [
+   41.37917,
+   2.17308
+  ],
+  "address": "Carrer de la Unió 17, 08001 Barcelona, Spain",
+  "note": "바 자리에서 셰프 손놀림 보며 먹는 고급 타파스",
+  "closed": "일요일 휴무",
+  "price": "1인 50~70유로",
+  "mustTry": "해산물 타파스, 감바스",
+  "reserve": true
+ },
+ {
+  "id": "bcn-quimet-quimet",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "키메트 이 키메트",
+  "nameLocal": "Quimet & Quimet",
+  "latlng": [
+   41.37422,
+   2.16574
+  ],
+  "address": "Carrer del Poeta Cabanyes 25, 08004 Barcelona, Spain",
+  "note": "서서 먹는 몬타디토 맛집, 숙소에서도 가까움",
+  "closed": "일요일 휴무",
+  "price": "1인 20~35유로",
+  "mustTry": "연어 요거트 꿀 몬타디토, 조개 통조림"
+ },
+ {
+  "id": "bcn-can-sole",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "해산물 식당",
+  "name": "칸 솔레",
+  "nameLocal": "Can Solé",
+  "latlng": [
+   41.3789,
+   2.18837
+  ],
+  "address": "Carrer de Sant Carles 4, 08003 Barcelona, Spain",
+  "note": "바르셀로네타 토박이들이 꼽는 백년 쌀요리집",
+  "closed": "일요일 저녁과 월요일 휴무",
+  "price": "1인 50~70유로",
+  "mustTry": "해산물 파에야, 아로스 네그레",
+  "reserve": true
+ },
+ {
+  "id": "bcn-7-portes",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카탈루냐 식당",
+  "name": "세트 포르테스",
+  "nameLocal": "7 Portes",
+  "latlng": [
+   41.38137,
+   2.18259
+  ],
+  "address": "Passeig d'Isabel II 14, 08003 Barcelona, Spain",
+  "note": "1836년부터 이어온 클래식한 분위기의 파에야집",
+  "closed": "연중무휴",
+  "price": "1인 40~60유로",
+  "mustTry": "파에야 파레야다, 아로스 아 반다",
+  "reserve": true
+ },
+ {
+  "id": "bcn-can-culleretes",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카탈루냐 식당",
+  "name": "칸 쿨레레테스",
+  "nameLocal": "Can Culleretes",
+  "latlng": [
+   41.38121,
+   2.17442
+  ],
+  "address": "Carrer de la Quintana 5, 08002 Barcelona, Spain",
+  "note": "바르셀로나에서 가장 오래된 식당의 가정식",
+  "closed": "일요일 저녁과 월요일 휴무",
+  "price": "1인 25~40유로",
+  "mustTry": "카넬로니, 크레마 카탈라나",
+  "reserve": true
+ },
+ {
+  "id": "bcn-la-plata",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "라 플라타",
+  "nameLocal": "Bar La Plata",
+  "latlng": [
+   41.3804,
+   2.18059
+  ],
+  "address": "Carrer de la Mercè 28, 08002 Barcelona, Spain",
+  "note": "메뉴 네 가지뿐인 1945년 노포 선술집",
+  "closed": "일요일 휴무",
+  "price": "1인 10~20유로",
+  "mustTry": "멸치 튀김, 토마토 샐러드"
+ },
+ {
+  "id": "bcn-la-pepita",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "라 페피타",
+  "nameLocal": "La Pepita",
+  "latlng": [
+   41.39796,
+   2.16102
+  ],
+  "address": "Carrer de Còrsega 343, 08037 Barcelona, Spain",
+  "note": "그라시아 산책 끝에 들르기 좋은 창작 타파스",
+  "price": "1인 25~40유로",
+  "mustTry": "파타타스 브라바스, 페피타 샌드위치",
+  "reserve": true
+ },
+ {
+  "id": "bcn-granja-viader",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카페",
+  "name": "그란하 비아데르",
+  "nameLocal": "Granja M. Viader",
+  "latlng": [
+   41.38302,
+   2.17105
+  ],
+  "address": "Carrer d'en Xuclà 4-6, 08001 Barcelona, Spain",
+  "note": "카카올라트를 탄생시킨 1870년 우유 가게",
+  "closed": "일요일 휴무",
+  "price": "1인 5~10유로",
+  "mustTry": "추로스와 초콜릿, 수이스"
+ },
+ {
+  "id": "bcn-hofmann",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "베이커리",
+  "name": "호프만 제과점",
+  "nameLocal": "Pastisseria Hofmann",
+  "latlng": [
+   41.38505,
+   2.18267
+  ],
+  "address": "Carrer dels Flassaders 44, 08003 Barcelona, Spain",
+  "note": "아침 일찍 가야 하는 마스카르포네 크루아상",
+  "price": "1인 5~10유로",
+  "mustTry": "마스카르포네 크루아상"
+ },
+ {
+  "id": "bcn-nomad-coffee",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카페",
+  "name": "노마드 커피",
+  "nameLocal": "Nømad Coffee Lab & Shop",
+  "latlng": [
+   41.38891,
+   2.17717
+  ],
+  "address": "Passatge de Sert 12, 08003 Barcelona, Spain",
+  "note": "바르셀로나 스페셜티 커피 붐을 이끈 로스터리",
+  "closed": "토요일과 일요일 휴무",
+  "price": "1인 5~10유로",
+  "mustTry": "필터 커피, 플랫 화이트"
+ },
+ {
+  "id": "bcn-disfrutar",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "파인다이닝",
+  "name": "디스프루타르",
+  "nameLocal": "Disfrutar",
+  "latlng": [
+   41.38776,
+   2.15317
+  ],
+  "address": "Carrer de Villarroel 163, 08036 Barcelona, Spain",
+  "note": "2024 세계 1위 레스토랑에서 보내는 허니문 디너",
+  "closed": "토요일과 일요일 휴무",
+  "price": "1인 300유로 이상",
+  "mustTry": "테이스팅 메뉴",
+  "reserve": true
+ },
+ {
+  "id": "bcn-sercotel-rosellon",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "루프톱 바",
+  "name": "세르코텔 로세욘 루프톱",
+  "nameLocal": "Sercotel Rosellón",
+  "latlng": [
+   41.40472,
+   2.17282
+  ],
+  "address": "Carrer del Rosselló 390, 08025 Barcelona, Spain",
+  "note": "사그라다 파밀리아를 정면으로 보는 노을 칵테일",
+  "closed": "연중무휴",
+  "price": "1인 20~40유로",
+  "mustTry": "칵테일",
+  "reserve": true
+ },
+ {
+  "id": "bcn-paradiso",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "칵테일 바",
+  "name": "파라디소",
+  "nameLocal": "Paradiso",
+  "latlng": [
+   41.38367,
+   2.1837
+  ],
+  "address": "Carrer de Rera Palau 4, 08003 Barcelona, Spain",
+  "note": "파스트라미 가게 냉장고 문 뒤에 숨은 바",
+  "price": "1인 30~50유로",
+  "mustTry": "시그니처 칵테일"
+ },
+ {
+  "id": "bcn-sips",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "칵테일 바",
+  "name": "십스",
+  "nameLocal": "Sips",
+  "latlng": [
+   41.38883,
+   2.15668
+  ],
+  "address": "Carrer de Muntaner 108, 08036 Barcelona, Spain",
+  "note": "세계 1위 바에 오른 에샴플레 칵테일 바",
+  "closed": "일요일과 월요일 휴무",
+  "price": "1인 30~50유로",
+  "mustTry": "시그니처 칵테일",
+  "reserve": true
+ },
+ {
+  "id": "mad-retiro",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "공원",
+  "name": "레티로 공원",
+  "nameLocal": "Parque del Retiro",
+  "latlng": [
+   40.41977,
+   -3.68837
+  ],
+  "address": "Plaza de la Independencia 7, 28001 Madrid, Spain",
+  "note": "호수에서 보트 타고 5월엔 장미 정원까지",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "mad-thyssen",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "티센 보르네미사 미술관",
+  "nameLocal": "Museo Nacional Thyssen-Bornemisza",
+  "latlng": [
+   40.41622,
+   -3.69493
+  ],
+  "address": "Paseo del Prado 8, 28014 Madrid, Spain",
+  "note": "중세부터 팝아트까지 한 번에 훑는 명작 컬렉션",
+  "closed": "5월 1일 휴관, 월요일은 12~16시 상설전만"
+ },
+ {
+  "id": "mad-sorolla",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "소로야 미술관",
+  "nameLocal": "Museo Sorolla",
+  "latlng": [
+   40.43539,
+   -3.69251
+  ],
+  "address": "Paseo del General Martínez Campos 37, 28010 Madrid, Spain",
+  "note": "빛의 화가가 살던 집과 아담한 안달루시아풍 정원",
+  "closed": "월요일과 5월 1일 휴관"
+ },
+ {
+  "id": "mad-circulo-azotea",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "시르쿨로 데 베야스 아르테스 옥상",
+  "nameLocal": "Azotea del Círculo de Bellas Artes",
+  "latlng": [
+   40.41821,
+   -3.69651
+  ],
+  "address": "Calle de Alcalá 42, 28014 Madrid, Spain",
+  "note": "그란 비아와 메트로폴리스 빌딩이 발아래 펼쳐지는 옥상"
+ },
+ {
+  "id": "mad-almudena",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "성당",
+  "name": "알무데나 대성당",
+  "nameLocal": "Catedral de Santa María la Real de la Almudena",
+  "latlng": [
+   40.41573,
+   -3.71436
+  ],
+  "address": "Calle de Bailén 10, 28013 Madrid, Spain",
+  "note": "돔에 올라 왕궁과 서쪽 노을을 함께 보는 곳",
+  "closed": "성당은 연중무휴, 박물관과 돔은 일요일 휴관"
+ },
+ {
+  "id": "mad-descalzas",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "수도원",
+  "name": "데스칼사스 레알레스 수도원",
+  "nameLocal": "Real Monasterio de las Descalzas Reales",
+  "latlng": [
+   40.41797,
+   -3.70611
+  ],
+  "address": "Plaza de las Descalzas s/n, 28013 Madrid, Spain",
+  "note": "솔 광장 바로 옆에 숨은 왕실 수녀원의 보물들",
+  "closed": "월요일 휴무",
+  "reserve": true
+ },
+ {
+  "id": "mad-san-antonio-florida",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "성당",
+  "name": "산 안토니오 데 라 플로리다 예배당",
+  "nameLocal": "Ermita de San Antonio de la Florida",
+  "latlng": [
+   40.42541,
+   -3.72554
+  ],
+  "address": "Glorieta de San Antonio de la Florida 5, 28008 Madrid, Spain",
+  "note": "고야의 천장 프레스코와 고야의 무덤이 있는 작은 예배당",
+  "closed": "월요일과 5월 1일 휴관"
+ },
+ {
+  "id": "mad-cerralbo",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "박물관",
+  "name": "세랄보 미술관",
+  "nameLocal": "Museo Cerralbo",
+  "latlng": [
+   40.42371,
+   -3.71451
+  ],
+  "address": "Calle de Ventura Rodríguez 17, 28008 Madrid, Spain",
+  "note": "19세기 귀족 저택이 통째로 남아 있는 숨은 보석",
+  "closed": "월요일과 5월 1일 휴관"
+ },
+ {
+  "id": "mad-faro-moncloa",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "몽클로아 등대 전망대",
+  "nameLocal": "Faro de Moncloa",
+  "latlng": [
+   40.4363,
+   -3.7203
+  ],
+  "address": "Avenida de la Memoria 2, 28040 Madrid, Spain",
+  "note": "92미터 높이에서 마드리드 전경을 360도로",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "mad-botanico",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "정원",
+  "name": "왕립 식물원",
+  "nameLocal": "Real Jardín Botánico",
+  "latlng": [
+   40.41263,
+   -3.69256
+  ],
+  "address": "Plaza de Murillo 2, 28014 Madrid, Spain",
+  "note": "프라도 옆에서 꽃 구경하며 쉬어 가기 좋은 정원"
+ },
+ {
+  "id": "mad-rastro",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "시장",
+  "name": "엘 라스트로 벼룩시장",
+  "nameLocal": "El Rastro",
+  "latlng": [
+   40.40863,
+   -3.70733
+  ],
+  "address": "Calle de la Ribera de Curtidores, 28005 Madrid, Spain",
+  "note": "250년 넘은 일요일 벼룩시장, 5월 2일이 딱 일요일",
+  "closed": "일요일과 공휴일 9~15시에만 열림"
+ },
+ {
+  "id": "mad-romanticismo",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "박물관",
+  "name": "낭만주의 박물관",
+  "nameLocal": "Museo del Romanticismo",
+  "latlng": [
+   40.42602,
+   -3.69894
+  ],
+  "address": "Calle de San Mateo 13, 28004 Madrid, Spain",
+  "note": "호텔에서 걸어가는 19세기 마드리드 저택 구경",
+  "closed": "월요일과 5월 1일 휴관"
+ },
+ {
+  "id": "mad-barrio-letras",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "산책 명소",
+  "name": "문학 지구(바리오 데 라스 레트라스)",
+  "nameLocal": "Barrio de las Letras",
+  "latlng": [
+   40.4148,
+   -3.70079
+  ],
+  "address": "Plaza de Santa Ana, 28012 Madrid, Spain",
+  "note": "세르반테스 문구가 새겨진 골목을 걷다 바에 들르기"
+ },
+ {
+  "id": "mad-plaza-dos-de-mayo",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "광장",
+  "name": "도스 데 마요 광장(말라사냐)",
+  "nameLocal": "Plaza del Dos de Mayo",
+  "latlng": [
+   40.42697,
+   -3.70409
+  ],
+  "address": "Plaza del Dos de Mayo, 28004 Madrid, Spain",
+  "note": "5월 2일엔 말라사냐 동네 축제와 공연으로 들썩여요"
+ },
+ {
+  "id": "mad-puerta-del-sol",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "광장",
+  "name": "솔 광장",
+  "nameLocal": "Puerta del Sol",
+  "latlng": [
+   40.41686,
+   -3.70388
+  ],
+  "address": "Puerta del Sol, 28013 Madrid, Spain",
+  "note": "스페인 길의 시작점 0km 표지석에서 기념사진"
+ },
+ {
+  "id": "mad-casa-labra",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "카사 라브라",
+  "nameLocal": "Casa Labra",
+  "latlng": [
+   40.41716,
+   -3.70461
+  ],
+  "address": "Calle de Tetuán 12, 28013 Madrid, Spain",
+  "note": "1860년부터 대구 튀김 하나로 줄 세우는 선술집",
+  "price": "1인 10~15유로",
+  "mustTry": "대구 튀김, 대구 크로켓"
+ },
+ {
+  "id": "mad-ardosa",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "보데가 데 라 아르도사",
+  "nameLocal": "Bodega de La Ardosa",
+  "latlng": [
+   40.42377,
+   -3.70177
+  ],
+  "address": "Calle de Colón 13, 28004 Madrid, Spain",
+  "note": "호텔 근처, 현지인이 꼽는 또르띠야 맛집 선술집",
+  "closed": "연중무휴",
+  "price": "1인 15~25유로",
+  "mustTry": "또르띠야 데 파타타, 살모레호, 생맥주"
+ },
+ {
+  "id": "mad-casa-revuelta",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "카사 레부엘타",
+  "nameLocal": "Casa Revuelta",
+  "latlng": [
+   40.41392,
+   -3.70783
+  ],
+  "address": "Calle de Latoneros 3, 28005 Madrid, Spain",
+  "note": "마요르 광장 뒤편, 바삭한 대구 튀김의 원조급 바",
+  "closed": "월요일 휴무",
+  "price": "1인 10~20유로",
+  "mustTry": "대구 튀김, 베르무트"
+ },
+ {
+  "id": "mad-casa-lucio",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "레스토랑",
+  "name": "카사 루시오",
+  "nameLocal": "Casa Lucio",
+  "latlng": [
+   40.41209,
+   -3.70967
+  ],
+  "address": "Calle Cava Baja 35, 28005 Madrid, Spain",
+  "note": "감자 위에 달걀을 터뜨린 우에보스 에스트레야도스의 성지",
+  "closed": "연중무휴",
+  "price": "1인 40~60유로",
+  "mustTry": "우에보스 에스트레야도스, 하몬",
+  "reserve": true
+ },
+ {
+  "id": "mad-la-bola",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "레스토랑",
+  "name": "타베르나 라 볼라",
+  "nameLocal": "Taberna La Bola",
+  "latlng": [
+   40.42,
+   -3.71051
+  ],
+  "address": "Calle de la Bola 5, 28013 Madrid, Spain",
+  "note": "항아리째 끓여 내는 마드리드식 코시도가 명물",
+  "price": "1인 30~45유로",
+  "mustTry": "코시도 마드릴레뇨",
+  "reserve": true
+ },
+ {
+  "id": "mad-lhardy",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "레스토랑",
+  "name": "라르디",
+  "nameLocal": "Lhardy",
+  "latlng": [
+   40.41662,
+   -3.70138
+  ],
+  "address": "Carrera de San Jerónimo 8, 28014 Madrid, Spain",
+  "note": "1839년 문을 연 우아한 노포, 기념일 디너로 딱",
+  "closed": "일요일 저녁 휴무",
+  "price": "1인 60~90유로",
+  "mustTry": "코시도, 콘소메",
+  "reserve": true
+ },
+ {
+  "id": "mad-corral-moreria",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "플라멩코 공연",
+  "name": "코랄 데 라 모레리아",
+  "nameLocal": "Corral de la Morería",
+  "latlng": [
+   40.41266,
+   -3.7142
+  ],
+  "address": "Calle de la Morería 17, 28005 Madrid, Spain",
+  "note": "세계적인 플라멩코 타블라오에서 저녁과 공연을 함께",
+  "closed": "연중무휴",
+  "price": "1인 90~170유로(디너+공연)",
+  "mustTry": "디너 코스, 플라멩코 공연",
+  "reserve": true
+ },
+ {
+  "id": "mad-picalagartos",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "루프톱 바",
+  "name": "피칼라가르토스 스카이 바",
+  "nameLocal": "Picalagartos Sky Bar",
+  "latlng": [
+   40.41976,
+   -3.70136
+  ],
+  "address": "Gran Vía 21, 28013 Madrid, Spain",
+  "note": "호텔에서 몇 걸음, 그란 비아 야경 보며 칵테일 한잔",
+  "price": "1인 20~35유로",
+  "mustTry": "시그니처 칵테일",
+  "reserve": true
+ },
+ {
+  "id": "mad-sala-despiece",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "레스토랑",
+  "name": "살라 데 데스피에세",
+  "nameLocal": "Sala de Despiece",
+  "latlng": [
+   40.43796,
+   -3.6995
+  ],
+  "address": "Calle de Ponzano 11, 28010 Madrid, Spain",
+  "note": "정육점 콘셉트의 재치 있는 창작 타파스, 현지인 핫플",
+  "price": "1인 35~50유로",
+  "mustTry": "셰프 추천 타파스"
+ },
+ {
+  "id": "mad-san-anton",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "시장",
+  "name": "산 안톤 시장",
+  "nameLocal": "Mercado de San Antón",
+  "latlng": [
+   40.42194,
+   -3.69758
+  ],
+  "address": "Calle de Augusto Figueroa 24, 28004 Madrid, Spain",
+  "note": "추에카의 3층 시장, 위층 테라스에서 타파스와 와인",
+  "closed": "연중무휴(1층 시장은 일요일 휴무)",
+  "price": "1인 15~30유로",
+  "mustTry": "타파스, 해산물, 와인"
+ },
+ {
+  "id": "mad-cafe-comercial",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "카페",
+  "name": "카페 코메르시알",
+  "nameLocal": "Café Comercial",
+  "latlng": [
+   40.42871,
+   -3.70197
+  ],
+  "address": "Glorieta de Bilbao 7, 28004 Madrid, Spain",
+  "note": "1887년부터 이어진 마드리드 문학 카페의 상징",
+  "price": "1인 10~25유로",
+  "mustTry": "카페 콘 레체, 브런치"
+ },
+ {
+  "id": "mad-la-mallorquina",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "베이커리",
+  "name": "라 마요르키나",
+  "nameLocal": "La Mallorquina",
+  "latlng": [
+   40.41672,
+   -3.70412
+  ],
+  "address": "Puerta del Sol 8, 28013 Madrid, Spain",
+  "note": "솔 광장 앞 노포 빵집, 아침 빵 사들고 산책하기",
+  "closed": "연중무휴",
+  "price": "1인 3~8유로",
+  "mustTry": "나폴리타나, 엔사이마다"
+ },
+ {
+  "id": "mad-el-riojano",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "베이커리",
+  "name": "엘 리오하노",
+  "nameLocal": "El Riojano",
+  "latlng": [
+   40.41647,
+   -3.70603
+  ],
+  "address": "Calle Mayor 10, 28013 Madrid, Spain",
+  "note": "1855년 왕실 납품 제과점, 뒤쪽 살롱에서 차 한잔",
+  "closed": "연중무휴",
+  "price": "1인 5~12유로",
+  "mustTry": "아쿠카리야도스, 핫초콜릿"
+ },
+ {
+  "id": "mad-pasteleria-pozo",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "베이커리",
+  "name": "안티구아 파스텔레리아 델 포소",
+  "nameLocal": "Antigua Pastelería del Pozo",
+  "latlng": [
+   40.41693,
+   -3.70152
+  ],
+  "address": "Calle del Pozo 8, 28012 Madrid, Spain",
+  "note": "1830년부터 이어진 마드리드에서 가장 오래된 제과점",
+  "closed": "월요일 휴무, 일요일은 오전만",
+  "price": "1인 3~10유로",
+  "mustTry": "오할드레(퍼프 페이스트리), 로스콘"
+ },
+ {
+  "id": "opo-se-catedral",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "성당",
+  "name": "포르투 대성당",
+  "nameLocal": "Sé Catedral do Porto",
+  "latlng": [
+   41.14258,
+   -8.61189
+  ],
+  "address": "Terreiro da Sé, 4050-573 Porto, Portugal",
+  "note": "언덕 위 광장에서 구시가 지붕이 쫙 펼쳐지는 곳",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-igreja-carmo",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "성당",
+  "name": "카르무 성당",
+  "nameLocal": "Igreja do Carmo",
+  "latlng": [
+   41.14722,
+   -8.61671
+  ],
+  "address": "Rua do Carmo, 4050-164 Porto, Portugal",
+  "note": "옆면을 통째로 덮은 파란 아줄레주가 압권"
+ },
+ {
+  "id": "opo-capela-almas",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "성당",
+  "name": "알마스 성당",
+  "nameLocal": "Capela das Almas",
+  "latlng": [
+   41.14767,
+   -8.60657
+  ],
+  "address": "Rua de Santa Catarina 428, 4000-124 Porto, Portugal",
+  "note": "숙소에서 걸어서 금방, 아줄레주 외벽이 예쁜 예배당",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-santo-ildefonso",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "성당",
+  "name": "산투 일데폰수 성당",
+  "nameLocal": "Igreja de Santo Ildefonso",
+  "latlng": [
+   41.14614,
+   -8.60568
+  ],
+  "address": "Rua de Santo Ildefonso 11, 4000-542 Porto, Portugal",
+  "note": "바탈랴 광장 위 아줄레주 파사드가 그림 같은 성당"
+ },
+ {
+  "id": "opo-santa-clara",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "성당",
+  "name": "산타 클라라 성당",
+  "nameLocal": "Igreja de Santa Clara",
+  "latlng": [
+   41.14298,
+   -8.6091
+  ],
+  "address": "Largo 1.º de Dezembro, 4000-404 Porto, Portugal",
+  "note": "복원을 마친 금빛 목조 장식이 눈부신 숨은 명소"
+ },
+ {
+  "id": "opo-palacio-bolsa",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "역사 건축",
+  "name": "볼사 궁전",
+  "nameLocal": "Palácio da Bolsa",
+  "latlng": [
+   41.14121,
+   -8.61531
+  ],
+  "address": "Rua de Ferreira Borges, 4050-253 Porto, Portugal",
+  "note": "가이드 투어로만 들어가는 화려한 아랍의 방",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-sao-francisco",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "성당",
+  "name": "상 프란시스쿠 성당",
+  "nameLocal": "Igreja Monumento de São Francisco",
+  "latlng": [
+   41.14133,
+   -8.61387
+  ],
+  "address": "Rua do Infante D. Henrique, 4050-297 Porto, Portugal",
+  "note": "내부가 온통 금박 조각, 지하 납골당도 함께",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-rua-das-flores",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "거리",
+  "name": "플로레스 거리",
+  "nameLocal": "Rua das Flores",
+  "latlng": [
+   41.1437,
+   -8.6147
+  ],
+  "address": "Rua das Flores 15, 4050-265 Porto, Portugal",
+  "note": "알록달록한 건물과 가게가 이어지는 보행자 거리",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-miradouro-vitoria",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "비토리아 전망대",
+  "nameLocal": "Miradouro da Vitória",
+  "latlng": [
+   41.14415,
+   -8.61569
+  ],
+  "address": "Rua de São Bento da Vitória 11, Porto, Portugal",
+  "note": "입장료 없이 히베이라와 강 건너 가이아가 한눈에",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-palacio-cristal",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "정원",
+  "name": "크리스탈 궁전 정원",
+  "nameLocal": "Jardins do Palácio de Cristal",
+  "latlng": [
+   41.14875,
+   -8.62621
+  ],
+  "address": "Rua de Dom Manuel II, 4050-346 Porto, Portugal",
+  "note": "공작이 거니는 정원에서 도루강 노을 감상",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-serralves",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "미술관·정원",
+  "name": "세하우베스 현대미술관",
+  "nameLocal": "Fundação de Serralves",
+  "latlng": [
+   41.15904,
+   -8.65935
+  ],
+  "address": "Rua Dom João de Castro 210, 4150-417 Porto, Portugal",
+  "note": "핑크빛 아르데코 저택과 넓은 정원 산책",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-casa-musica",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "건축",
+  "name": "카사 다 무지카",
+  "nameLocal": "Casa da Música",
+  "latlng": [
+   41.1589,
+   -8.63077
+  ],
+  "address": "Avenida da Boavista 604-610, 4149-071 Porto, Portugal",
+  "note": "렘 콜하스의 독특한 공연장, 투어나 공연으로"
+ },
+ {
+  "id": "opo-wow",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "복합문화공간",
+  "name": "월드 오브 와인 (WOW)",
+  "nameLocal": "WOW - World of Wine",
+  "latlng": [
+   41.13474,
+   -8.61435
+  ],
+  "address": "Rua do Choupelo 39, 4400-088 Vila Nova de Gaia, Portugal",
+  "note": "와인과 코르크 박물관, 루프톱 바까지 한 곳에",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-foz-passeio-alegre",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "해안 산책로",
+  "name": "포스 두 도루 (파세이우 알레그르)",
+  "nameLocal": "Jardim do Passeio Alegre, Foz do Douro",
+  "latlng": [
+   41.14738,
+   -8.66701
+  ],
+  "address": "Rua do Passeio Alegre 828, 4150-570 Porto, Portugal",
+  "note": "강이 바다와 만나는 등대길, 해 질 녘 산책 추천",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-taylors",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "포트와인 셀러",
+  "name": "테일러스 셀러",
+  "nameLocal": "Taylor's Port Cellars",
+  "latlng": [
+   41.13435,
+   -8.6144
+  ],
+  "address": "Rua do Choupelo 250, 4400-088 Vila Nova de Gaia, Portugal",
+  "note": "오디오 투어 후 정원 테라스에서 시음",
+  "closed": "연중무휴",
+  "price": "1인 25~35유로",
+  "mustTry": "토니 포트, 화이트 포트",
+  "reserve": true
+ },
+ {
+  "id": "opo-grahams",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "포트와인 셀러",
+  "name": "그라함스 포트 로지",
+  "nameLocal": "Graham's Port Lodge",
+  "latlng": [
+   41.13776,
+   -8.62372
+  ],
+  "address": "Rua do Agro 141, 4400-003 Vila Nova de Gaia, Portugal",
+  "note": "언덕 위 셀러에서 포르투 전경 보며 시음",
+  "closed": "연중무휴",
+  "price": "1인 30~50유로",
+  "mustTry": "빈티지 포트, 20년 토니",
+  "reserve": true
+ },
+ {
+  "id": "opo-calem",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "포트와인 셀러",
+  "name": "칼렘 셀러",
+  "nameLocal": "Caves Cálem",
+  "latlng": [
+   41.13802,
+   -8.61098
+  ],
+  "address": "Avenida Diogo Leite 344, 4400-111 Vila Nova de Gaia, Portugal",
+  "note": "강변 바로 앞, 파두 공연 투어도 있는 곳",
+  "closed": "연중무휴",
+  "price": "1인 19~20유로",
+  "mustTry": "루비 포트, 토니 포트"
+ },
+ {
+  "id": "opo-yeatman",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "파인다이닝",
+  "name": "더 예이트먼 레스토랑",
+  "nameLocal": "The Yeatman Restaurant",
+  "latlng": [
+   41.13239,
+   -8.61367
+  ],
+  "address": "Rua do Choupelo 88, 4400-088 Vila Nova de Gaia, Portugal",
+  "note": "미쉐린 2스타, 허니문 특별한 저녁으로 딱",
+  "closed": "일요일과 월요일 휴무",
+  "price": "1인 260~300유로",
+  "mustTry": "오리진스 테이스팅 메뉴",
+  "reserve": true
+ },
+ {
+  "id": "opo-antiqvvm",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "파인다이닝",
+  "name": "안티쿰",
+  "nameLocal": "Antiqvvm",
+  "latlng": [
+   41.14762,
+   -8.62847
+  ],
+  "address": "Rua de Entre-Quintas 220, 4050-240 Porto, Portugal",
+  "note": "크리스탈 궁전 정원 옆, 강이 보이는 미쉐린 2스타",
+  "closed": "일요일과 월요일 휴무",
+  "price": "1인 150~250유로",
+  "mustTry": "테이스팅 메뉴",
+  "reserve": true
+ },
+ {
+  "id": "opo-cantinho-avillez",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "포르투갈 요리",
+  "name": "칸티뉴 두 아빌레즈",
+  "nameLocal": "Cantinho do Avillez",
+  "latlng": [
+   41.14318,
+   -8.61344
+  ],
+  "address": "Rua Mouzinho da Silveira 166, 4050-416 Porto, Portugal",
+  "note": "스타 셰프 아빌레즈의 캐주얼한 포르투 지점",
+  "closed": "연중무휴",
+  "price": "1인 30~45유로",
+  "mustTry": "트러플 감자튀김, 문어 요리",
+  "reserve": true
+ },
+ {
+  "id": "opo-taberna-mercadores",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "전통 식당",
+  "name": "타베르나 두스 메르카도레스",
+  "nameLocal": "Taberna dos Mercadores",
+  "latlng": [
+   41.14136,
+   -8.61304
+  ],
+  "address": "Rua dos Mercadores 36, 4050-374 Porto, Portugal",
+  "note": "히베이라 골목의 작은 타베르나, 자리 잡기 어려움",
+  "closed": "월요일 휴무",
+  "price": "1인 25~40유로",
+  "mustTry": "문어구이, 해산물 밥",
+  "reserve": true
+ },
+ {
+  "id": "opo-adega-sao-nicolau",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "전통 식당",
+  "name": "아데가 상 니콜라우",
+  "nameLocal": "Adega São Nicolau",
+  "latlng": [
+   41.14043,
+   -8.61489
+  ],
+  "address": "Rua de São Nicolau 1, Porto, Portugal",
+  "note": "강변 뒷골목에서 먹는 소박한 포르투 집밥",
+  "closed": "일요일 휴무",
+  "price": "1인 20~30유로",
+  "mustTry": "문어구이, 대구 요리"
+ },
+ {
+  "id": "opo-brasao-aliados",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "프란세지냐 맛집",
+  "name": "브라자웅 세르베자리아 (알리아두스)",
+  "nameLocal": "Brasão Cervejaria Aliados",
+  "latlng": [
+   41.14917,
+   -8.61178
+  ],
+  "address": "Rua de Ramalho Ortigão 28, 4000-407 Porto, Portugal",
+  "note": "현지인도 줄 서는 프란세지냐와 생맥주",
+  "closed": "연중무휴",
+  "price": "1인 15~25유로",
+  "mustTry": "프란세지냐, 생맥주"
+ },
+ {
+  "id": "opo-casa-guedes",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "샌드위치 맛집",
+  "name": "카사 게드스",
+  "nameLocal": "Casa Guedes",
+  "latlng": [
+   41.14599,
+   -8.60348
+  ],
+  "address": "Praça dos Poveiros 130, 4000-098 Porto, Portugal",
+  "note": "숙소 근처, 돼지고기에 세하 치즈 얹은 명물 샌드위치",
+  "closed": "연중무휴",
+  "price": "1인 8~15유로",
+  "mustTry": "페르닐 샌드위치 (세하 치즈 추가)"
+ },
+ {
+  "id": "opo-conga",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "비파나 맛집",
+  "name": "콩가",
+  "nameLocal": "Conga - Casa das Bifanas",
+  "latlng": [
+   41.14891,
+   -8.60929
+  ],
+  "address": "Rua do Bonjardim 314, Porto, Portugal",
+  "note": "매콤한 소스에 적신 비파나로 가볍게 한 끼",
+  "price": "1인 8~12유로",
+  "mustTry": "비파나, 생맥주"
+ },
+ {
+  "id": "opo-manteigaria",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "에그타르트",
+  "name": "만테이가리아 (볼량점)",
+  "nameLocal": "Manteigaria - Fábrica de Pastéis de Nata",
+  "latlng": [
+   41.14858,
+   -8.60694
+  ],
+  "address": "Rua de Alexandre Braga 24, 4000-049 Porto, Portugal",
+  "note": "갓 구운 따끈한 나타를 숙소 코앞에서",
+  "closed": "연중무휴",
+  "price": "1인 2~5유로",
+  "mustTry": "파스텔 드 나타"
+ },
+ {
+  "id": "opo-confeitaria-bolhao",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "카페·제과점",
+  "name": "콘페이타리아 두 볼량",
+  "nameLocal": "Confeitaria do Bolhão",
+  "latlng": [
+   41.1486,
+   -8.60762
+  ],
+  "address": "Rua Formosa 339, Porto, Portugal",
+  "note": "1896년부터 이어온 동네 제과점에서 아침 커피",
+  "closed": "일요일 휴무",
+  "price": "1인 5~10유로",
+  "mustTry": "파스텔 드 나타, 갈랑 커피"
+ },
+ {
+  "id": "opo-capela-incomum",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "와인바",
+  "name": "카펠라 인코뭄",
+  "nameLocal": "Capela Incomum",
+  "latlng": [
+   41.14902,
+   -8.61782
+  ],
+  "address": "Travessa do Carregal 77, Porto, Portugal",
+  "note": "옛 예배당을 개조한 아늑한 와인바",
+  "price": "1인 15~30유로",
+  "mustTry": "포르투갈 내추럴 와인, 치즈 플래터"
+ },
+ {
+  "id": "opo-o-gaveto",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "해산물 식당",
+  "name": "오 가베투",
+  "nameLocal": "O Gaveto",
+  "latlng": [
+   41.18027,
+   -8.6906
+  ],
+  "address": "Rua Roberto Ivens 826, Matosinhos, Portugal",
+  "note": "마토지뉴스 해산물 거리의 터줏대감",
+  "closed": "화요일 휴무",
+  "price": "1인 40~60유로",
+  "mustTry": "게딱지 요리(사파테이라), 생선구이",
+  "reserve": true
+ },
+ {
+  "id": "lis-miradouro-sao-pedro-alcantara",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "상 페드루 드 알칸타라 전망대",
+  "nameLocal": "Miradouro de São Pedro de Alcântara",
+  "latlng": [
+   38.71521,
+   -9.14469
+  ],
+  "address": "Rua de São Pedro de Alcântara, 1250-238 Lisboa, Portugal",
+  "note": "정원 너머로 성과 알파마가 한눈에 보이는 곳",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-miradouro-graca",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "그라사 전망대",
+  "nameLocal": "Miradouro Sophia de Mello Breyner Andresen (Miradouro da Graça)",
+  "latlng": [
+   38.71706,
+   -9.13022
+  ],
+  "address": "Largo da Graça, 1170-165 Lisboa, Portugal",
+  "note": "소나무 그늘 아래서 노을과 성을 함께 보는 언덕",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-elevador-santa-justa",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "엘리베이터",
+  "name": "산타 주스타 엘리베이터",
+  "nameLocal": "Elevador de Santa Justa",
+  "latlng": [
+   38.70902,
+   -9.13791
+  ],
+  "address": "Rua do Ouro, 1150-060 Lisboa, Portugal",
+  "note": "호텔 바로 옆, 철제 탑 위에서 바이샤를 내려다보기",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-arco-rua-augusta",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "개선문 전망대",
+  "name": "아우구스타 거리 개선문",
+  "nameLocal": "Arco da Rua Augusta",
+  "latlng": [
+   38.70905,
+   -9.13704
+  ],
+  "address": "Rua Augusta 2, 1100-053 Lisboa, Portugal",
+  "note": "호텔 앞 거리 끝, 문 꼭대기에서 강과 광장을 한눈에",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-se-catedral",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "성당",
+  "name": "리스본 대성당",
+  "nameLocal": "Sé de Lisboa",
+  "latlng": [
+   38.7099,
+   -9.13338
+  ],
+  "address": "Largo da Sé 1, 1100-585 Lisboa, Portugal",
+  "note": "트램 28번이 지나가는 리스본에서 가장 오래된 성당",
+  "closed": "일요일과 공휴일 관광 휴무"
+ },
+ {
+  "id": "lis-convento-carmo",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "수도원 유적",
+  "name": "카르무 수도원",
+  "nameLocal": "Convento do Carmo / Museu Arqueológico do Carmo",
+  "latlng": [
+   38.71193,
+   -9.14084
+  ],
+  "address": "Largo do Carmo, 1200-092 Lisboa, Portugal",
+  "note": "대지진 때 무너져 지붕 없이 하늘이 보이는 고딕 성당",
+  "closed": "일요일 휴무"
+ },
+ {
+  "id": "lis-sao-roque",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "성당",
+  "name": "상 호케 성당",
+  "nameLocal": "Igreja e Museu de São Roque",
+  "latlng": [
+   38.71323,
+   -9.14318
+  ],
+  "address": "Largo Trindade Coelho, 1200-470 Lisboa, Portugal",
+  "note": "수수한 겉모습과 달리 안은 금빛 예배당이 화려한 곳",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "lis-sao-vicente-fora",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "수도원",
+  "name": "상 비센트 드 포라 수도원",
+  "nameLocal": "Mosteiro de São Vicente de Fora",
+  "latlng": [
+   38.71476,
+   -9.12837
+  ],
+  "address": "Largo de São Vicente, 1100-572 Lisboa, Portugal",
+  "note": "아줄레주 회랑을 지나 옥상에서 알파마를 내려다보기",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-panteao-nacional",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "국립 판테온",
+  "name": "국립 판테온",
+  "nameLocal": "Panteão Nacional (Igreja de Santa Engrácia)",
+  "latlng": [
+   38.71583,
+   -9.1253
+  ],
+  "address": "Campo de Santa Clara, 1100-471 Lisboa, Portugal",
+  "note": "하얀 돔 테라스에 오르면 테주강이 탁 트이는 곳",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "lis-feira-da-ladra",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "벼룩시장",
+  "name": "페이라 다 라드라 벼룩시장",
+  "nameLocal": "Feira da Ladra",
+  "latlng": [
+   38.71575,
+   -9.12553
+  ],
+  "address": "Campo de Santa Clara, 1100-472 Lisboa, Portugal",
+  "note": "오래된 타일과 골동품 구경하기 좋은 리스본 벼룩시장",
+  "closed": "화요일과 토요일에만 열림"
+ },
+ {
+  "id": "lis-museu-do-fado",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "박물관",
+  "name": "파두 박물관",
+  "nameLocal": "Museu do Fado",
+  "latlng": [
+   38.71103,
+   -9.12766
+  ],
+  "address": "Largo do Chafariz de Dentro 1, 1100-139 Lisboa, Portugal",
+  "note": "파두 공연을 보러 가기 전에 들르면 더 좋은 곳",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "lis-gulbenkian",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "굴벤키안 미술관",
+  "nameLocal": "Museu Calouste Gulbenkian",
+  "latlng": [
+   38.73729,
+   -9.1548
+  ],
+  "address": "Avenida de Berna 45A, 1067-001 Lisboa, Portugal",
+  "note": "2026년 새 단장한 명작 컬렉션과 조용한 정원",
+  "closed": "화요일 휴무"
+ },
+ {
+  "id": "lis-maat",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "마트(MAAT)",
+  "nameLocal": "MAAT – Museu de Arte, Arquitetura e Tecnologia",
+  "latlng": [
+   38.69575,
+   -9.19325
+  ],
+  "address": "Avenida Brasília, 1300-598 Lisboa, Portugal",
+  "note": "물결 모양 지붕에 올라 강변 노을을 보기 좋은 곳",
+  "closed": "화요일 휴무"
+ },
+ {
+  "id": "lis-padrao-descobrimentos",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "기념비",
+  "name": "발견기념비",
+  "nameLocal": "Padrão dos Descobrimentos",
+  "latlng": [
+   38.69358,
+   -9.20573
+  ],
+  "address": "Avenida Brasília, 1400-038 Lisboa, Portugal",
+  "note": "꼭대기에 오르면 바닥의 세계지도와 4월25일 다리가 보여요",
+  "closed": "3~9월 무휴, 10~2월 월요일 휴무"
+ },
+ {
+  "id": "lis-oceanario",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "아쿠아리움",
+  "name": "리스본 해양수족관",
+  "nameLocal": "Oceanário de Lisboa",
+  "latlng": [
+   38.76223,
+   -9.09395
+  ],
+  "address": "Esplanada Dom Carlos I, 1990-005 Lisboa, Portugal",
+  "note": "거대한 중앙 수조 앞에서 한참 머물게 되는 수족관",
+  "closed": "연중무휴",
+  "reserve": true
+ },
+ {
+  "id": "lis-belcanto",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "파인다이닝",
+  "name": "벨칸투",
+  "nameLocal": "Belcanto",
+  "latlng": [
+   38.70994,
+   -9.14147
+  ],
+  "address": "Largo de São Carlos 10, 1200-410 Lisboa, Portugal",
+  "note": "신혼여행 특별한 저녁으로 딱인 미쉐린 2스타",
+  "closed": "일요일과 월요일 휴무",
+  "price": "1인 300유로 이상",
+  "mustTry": "벨칸투 테이스팅 메뉴",
+  "reserve": true
+ },
+ {
+  "id": "lis-prado",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "모던 포르투갈 요리",
+  "name": "프라두",
+  "nameLocal": "Prado",
+  "latlng": [
+   38.71056,
+   -9.13502
+  ],
+  "address": "Travessa das Pedras Negras 2, 1100-404 Lisboa, Portugal",
+  "note": "제철 식재료로 차려내는 감각적인 저녁, 둘만의 기념일 코스로",
+  "closed": "일요일과 월요일 휴무",
+  "price": "1인 60~100유로",
+  "mustTry": "제철 테이스팅 메뉴, 내추럴 와인",
+  "reserve": true
+ },
+ {
+  "id": "lis-clube-de-fado",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "파두 공연",
+  "name": "클루브 드 파두",
+  "nameLocal": "Clube de Fado",
+  "latlng": [
+   38.70957,
+   -9.13152
+  ],
+  "address": "Rua de São João da Praça 92-94, 1100-521 Lisboa, Portugal",
+  "note": "알파마 돌벽 아래서 저녁 먹으며 듣는 진짜 파두",
+  "closed": "연중무휴",
+  "price": "1인 60~80유로",
+  "mustTry": "파두 공연과 포르투갈식 정찬",
+  "reserve": true
+ },
+ {
+  "id": "lis-taberna-rua-das-flores",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "타스카",
+  "name": "타베르나 다 루아 다스 플로르스",
+  "nameLocal": "A Taberna da Rua das Flores",
+  "latlng": [
+   38.70999,
+   -9.14352
+  ],
+  "address": "Rua das Flores 103, 1200-194 Lisboa, Portugal",
+  "note": "현지인도 줄 서는 칠판 메뉴의 작은 선술집",
+  "price": "1인 25~40유로",
+  "mustTry": "그날의 칠판 메뉴 작은 접시 요리"
+ },
+ {
+  "id": "lis-velho-eurico",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "타스카",
+  "name": "우 벨류 에우리쿠",
+  "nameLocal": "O Velho Eurico",
+  "latlng": [
+   38.71272,
+   -9.13542
+  ],
+  "address": "Largo de São Cristóvão 3, 1100-179 Lisboa, Portugal",
+  "note": "모라리아 골목에서 현지인과 섞여 먹는 정겨운 밥집",
+  "closed": "월요일 휴무",
+  "price": "1인 20~30유로",
+  "mustTry": "바칼랴우 아 브라스, 오리밥",
+  "reserve": true
+ },
+ {
+  "id": "lis-solar-dos-presuntos",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "포르투갈 전통 식당",
+  "name": "솔라르 두스 프레준투스",
+  "nameLocal": "Solar dos Presuntos",
+  "latlng": [
+   38.71774,
+   -9.14173
+  ],
+  "address": "Rua das Portas de Santo Antão 150, 1150-269 Lisboa, Portugal",
+  "note": "1974년부터 사랑받은 하몽과 해물밥 맛집",
+  "closed": "일요일 휴무",
+  "price": "1인 40~70유로",
+  "mustTry": "해물밥, 프레준투(생햄)",
+  "reserve": true
+ },
+ {
+  "id": "lis-sea-me",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "해산물 식당",
+  "name": "씨 미",
+  "nameLocal": "Sea Me – Peixaria Moderna",
+  "latlng": [
+   38.71061,
+   -9.14424
+  ],
+  "address": "Rua do Loreto 21, 1200-241 Lisboa, Portugal",
+  "note": "생선 가게처럼 골라 먹는 시아두의 세련된 해산물집",
+  "closed": "연중무휴",
+  "price": "1인 35~50유로",
+  "mustTry": "생선 초밥, 문어 요리",
+  "reserve": true
+ },
+ {
+  "id": "lis-a-cevicheria",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "해산물 식당",
+  "name": "아 세비체리아",
+  "nameLocal": "A Cevicheria",
+  "latlng": [
+   38.71598,
+   -9.14748
+  ],
+  "address": "Rua Dom Pedro V 129, 1250-096 Lisboa, Portugal",
+  "note": "천장에 매달린 문어가 반겨주는 세비체 맛집",
+  "closed": "연중무휴",
+  "price": "1인 30~45유로",
+  "mustTry": "세비체, 피스코 사워"
+ },
+ {
+  "id": "lis-o-trevo",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "비파나 가게",
+  "name": "우 트레부",
+  "nameLocal": "O Trevo",
+  "latlng": [
+   38.71066,
+   -9.14245
+  ],
+  "address": "Praça Luís de Camões 48, 1200-283 Lisboa, Portugal",
+  "note": "서서 먹는 돼지고기 샌드위치 한 입이 별미",
+  "closed": "일요일 휴무",
+  "price": "1인 5~10유로",
+  "mustTry": "비파나"
+ },
+ {
+  "id": "lis-confeitaria-nacional",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "파스텔라리아",
+  "name": "콘페이타리아 나시오나우",
+  "nameLocal": "Confeitaria Nacional",
+  "latlng": [
+   38.71314,
+   -9.13808
+  ],
+  "address": "Praça da Figueira 18B, 1100-241 Lisboa, Portugal",
+  "note": "1829년부터 이어온 호텔 근처 노포 제과점",
+  "price": "1인 5~10유로",
+  "mustTry": "파스텔 드 나타, 볼루 헤이"
+ },
+ {
+  "id": "lis-pastelaria-versailles",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "카페",
+  "name": "파스텔라리아 베르사유",
+  "nameLocal": "Pastelaria Versailles",
+  "latlng": [
+   38.73553,
+   -9.14566
+  ],
+  "address": "Avenida da República 15A, 1050-185 Lisboa, Portugal",
+  "note": "샹들리에 아래서 현지 어르신들과 즐기는 커피 한 잔",
+  "closed": "연중무휴",
+  "price": "1인 5~15유로",
+  "mustTry": "갈랑(우유 커피), 크루아상"
+ },
+ {
+  "id": "lis-a-brasileira",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "카페",
+  "name": "카페 아 브라질레이라",
+  "nameLocal": "Café A Brasileira",
+  "latlng": [
+   38.71068,
+   -9.14201
+  ],
+  "address": "Rua Garrett 120, 1200-205 Lisboa, Portugal",
+  "note": "페소아 동상 옆 1905년부터 이어온 시아두 카페",
+  "closed": "연중무휴",
+  "price": "1인 5~10유로",
+  "mustTry": "비카(에스프레소), 파스텔 드 나타"
+ },
+ {
+  "id": "lis-a-ginjinha",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "진지냐 바",
+  "name": "아 진지냐",
+  "nameLocal": "A Ginjinha Espinheira",
+  "latlng": [
+   38.7147,
+   -9.13906
+  ],
+  "address": "Largo de São Domingos 8, 1100-201 Lisboa, Portugal",
+  "note": "골목에 서서 체리주 한 잔 털어 넣는 리스본식 건배",
+  "closed": "연중무휴",
+  "price": "1인 2~5유로",
+  "mustTry": "진지냐(체리 리큐어)"
+ },
+ {
+  "id": "lis-park-bar",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "루프톱 바",
+  "name": "파크 루프톱 바",
+  "nameLocal": "Park",
+  "latlng": [
+   38.7112,
+   -9.14761
+  ],
+  "address": "Calçada do Combro 58, 1200-123 Lisboa, Portugal",
+  "note": "주차장 꼭대기에 숨은 노을 맛집 루프톱",
+  "price": "1인 10~20유로",
+  "mustTry": "칵테일, 샹그리아"
+ },
+ {
+  "id": "agp-teatro-romano",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "로마 유적",
+  "name": "로마 극장",
+  "nameLocal": "Teatro Romano de Málaga",
+  "latlng": [
+   36.72158,
+   -4.41719
+  ],
+  "address": "Calle Alcazabilla s/n, 29015 Málaga, Spain",
+  "note": "알카사바 바로 아래, 무료로 둘러보는 2천 년 전 극장",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "agp-carmen-thyssen",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "카르멘 티센 미술관",
+  "nameLocal": "Museo Carmen Thyssen Málaga",
+  "latlng": [
+   36.7216,
+   -4.42289
+  ],
+  "address": "Calle Compañía 10, 29008 Málaga, Spain",
+  "note": "16세기 궁전에서 만나는 19세기 안달루시아 그림",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "agp-pompidou",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "퐁피두 센터 말라가",
+  "nameLocal": "Centre Pompidou Málaga",
+  "latlng": [
+   36.71855,
+   -4.41227
+  ],
+  "address": "Pasaje Doctor Carrillo Casaux s/n, 29016 Málaga, Spain",
+  "note": "항구의 알록달록한 큐브 아래 숨은 현대미술관",
+  "closed": "화요일 휴무"
+ },
+ {
+  "id": "agp-museo-malaga",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "박물관",
+  "name": "말라가 박물관",
+  "nameLocal": "Museo de Málaga (Palacio de la Aduana)",
+  "latlng": [
+   36.72024,
+   -4.41747
+  ],
+  "address": "Plaza de la Aduana s/n, 29015 Málaga, Spain",
+  "note": "옛 세관 궁전에 미술과 고고학을 한데 모은 곳",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "agp-casa-natal-picasso",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "생가 박물관",
+  "name": "피카소 생가",
+  "nameLocal": "Museo Casa Natal Picasso",
+  "latlng": [
+   36.72407,
+   -4.41756
+  ],
+  "address": "Plaza de la Merced 15, 29012 Málaga, Spain",
+  "note": "피카소가 태어난 집, 앞 광장도 산책하기 좋아요",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "agp-la-concepcion",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "식물원",
+  "name": "라 콘셉시온 식물원",
+  "nameLocal": "Jardín Botánico-Histórico La Concepción",
+  "latlng": [
+   36.76273,
+   -4.42628
+  ],
+  "address": "Camino del Jardín Botánico 3, 29014 Málaga, Spain",
+  "note": "19세기 귀족 정원에서 보내는 느긋한 반나절",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "agp-cementerio-ingles",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "역사 묘지",
+  "name": "영국인 묘지",
+  "nameLocal": "Cementerio Inglés de Málaga",
+  "latlng": [
+   36.72169,
+   -4.40684
+  ],
+  "address": "Avenida de Pries 1, 29016 Málaga, Spain",
+  "note": "정원처럼 고요한 스페인 최초의 개신교 묘지",
+  "closed": "월요일 휴무"
+ },
+ {
+  "id": "agp-hammam-al-andalus",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "아랍식 목욕탕",
+  "name": "함맘 알 안달루스",
+  "nameLocal": "Hammam Al Ándalus Málaga",
+  "latlng": [
+   36.72236,
+   -4.42286
+  ],
+  "address": "Plaza de los Mártires 5, 29008 Málaga, Spain",
+  "note": "둘이서 온탕 냉탕 오가며 쉬어 가는 아랍식 목욕탕",
+  "reserve": true
+ },
+ {
+  "id": "agp-calle-larios",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "거리",
+  "name": "라리오스 거리",
+  "nameLocal": "Calle Marqués de Larios",
+  "latlng": [
+   36.71967,
+   -4.4216
+  ],
+  "address": "Calle Marqués de Larios, 29005 Málaga, Spain",
+  "note": "대리석 바닥이 반짝이는 말라가 대표 보행자 거리"
+ },
+ {
+  "id": "agp-soho",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "벽화 거리",
+  "name": "소호 예술 지구",
+  "nameLocal": "Soho Málaga, Barrio de las Artes",
+  "latlng": [
+   36.71601,
+   -4.42301
+  ],
+  "address": "Calle Tomás Heredia, 29001 Málaga, Spain",
+  "note": "골목마다 대형 벽화가 숨어 있는 예술 동네"
+ },
+ {
+  "id": "agp-paseo-parque",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "산책로",
+  "name": "파세오 델 파르케",
+  "nameLocal": "Paseo del Parque",
+  "latlng": [
+   36.72027,
+   -4.41338
+  ],
+  "address": "Paseo del Parque, 29015 Málaga, Spain",
+  "note": "야자수 그늘 따라 항구까지 걷는 초록 산책길"
+ },
+ {
+  "id": "agp-pedregalejo",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "해변 산책로",
+  "name": "페드레갈레호 해변",
+  "nameLocal": "Playa de Pedregalejo",
+  "latlng": [
+   36.72056,
+   -4.37147
+  ],
+  "address": "Paseo Marítimo El Pedregal, 29017 Málaga, Spain",
+  "note": "옛 어촌 분위기 속에서 노을 보며 걷는 바닷길"
+ },
+ {
+  "id": "agp-casa-aranda",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "추로스 카페",
+  "name": "카사 아란다",
+  "nameLocal": "Casa Aranda",
+  "latlng": [
+   36.71885,
+   -4.42331
+  ],
+  "address": "Calle Herrería del Rey 3, 29005 Málaga, Spain",
+  "note": "숙소 옆 골목, 백 년 가까이 된 추로스 집",
+  "price": "1인 3~6유로",
+  "mustTry": "추로스, 핫초코"
+ },
+ {
+  "id": "agp-casa-mira",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "아이스크림 가게",
+  "name": "카사 미라",
+  "nameLocal": "Casa Mira",
+  "latlng": [
+   36.71954,
+   -4.4215
+  ],
+  "address": "Calle Marqués de Larios 5, 29015 Málaga, Spain",
+  "note": "1890년부터 이어온 말라가에서 가장 오래된 젤라토 집",
+  "price": "1인 3~6유로",
+  "mustTry": "투론 아이스크림"
+ },
+ {
+  "id": "agp-uvedoble",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "우베도블레 타베르나",
+  "nameLocal": "Uvedoble Taberna",
+  "latlng": [
+   36.72047,
+   -4.41753
+  ],
+  "address": "Calle Alcazabilla 1, 29015 Málaga, Spain",
+  "note": "로마 극장 앞에서 즐기는 세련된 창작 타파스",
+  "closed": "일요일 휴무",
+  "price": "1인 20~30유로",
+  "mustTry": "트러플 감자 토르티야, 오징어 먹물 피데오",
+  "reserve": true
+ },
+ {
+  "id": "agp-casa-lola",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "카사 롤라",
+  "nameLocal": "Casa Lola",
+  "latlng": [
+   36.72206,
+   -4.41904
+  ],
+  "address": "Calle Granada 46, 29015 Málaga, Spain",
+  "note": "현지인으로 북적이는 가성비 좋은 타파스 바",
+  "price": "1인 15~25유로",
+  "mustTry": "몬타디토, 베르무트"
+ },
+ {
+  "id": "agp-la-tranca",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "바",
+  "name": "라 트랑카",
+  "nameLocal": "La Tranca",
+  "latlng": [
+   36.72422,
+   -4.42111
+  ],
+  "address": "Calle Carretería 92, 29008 Málaga, Spain",
+  "note": "옛 스페인 노래 흐르는 시끌벅적한 동네 술집",
+  "price": "1인 10~20유로",
+  "mustTry": "베르무트"
+ },
+ {
+  "id": "agp-meson-cervantes",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "타파스 레스토랑",
+  "name": "메손 데 세르반테스",
+  "nameLocal": "El Mesón de Cervantes",
+  "latlng": [
+   36.72403,
+   -4.41986
+  ],
+  "address": "Calle Álamos 11, 29012 Málaga, Spain",
+  "note": "저녁에만 여는 아늑한 창작 타파스 맛집",
+  "closed": "화요일 휴무",
+  "price": "1인 30~45유로",
+  "mustTry": "참치 타타키, 메추리알 초리소 타파",
+  "reserve": true
+ },
+ {
+  "id": "agp-los-mellizos",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "해산물 식당",
+  "name": "로스 메이소스",
+  "nameLocal": "Los Mellizos",
+  "latlng": [
+   36.7188,
+   -4.42095
+  ],
+  "address": "Calle Sancha de Lara 7, 29015 Málaga, Spain",
+  "note": "시내에서 말라가식 생선튀김을 맛보기 좋은 곳",
+  "price": "1인 25~35유로",
+  "mustTry": "말라가식 생선튀김, 해산물 쌀요리"
+ },
+ {
+  "id": "agp-la-cosmo",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "레스토랑",
+  "name": "라 코스모",
+  "nameLocal": "La Cosmo",
+  "latlng": [
+   36.72059,
+   -4.41806
+  ],
+  "address": "Calle Císter 11, 29015 Málaga, Spain",
+  "note": "스타 셰프 다니 카르네로의 빕 구르망 비스트로",
+  "closed": "일요일 휴무",
+  "price": "1인 30~45유로",
+  "mustTry": "메를루사 샐러드",
+  "reserve": true
+ },
+ {
+  "id": "agp-kaleja",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "파인다이닝",
+  "name": "칼레하",
+  "nameLocal": "Kaleja",
+  "latlng": [
+   36.72114,
+   -4.41783
+  ],
+  "address": "Calle Marquesa de Moya 9, 29015 Málaga, Spain",
+  "note": "숯불 요리로 미쉐린 별을 받은 신혼여행 특별 디너",
+  "closed": "일요일과 월요일 휴무",
+  "price": "1인 100유로 이상",
+  "mustTry": "숯불 민어구이, 장어 마이모네스",
+  "reserve": true
+ },
+ {
+  "id": "agp-patios-beatas",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "와인 바",
+  "name": "로스 파티오스 데 베아타스",
+  "nameLocal": "Los Patios de Beatas",
+  "latlng": [
+   36.72236,
+   -4.41872
+  ],
+  "address": "Calle Beatas 43, 29008 Málaga, Spain",
+  "note": "옛 저택 두 채를 이은 분위기 좋은 와인 레스토랑",
+  "price": "1인 30~50유로",
+  "mustTry": "글라스 와인과 타파스",
+  "reserve": true
+ },
+ {
+  "id": "agp-ac-palacio-rooftop",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "루프톱 바",
+  "name": "AC 말라가 팔라시오 루프톱",
+  "nameLocal": "Terraza AC Hotel Málaga Palacio",
+  "latlng": [
+   36.71917,
+   -4.41954
+  ],
+  "address": "Calle Cortina del Muelle 1, 29015 Málaga, Spain",
+  "note": "대성당과 항구를 내려다보며 마시는 칵테일 한 잔",
+  "closed": "연중무휴",
+  "price": "1인 15~25유로",
+  "mustTry": "칵테일"
+ },
+ {
+  "id": "agp-el-balneario",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "해변 식당",
+  "name": "엘 발네아리오",
+  "nameLocal": "El Balneario de los Baños del Carmen",
+  "latlng": [
+   36.72093,
+   -4.38164
+  ],
+  "address": "Calle Bolivia 26, 29017 Málaga, Spain",
+  "note": "옛 해수욕장 테라스에서 보는 로맨틱한 바다 노을",
+  "price": "1인 25~40유로",
+  "mustTry": "엔살라디야 루사, 칵테일",
+  "reserve": true
+ },
+ {
+  "id": "agp-las-palmeras",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "해변 식당",
+  "name": "라스 팔메라스",
+  "nameLocal": "Las Palmeras",
+  "latlng": [
+   36.71961,
+   -4.3673
+  ],
+  "address": "Paseo Marítimo El Pedregal 97, 29017 Málaga, Spain",
+  "note": "2024년 말라가 최고 해변 식당에 뽑힌 에스페토 맛집",
+  "price": "1인 25~40유로",
+  "mustTry": "정어리 에스페토, 말라가식 생선튀김"
+ },
+ {
+  "id": "agp-el-tintero",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "해변 식당",
+  "name": "엘 틴테로",
+  "nameLocal": "El Tintero",
+  "latlng": [
+   36.71689,
+   -4.34809
+  ],
+  "address": "Avenida Salvador Allende 340, 29017 Málaga, Spain",
+  "note": "웨이터가 외치는 접시를 골라 먹는 경매식 해산물집",
+  "closed": "연중무휴",
+  "price": "1인 20~30유로",
+  "mustTry": "생선튀김, 에스페토, 해산물 파에야"
+ },
+ {
+  "id": "agp-museo-automovil",
+  "cityId": "agp",
+  "category": "sight",
+  "kind": "박물관",
+  "name": "자동차와 패션 박물관",
+  "nameLocal": "Museo Automovilístico y de la Moda",
+  "latlng": [
+   36.70693,
+   -4.44175
+  ],
+  "address": "Avenida de Sor Teresa Prat 15, 29003 Málaga, Spain",
+  "note": "클래식카와 오트쿠튀르 드레스를 함께 보는 곳"
+ },
+ {
+  "id": "mad-plaza-de-espana",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "광장",
+  "name": "스페인 광장",
+  "nameLocal": "Plaza de España",
+  "latlng": [
+   40.42345,
+   -3.71088
+  ],
+  "address": "Plaza de España, 28008 Madrid, Spain",
+  "note": "돈키호테 동상이 있고 그란비아 끝자락에 있어요",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "mad-cibeles",
+  "cityId": "mad",
+  "category": "sight",
+  "kind": "광장",
+  "name": "시벨레스 광장",
+  "nameLocal": "Plaza de Cibeles (Palacio de Cibeles, CentroCentro Mirador)",
+  "latlng": [
+   40.41897,
+   -3.69209
+  ],
+  "address": "Plaza de Cibeles, 1, 28014 Madrid, Spain",
+  "note": "궁전 8층 전망대에서 그란비아가 한눈에 보여요",
+  "closed": "전망대 월요일 휴무, 5월 1일 휴무"
+ },
+ {
+  "id": "mad-el-cogollo",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "아스투리아스 식당",
+  "name": "엘 코고요 데 라 데스카르가",
+  "nameLocal": "El Cogollo de la Descarga",
+  "latlng": [
+   40.41707,
+   -3.70811
+  ],
+  "address": "Calle de las Hileras, 6, 28013 Madrid, Spain",
+  "note": "스페인 최고 카초포 상을 받은 집이에요",
+  "price": "1인 20~30유로",
+  "mustTry": "카초포, 오징어먹물 크로켓, 파바다",
+  "reserve": true
+ },
+ {
+  "id": "mad-meson-del-champinon",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "메손 델 참피뇬",
+  "nameLocal": "Mesón del Champiñón",
+  "latlng": [
+   40.41501,
+   -3.70819
+  ],
+  "address": "Calle Cava de San Miguel, 17, 28005 Madrid, Spain",
+  "note": "1964년부터 양송이 철판구이 하나로 유명해요",
+  "closed": "연중무휴",
+  "price": "1인 15~25유로",
+  "mustTry": "양송이 철판구이, 상그리아"
+ },
+ {
+  "id": "mad-la-sifoneria",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "베르뭇 바",
+  "name": "라 시포네리아",
+  "nameLocal": "La Sifonería",
+  "latlng": [
+   40.42564,
+   -3.7148
+  ],
+  "address": "Calle de Martín de los Heros, 27, 28008 Madrid, Spain",
+  "note": "탄산수병 100개가 넘게 걸린 작은 베르뭇 바예요",
+  "price": "1인 20~30유로",
+  "mustTry": "베르뭇, 브라바스, 소꼬리찜, 볼살 딤섬",
+  "reserve": true
+ },
+ {
+  "id": "mad-taberna-la-concha",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "베르뭇 바",
+  "name": "타베르나 라 콘차",
+  "nameLocal": "Taberna La Concha",
+  "latlng": [
+   40.41324,
+   -3.70834
+  ],
+  "address": "Calle de la Cava Baja, 7, 28005 Madrid, Spain",
+  "note": "카바 바하 골목에서 베르뭇 한잔하기 좋아요",
+  "closed": "연중무휴",
+  "price": "1인 15~25유로",
+  "mustTry": "하우스 베르뭇, 타파스"
+ },
+ {
+  "id": "mad-mas-al-sur",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "타베르나 마스 알 수르",
+  "nameLocal": "Taberna Más Al Sur",
+  "latlng": [
+   40.41002,
+   -3.69696
+  ],
+  "address": "Calle de Santa Isabel, 35, 28012 Madrid, Spain",
+  "note": "안달루시아식 타파스를 나눠 먹는 동네 타베르나예요",
+  "price": "1인 15~25유로",
+  "mustTry": "안달루시아식 튀김, 타파스 모둠"
+ },
+ {
+  "id": "agp-cortijo-de-pepe",
+  "cityId": "agp",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "코르티호 데 페페",
+  "nameLocal": "El Cortijo de Pepe",
+  "latlng": [
+   36.7229,
+   -4.41782
+  ],
+  "address": "Plaza de la Merced, 2, 29012 Málaga, Spain",
+  "note": "1971년부터 메르세드 광장을 지켜온 노포예요",
+  "price": "1인 10~20유로",
+  "mustTry": "핀초 모루노, 문어 감자, 마늘새우"
+ },
+ {
+  "id": "mad-steakburger-gran-via-55",
+  "cityId": "mad",
+  "category": "food",
+  "kind": "버거",
+  "name": "스테이크 버거 그란비아 55",
+  "nameLocal": "SteakBurger Gran Vía 55",
+  "latlng": [
+   40.42123,
+   -3.70918
+  ],
+  "address": "Calle Gran Vía, 55, 28013 Madrid, Spain",
+  "note": "호텔에서 걸어서 2분이라 가볍게 들르기 좋아요",
+  "closed": "연중무휴",
+  "price": "1인 12~20유로",
+  "mustTry": "스테이크 버거, 감자튀김"
+ },
+ {
+  "id": "lis-rossio",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "광장",
+  "name": "호시우 광장",
+  "nameLocal": "Praça Dom Pedro IV (Rossio)",
+  "latlng": [
+   38.71376,
+   -9.13934
+  ],
+  "address": "Praça Dom Pedro IV, 1100-200 Lisboa, Portugal",
+  "note": "물결무늬 바닥이 예쁜 리스본 중심 광장",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-portas-do-sol",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "포르타스 두 솔 전망대",
+  "nameLocal": "Miradouro das Portas do Sol",
+  "latlng": [
+   38.71238,
+   -9.1304
+  ],
+  "address": "Largo Portas do Sol, 1100-411 Lisboa, Portugal",
+  "note": "알파마 지붕과 강이 한눈에 보이는 곳",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-santa-catarina",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "전망대",
+  "name": "산타 카타리나 전망대",
+  "nameLocal": "Miradouro de Santa Catarina",
+  "latlng": [
+   38.70986,
+   -9.14835
+  ],
+  "address": "Rua de Santa Catarina, 1200-012 Lisboa, Portugal",
+  "note": "4월 25일 다리 너머로 지는 노을 명소",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-ponte-25-abril",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "다리 전망 포인트",
+  "name": "4월 25일 다리",
+  "nameLocal": "Ponte 25 de Abril (Doca de Santo Amaro)",
+  "latlng": [
+   38.69937,
+   -9.17754
+  ],
+  "address": "Doca de Santo Amaro, 1350-353 Lisboa, Portugal",
+  "note": "다리 바로 아래 부두에서 올려다보는 풍경",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-bertrand",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "서점",
+  "name": "베르트란드 서점",
+  "nameLocal": "Livraria Bertrand Chiado",
+  "latlng": [
+   38.7106,
+   -9.14196
+  ],
+  "address": "Rua Garrett 73-75, 1200-203 Lisboa, Portugal",
+  "note": "기네스북에 오른 세계에서 가장 오래된 서점",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-a-vida-portuguesa",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "기념품 가게",
+  "name": "아 비다 포르투게사",
+  "nameLocal": "A Vida Portuguesa Chiado",
+  "latlng": [
+   38.71015,
+   -9.14103
+  ],
+  "address": "Rua Anchieta 11, 1200-023 Lisboa, Portugal",
+  "note": "옛 포르투갈 브랜드 잡화를 모아 둔 가게",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-claus-porto",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "비누 가게",
+  "name": "클라우스 포르투",
+  "nameLocal": "Claus Porto Chiado",
+  "latlng": [
+   38.71268,
+   -9.14329
+  ],
+  "address": "Rua da Misericórdia 135, 1200-272 Lisboa, Portugal",
+  "note": "포장지가 예쁜 포르투갈 비누 브랜드 본점",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "lis-toranja",
+  "cityId": "lis",
+  "category": "sight",
+  "kind": "기념품 가게",
+  "name": "토란자",
+  "nameLocal": "Toranja",
+  "latlng": [
+   38.71132,
+   -9.13793
+  ],
+  "address": "Rua Augusta 231, 1100-051 Lisboa, Portugal",
+  "note": "포르투갈 작가 그림을 담은 소품 가게"
+ },
+ {
+  "id": "lis-fabrica-da-nata",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "에그타르트",
+  "name": "파브리카 다 나타",
+  "nameLocal": "Fábrica da Nata Restauradores",
+  "latlng": [
+   38.71577,
+   -9.14105
+  ],
+  "address": "Praça dos Restauradores 62-68, 1250-110 Lisboa, Portugal",
+  "note": "갓 구운 나타를 계속 내오는 인기 가게",
+  "closed": "연중무휴",
+  "price": "1인 3~6유로",
+  "mustTry": "에그타르트, 나타 아이스크림 커피"
+ },
+ {
+  "id": "lis-pastelaria-santo-antonio",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "에그타르트",
+  "name": "파스텔라리아 산투 안토니우",
+  "nameLocal": "Pastelaria Santo António",
+  "latlng": [
+   38.71145,
+   -9.13295
+  ],
+  "address": "Rua do Milagre de Santo António 10, 1100-351 Lisboa, Portugal",
+  "note": "리스본 최고 나타 상을 받은 성 아래 빵집",
+  "closed": "연중무휴",
+  "price": "1인 3~6유로",
+  "mustTry": "에그타르트"
+ },
+ {
+  "id": "lis-maritima-do-restelo",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "해산물 식당",
+  "name": "아 마리티마 두 헤스텔루",
+  "nameLocal": "A Marítima do Restelo",
+  "latlng": [
+   38.69539,
+   -9.212
+  ],
+  "address": "Rua Bartolomeu Dias 110, 1400-030 Lisboa, Portugal",
+  "note": "벨렝 현지인들이 아끼는 해산물 밥집",
+  "closed": "월요일 휴무",
+  "price": "1인 25~40유로",
+  "mustTry": "해물밥, 문어 요리, 조개 요리",
+  "reserve": true
+ },
+ {
+  "id": "lis-alpendre",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "포르투갈 식당",
+  "name": "레스토랑트 알펜드레",
+  "nameLocal": "Restaurante Alpendre",
+  "latlng": [
+   38.71016,
+   -9.13225
+  ],
+  "address": "Rua Augusto Rosa 32-34, 1100-059 Lisboa, Portugal",
+  "note": "대성당 옆 문어 요리로 이름난 식당",
+  "closed": "연중무휴",
+  "price": "1인 20~35유로",
+  "mustTry": "문어 요리, 돌판 스테이크, 해물밥",
+  "reserve": true
+ },
+ {
+  "id": "lis-maria-catita",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "포르투갈 식당",
+  "name": "마리아 카티타",
+  "nameLocal": "Maria Catita",
+  "latlng": [
+   38.70926,
+   -9.13433
+  ],
+  "address": "Rua dos Bacalhoeiros 30, 1100-071 Lisboa, Portugal",
+  "note": "대구 요리가 맛있는 아소르스풍 식당",
+  "closed": "연중무휴",
+  "price": "1인 20~30유로",
+  "mustTry": "대구 요리, 문어 라가레이루",
+  "reserve": true
+ },
+ {
+  "id": "lis-oficina-do-duque",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "포르투갈 식당",
+  "name": "두케",
+  "nameLocal": "Oficina do Duque",
+  "latlng": [
+   38.71327,
+   -9.14227
+  ],
+  "address": "Calçada do Duque 43A, 1200-155 Lisboa, Portugal",
+  "note": "계단길 테라스에서 먹는 요즘 포르투갈 요리",
+  "closed": "연중무휴",
+  "price": "1인 20~25유로",
+  "mustTry": "문어 요리, 소꼬리찜",
+  "reserve": true
+ },
+ {
+  "id": "lis-a-valenciana",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "통닭구이",
+  "name": "아 발렌시아나",
+  "nameLocal": "A Valenciana",
+  "latlng": [
+   38.7275,
+   -9.16192
+  ],
+  "address": "Rua Marquês de Fronteira 157-163A, 1070-294 Lisboa, Portugal",
+  "note": "리스본 통닭구이 맛집 순위에 늘 드는 곳",
+  "closed": "연중무휴",
+  "price": "1인 10~15유로",
+  "mustTry": "숯불 통닭구이"
+ },
+ {
+  "id": "lis-mercado-oriental",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "아시아 푸드코트",
+  "name": "메르카두 오리엔탈",
+  "nameLocal": "Mercado Oriental Martim Moniz",
+  "latlng": [
+   38.71598,
+   -9.13695
+  ],
+  "address": "Rua da Palma 41, 1100-391 Lisboa, Portugal",
+  "note": "아시아 음식점 일곱 곳이 모인 푸드코트",
+  "closed": "연중무휴",
+  "price": "1인 10~15유로",
+  "mustTry": "마카오식 민치, 쌀국수, 바오"
+ },
+ {
+  "id": "lis-bifanas-do-afonso",
+  "cityId": "lis",
+  "category": "food",
+  "kind": "비파나",
+  "name": "아스 비파나스 두 아폰수",
+  "nameLocal": "As Bifanas do Afonso",
+  "latlng": [
+   38.71153,
+   -9.13564
+  ],
+  "address": "Rua da Madalena 146, 1100-340 Lisboa, Portugal",
+  "note": "서서 먹는 리스본 대표 돼지고기 샌드위치",
+  "closed": "일요일 휴무",
+  "price": "1인 4~8유로",
+  "mustTry": "비파나"
+ },
+ {
+  "id": "opo-meia-duzia",
+  "cityId": "opo",
+  "category": "sight",
+  "kind": "기념품 가게",
+  "name": "메이아 두지아",
+  "nameLocal": "meia.dúzia Rua das Flores",
+  "latlng": [
+   41.14502,
+   -8.6115
+  ],
+  "address": "Rua das Flores 171, 4050-266 Porto, Portugal",
+  "note": "물감 튜브에 담긴 잼으로 유명한 가게",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "opo-voltaria",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "포르투갈 식당",
+  "name": "볼타리아",
+  "nameLocal": "Voltaria Petisqueira Portuguesa",
+  "latlng": [
+   41.14438,
+   -8.61228
+  ],
+  "address": "Rua de Afonso Martins Alho 109, 4050-018 Porto, Portugal",
+  "note": "점심에만 여는 작은 포르투갈 가정식집",
+  "closed": "일요일 휴무",
+  "price": "1인 15~25유로",
+  "mustTry": "프란세지냐, 바칼라우 아 브라스, 칼두 베르드"
+ },
+ {
+  "id": "opo-mcdonalds-imperial",
+  "cityId": "opo",
+  "category": "food",
+  "kind": "패스트푸드",
+  "name": "맥도날드 임페리얼",
+  "nameLocal": "McDonald's Imperial",
+  "latlng": [
+   41.14663,
+   -8.6108
+  ],
+  "address": "Praça da Liberdade 126, 4000-322 Porto, Portugal",
+  "note": "옛 카페를 살린 세상에서 가장 예쁜 맥도날드",
+  "closed": "연중무휴",
+  "price": "1인 8~12유로",
+  "mustTry": "햄버거 세트, 커피와 디저트"
+ },
+ {
+  "id": "bcn-casa-vicens",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "건축물",
+  "name": "카사 비센스",
+  "nameLocal": "Casa Vicens",
+  "latlng": [
+   41.40365,
+   2.15132
+  ],
+  "address": "Carrer de les Carolines, 20-26, 08012 Barcelona, Spain",
+  "note": "가우디의 첫 집, 타일 외관이 화사함",
+  "closed": "연중무휴",
+  "reserve": true
+ },
+ {
+  "id": "bcn-palau-guell",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "건축물",
+  "name": "구엘 저택",
+  "nameLocal": "Palau Güell",
+  "latlng": [
+   41.37892,
+   2.17423
+  ],
+  "address": "Carrer Nou de la Rambla, 3-5, 08001 Barcelona, Spain",
+  "note": "람블라 옆 가우디 저택, 옥상 굴뚝이 명물",
+  "closed": "월요일 휴무",
+  "reserve": true
+ },
+ {
+  "id": "bcn-placa-catalunya",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "광장",
+  "name": "카탈루냐 광장",
+  "nameLocal": "Plaça de Catalunya",
+  "latlng": [
+   41.38692,
+   2.1712
+  ],
+  "address": "Plaça de Catalunya, 08002 Barcelona, Spain",
+  "note": "람블라와 그라시아 거리가 만나는 중심"
+ },
+ {
+  "id": "bcn-arc-de-triomf",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "건축물",
+  "name": "개선문",
+  "nameLocal": "Arc de Triomf",
+  "latlng": [
+   41.39006,
+   2.18271
+  ],
+  "address": "Passeig de Lluís Companys, 08003 Barcelona, Spain",
+  "note": "붉은 벽돌 개선문, 시우타데야 공원 입구"
+ },
+ {
+  "id": "bcn-port-vell",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "항구",
+  "name": "벨 항구",
+  "nameLocal": "Port Vell",
+  "latlng": [
+   41.37535,
+   2.18235
+  ],
+  "address": "Moll d'Espanya, Rambla de Mar, 08039 Barcelona, Spain",
+  "note": "람블라 끝 바다 산책, 해 질 녘이 예쁨"
+ },
+ {
+  "id": "bcn-moco-museum",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "미술관",
+  "name": "모코 뮤지엄 바르셀로나",
+  "nameLocal": "Moco Museum Barcelona",
+  "latlng": [
+   41.38473,
+   2.18156
+  ],
+  "address": "Carrer de Montcada, 25, 08003 Barcelona, Spain",
+  "note": "뱅크시부터 미디어아트까지, 본 지구 궁전 속",
+  "closed": "연중무휴",
+  "reserve": true
+ },
+ {
+  "id": "bcn-placa-espanya",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "광장",
+  "name": "스페인 광장",
+  "nameLocal": "Plaça d'Espanya",
+  "latlng": [
+   41.3745,
+   2.14848
+  ],
+  "address": "Plaça d'Espanya, 08014 Barcelona, Spain",
+  "note": "호텔에서 걸어갈 거리, 몬주익 가는 관문"
+ },
+ {
+  "id": "bcn-teleferic-montjuic",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "케이블카",
+  "name": "몬주익 케이블카",
+  "nameLocal": "Telefèric de Montjuïc",
+  "latlng": [
+   41.36884,
+   2.16303
+  ],
+  "address": "Avinguda de Miramar, 30, 08038 Barcelona, Spain",
+  "note": "몬주익 성까지 공중 산책, 항구 전망",
+  "closed": "연중무휴"
+ },
+ {
+  "id": "bcn-arenas",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "쇼핑",
+  "name": "아레나스 데 바르셀로나",
+  "nameLocal": "Arenas de Barcelona",
+  "latlng": [
+   41.37593,
+   2.1492
+  ],
+  "address": "Gran Via de les Corts Catalanes, 373-385, 08015 Barcelona, Spain",
+  "note": "투우장 개조 쇼핑몰, 옥상에서 스페인 광장 전망"
+ },
+ {
+  "id": "bcn-els-encants",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "시장",
+  "name": "엔칸츠 벼룩시장",
+  "nameLocal": "Mercat dels Encants",
+  "latlng": [
+   41.40136,
+   2.18526
+  ],
+  "address": "Carrer de los Castillejos, 158, 08013 Barcelona, Spain",
+  "note": "거울 지붕 아래 벼룩시장, 구경만 해도 재미",
+  "closed": "화요일, 목요일, 일요일 휴무"
+ },
+ {
+  "id": "bcn-chao-pescao",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "해산물",
+  "name": "차오 페스카오",
+  "nameLocal": "Chao Pescao",
+  "latlng": [
+   41.39191,
+   2.16708
+  ],
+  "address": "Carrer del Consell de Cent, 318, 08007 Barcelona, Spain",
+  "note": "진열대에서 고른 생선을 바로 구워줌",
+  "price": "1인 30~45유로",
+  "mustTry": "생선 구이, 오징어 튀김, 정어리 구이",
+  "reserve": true
+ },
+ {
+  "id": "bcn-tasqueta-de-blai",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "핀초스 바",
+  "name": "라 타스케타 데 블라이",
+  "nameLocal": "La Tasqueta de Blai",
+  "latlng": [
+   41.37334,
+   2.16527
+  ],
+  "address": "Carrer de Blai, 17, 08004 Barcelona, Spain",
+  "note": "핀초스 골목 블라이 거리의 인기 바",
+  "price": "1인 15~25유로",
+  "mustTry": "핀초스, 하우스 베르무트"
+ },
+ {
+  "id": "bcn-alcoba-azul",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "라 알코바 아술",
+  "nameLocal": "La Alcoba Azul",
+  "latlng": [
+   41.38289,
+   2.17553
+  ],
+  "address": "Carrer de Salomó ben Adret, 14, 08002 Barcelona, Spain",
+  "note": "촛불 켜진 중세풍 동굴 바, 저녁에 딱",
+  "price": "1인 15~25유로",
+  "mustTry": "토스타, 속 채운 피키요 고추"
+ },
+ {
+  "id": "bcn-la-rita",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카탈루냐 요리",
+  "name": "라 리타",
+  "nameLocal": "La Rita",
+  "latlng": [
+   41.39316,
+   2.16594
+  ],
+  "address": "Carrer d'Aragó, 279, 08007 Barcelona, Spain",
+  "note": "그라시아 거리 옆, 가성비 좋은 점심 코스",
+  "price": "1인 15~30유로",
+  "mustTry": "점심 메뉴 델 디아, 쌀 요리"
+ },
+ {
+  "id": "bcn-rekons",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "엠파나다",
+  "name": "레콘스",
+  "nameLocal": "Rekons",
+  "latlng": [
+   41.37423,
+   2.16323
+  ],
+  "address": "Carrer de Blai, 48, 08004 Barcelona, Spain",
+  "note": "아르헨티나식 엠파나다, 가볍게 한입",
+  "price": "1인 10~15유로",
+  "mustTry": "엠파나다, 밀라네사"
+ },
+ {
+  "id": "bcn-forn-mistral",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "베이커리",
+  "name": "포른 미스트랄",
+  "nameLocal": "Forn Mistral",
+  "latlng": [
+   41.38463,
+   2.1641
+  ],
+  "address": "Ronda de Sant Antoni, 96, 08001 Barcelona, Spain",
+  "note": "동네 사람들이 줄 서는 빵집",
+  "price": "1인 5~10유로",
+  "mustTry": "엔사이마다, 크루아상"
+ },
+ {
+  "id": "bcn-guell-tapas",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "구엘 타파스",
+  "nameLocal": "Güell Tapas",
+  "latlng": [
+   41.37861,
+   2.17369
+  ],
+  "address": "Carrer Nou de la Rambla, 20, 08001 Barcelona, Spain",
+  "note": "구엘 저택 바로 옆, 빠에야 평이 좋음",
+  "price": "1인 15~25유로",
+  "mustTry": "해산물 빠에야, 타파스"
+ },
+ {
+  "id": "bcn-el-glop-catalunya",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카탈루냐 요리",
+  "name": "엘 글롭 플라사 카탈루냐",
+  "nameLocal": "El Glop Plaça Catalunya",
+  "latlng": [
+   41.38945,
+   2.17062
+  ],
+  "address": "Carrer de Casp, 21, 08010 Barcelona, Spain",
+  "note": "카탈루냐 광장 근처 숯불 요리 노포",
+  "closed": "연중무휴",
+  "price": "1인 20~35유로",
+  "mustTry": "숯불 고기, 칼솟(제철), 크레마 카탈라나",
+  "reserve": true
+ },
+ {
+  "id": "bcn-charrito",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "지중해 요리",
+  "name": "차리토",
+  "nameLocal": "Restaurante Charrito",
+  "latlng": [
+   41.38844,
+   2.16398
+  ],
+  "address": "Carrer de la Diputació, 233, 08007 Barcelona, Spain",
+  "note": "테라스 인기, 쌀 요리와 타파스가 강점",
+  "price": "1인 30~45유로",
+  "mustTry": "빠에야, 먹물 쌀 요리, 갑오징어 구이, 브라바스",
+  "reserve": true
+ },
+ {
+  "id": "bcn-teleferic-tapas",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "텔레페릭",
+  "nameLocal": "Telefèric Barcelona",
+  "latlng": [
+   41.38953,
+   2.16075
+  ],
+  "address": "Plaça del Doctor Letamendi, 27, 08007 Barcelona, Spain",
+  "note": "나바라식 핀초스 맛집, 저녁엔 북적임",
+  "closed": "연중무휴",
+  "price": "1인 30~45유로",
+  "mustTry": "핀초스, 토르티야, 크로케타",
+  "reserve": true
+ },
+ {
+  "id": "bcn-gelida",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "카탈루냐 요리",
+  "name": "헬리다",
+  "nameLocal": "Bar Gelida",
+  "latlng": [
+   41.38293,
+   2.15696
+  ],
+  "address": "Carrer de la Diputació, 133, 08015 Barcelona, Spain",
+  "note": "1946년부터 이어온 동네 식당, 점심 코스가 저렴",
+  "closed": "일요일 휴무",
+  "price": "1인 15~25유로",
+  "mustTry": "메뉴 델 디아, 가정식 카탈루냐 요리"
+ },
+ {
+  "id": "bcn-casa-alfonso",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "타파스 바",
+  "name": "카사 알폰소",
+  "nameLocal": "Casa Alfonso",
+  "latlng": [
+   41.3901,
+   2.17306
+  ],
+  "address": "Carrer de Roger de Llúria, 6, 08010 Barcelona, Spain",
+  "note": "1934년 개업, 하몽과 크로케타 노포",
+  "price": "1인 25~40유로",
+  "mustTry": "하몽 이베리코, 크로케타, 보카디요"
+ },
+ {
+  "id": "bcn-luccianos",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "젤라토",
+  "name": "루치아노",
+  "nameLocal": "Lucciano's",
+  "latlng": [
+   41.38845,
+   2.16655
+  ],
+  "address": "Gran Via de les Corts Catalanes, 601, 08007 Barcelona, Spain",
+  "note": "한국 여행자 후기 많은 아르헨티나식 젤라토",
+  "price": "1인 4~7유로",
+  "mustTry": "둘세 데 레체 젤라토"
+ },
+ {
+  "id": "bcn-savta",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "샌드위치",
+  "name": "사브타",
+  "nameLocal": "Savta",
+  "latlng": [
+   41.38518,
+   2.16504
+  ],
+  "address": "Carrer dels Tallers, 76, 08001 Barcelona, Spain",
+  "note": "푹신한 수제 번 샌드위치, 가볍게 점심",
+  "price": "1인 10~15유로",
+  "mustTry": "수제 번 샌드위치"
+ },
+ {
+  "id": "bcn-gelaaati-di-marco",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "젤라토",
+  "name": "젤라티 디 마르코",
+  "nameLocal": "Gelaaati! Di Marco",
+  "latlng": [
+   41.3832,
+   2.17735
+  ],
+  "address": "Carrer de la Llibreteria, 7, 08002 Barcelona, Spain",
+  "note": "고딕 지구 산책길에 들르기 좋은 젤라토",
+  "closed": "연중무휴",
+  "price": "1인 3~6유로",
+  "mustTry": "피스타치오, 스트라치아텔라"
+ },
+ {
+  "id": "bcn-xurreria-san-roman",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "추로스",
+  "name": "추레리아 마누엘 산 로만",
+  "nameLocal": "Xurreria Manuel San Román",
+  "latlng": [
+   41.38222,
+   2.17515
+  ],
+  "address": "Carrer dels Banys Nous, 8, 08002 Barcelona, Spain",
+  "note": "1968년부터 이어온 추로스, 오후엔 줄이 김",
+  "price": "1인 3~6유로",
+  "mustTry": "추로스, 초콜라테"
+ },
+ {
+  "id": "bcn-federal-sant-antoni",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "브런치",
+  "name": "페데랄 카페 산 안토니",
+  "nameLocal": "Federal Café Sant Antoni",
+  "latlng": [
+   41.3769,
+   2.16289
+  ],
+  "address": "Carrer del Parlament, 39, 08015 Barcelona, Spain",
+  "note": "호텔에서 가까운 호주식 브런치 카페",
+  "closed": "연중무휴",
+  "price": "1인 12~20유로",
+  "mustTry": "에그 베네딕트, 팬케이크"
+ },
+ {
+  "id": "bcn-brunch-and-cake",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "브런치",
+  "name": "브런치 앤 케이크",
+  "nameLocal": "Brunch & Cake",
+  "latlng": [
+   41.38828,
+   2.16156
+  ],
+  "address": "Carrer d'Enric Granados, 19, 08007 Barcelona, Spain",
+  "note": "푸짐하고 사진 잘 나오는 에이샴플라 브런치",
+  "price": "1인 15~25유로",
+  "mustTry": "에그 베네딕트, 케이크"
+ },
+ {
+  "id": "bcn-milk-bar-bistro",
+  "cityId": "bcn",
+  "category": "food",
+  "kind": "브런치",
+  "name": "밀크 바 앤 비스트로",
+  "nameLocal": "Milk Bar & Bistro",
+  "latlng": [
+   41.38128,
+   2.18012
+  ],
+  "address": "Carrer d'en Gignàs, 21, 08002 Barcelona, Spain",
+  "note": "고딕 지구 20년 브런치 터줏대감",
+  "closed": "연중무휴",
+  "price": "1인 15~20유로",
+  "mustTry": "에그 베네딕트, 프렌치토스트, 샥슈카"
+ },
+ {
+  "id": "bcn-cripta-colonia-guell",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "건축물",
+  "name": "콜로니아 구엘 성당",
+  "nameLocal": "Cripta Gaudí, Colònia Güell",
+  "latlng": [
+   41.36365,
+   2.02778
+  ],
+  "address": "Carrer Claudi Güell, 6, 08690 Santa Coloma de Cervelló, Barcelona, Spain",
+  "note": "스페인 광장에서 FGC로 25분, 숲속 지하 성당",
+  "closed": "연중무휴",
+  "reserve": true
+ },
+ {
+  "id": "bcn-la-roca-village",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "쇼핑",
+  "name": "라 로카 빌리지",
+  "nameLocal": "La Roca Village",
+  "latlng": [
+   41.60963,
+   2.34334
+  ],
+  "address": "La Roca Village, 08430 La Roca del Vallès, Barcelona, Spain",
+  "note": "북부역에서 셔틀버스로 40분, 왕복 25유로",
+  "reserve": true
+ },
+ {
+  "id": "bcn-gothic-night",
+  "cityId": "bcn",
+  "category": "sight",
+  "kind": "야경 산책",
+  "name": "고딕 지구 야경 산책",
+  "nameLocal": "Barri Gòtic",
+  "latlng": [
+   41.3801,
+   2.17526
+  ],
+  "note": "레이알 광장에서 본 지구까지 약 2km, 천천히 1시간 반",
+  "path": [
+   [
+    41.38015,
+    2.17531
+   ],
+   [
+    41.38038,
+    2.17493
+   ],
+   [
+    41.38058,
+    2.17464
+   ],
+   [
+    41.38064,
+    2.17457
+   ],
+   [
+    41.38083,
+    2.17481
+   ],
+   [
+    41.38111,
+    2.17516
+   ],
+   [
+    41.38126,
+    2.17535
+   ],
+   [
+    41.38143,
+    2.17557
+   ],
+   [
+    41.38166,
+    2.17584
+   ],
+   [
+    41.38198,
+    2.17624
+   ],
+   [
+    41.38215,
+    2.17647
+   ],
+   [
+    41.38223,
+    2.17656
+   ],
+   [
+    41.38242,
+    2.1768
+   ],
+   [
+    41.38262,
+    2.17704
+   ],
+   [
+    41.38244,
+    2.17682
+   ],
+   [
+    41.38257,
+    2.17662
+   ],
+   [
+    41.38276,
+    2.17643
+   ],
+   [
+    41.38281,
+    2.17632
+   ],
+   [
+    41.38289,
+    2.17618
+   ],
+   [
+    41.38296,
+    2.1761
+   ],
+   [
+    41.38302,
+    2.17604
+   ],
+   [
+    41.38329,
+    2.17565
+   ],
+   [
+    41.38318,
+    2.17551
+   ],
+   [
+    41.38309,
+    2.17537
+   ],
+   [
+    41.3833,
+    2.17516
+   ],
+   [
+    41.38337,
+    2.17511
+   ],
+   [
+    41.38345,
+    2.1751
+   ],
+   [
+    41.38353,
+    2.17519
+   ],
+   [
+    41.38355,
+    2.17532
+   ],
+   [
+    41.38358,
+    2.17542
+   ],
+   [
+    41.38356,
+    2.17552
+   ],
+   [
+    41.38366,
+    2.17567
+   ],
+   [
+    41.38372,
+    2.17576
+   ],
+   [
+    41.38358,
+    2.176
+   ],
+   [
+    41.38343,
+    2.1762
+   ],
+   [
+    41.3833,
+    2.17641
+   ],
+   [
+    41.38343,
+    2.1762
+   ],
+   [
+    41.38358,
+    2.176
+   ],
+   [
+    41.38373,
+    2.17578
+   ],
+   [
+    41.38385,
+    2.17563
+   ],
+   [
+    41.38393,
+    2.17575
+   ],
+   [
+    41.38403,
+    2.17587
+   ],
+   [
+    41.38413,
+    2.176
+   ],
+   [
+    41.38424,
+    2.1759
+   ],
+   [
+    41.38429,
+    2.17583
+   ],
+   [
+    41.38444,
+    2.17596
+   ],
+   [
+    41.38443,
+    2.17608
+   ],
+   [
+    41.38443,
+    2.17624
+   ],
+   [
+    41.38418,
+    2.17668
+   ],
+   [
+    41.38413,
+    2.17677
+   ],
+   [
+    41.38403,
+    2.17691
+   ],
+   [
+    41.38397,
+    2.17699
+   ],
+   [
+    41.38391,
+    2.17706
+   ],
+   [
+    41.38398,
+    2.17715
+   ],
+   [
+    41.38404,
+    2.17723
+   ],
+   [
+    41.3841,
+    2.1773
+   ],
+   [
+    41.38404,
+    2.17723
+   ],
+   [
+    41.38398,
+    2.17715
+   ],
+   [
+    41.38393,
+    2.17708
+   ],
+   [
+    41.38383,
+    2.17717
+   ],
+   [
+    41.38375,
+    2.17732
+   ],
+   [
+    41.38363,
+    2.17753
+   ],
+   [
+    41.38352,
+    2.17768
+   ],
+   [
+    41.38364,
+    2.17793
+   ],
+   [
+    41.38388,
+    2.17823
+   ],
+   [
+    41.38406,
+    2.17846
+   ],
+   [
+    41.384,
+    2.17853
+   ],
+   [
+    41.38406,
+    2.1786
+   ],
+   [
+    41.38411,
+    2.17868
+   ],
+   [
+    41.38406,
+    2.17875
+   ],
+   [
+    41.384,
+    2.17885
+   ],
+   [
+    41.38388,
+    2.17901
+   ],
+   [
+    41.38386,
+    2.17921
+   ],
+   [
+    41.38384,
+    2.17935
+   ],
+   [
+    41.38374,
+    2.17984
+   ],
+   [
+    41.38371,
+    2.18014
+   ],
+   [
+    41.38367,
+    2.18041
+   ],
+   [
+    41.38363,
+    2.18059
+   ],
+   [
+    41.38358,
+    2.18088
+   ],
+   [
+    41.38353,
+    2.18149
+   ],
+   [
+    41.38359,
+    2.18157
+   ],
+   [
+    41.38378,
+    2.18173
+   ],
+   [
+    41.38385,
+    2.18179
+   ],
+   [
+    41.38412,
+    2.18199
+   ],
+   [
+    41.38433,
+    2.18215
+   ],
+   [
+    41.38425,
+    2.18235
+   ],
+   [
+    41.38424,
+    2.18248
+   ],
+   [
+    41.38441,
+    2.18258
+   ],
+   [
+    41.3846,
+    2.18271
+   ],
+   [
+    41.38473,
+    2.18279
+   ]
+  ],
+  "distanceKm": 1.8,
+  "stops": [
+   {
+    "name": "레이알 광장",
+    "nameLocal": "Plaça Reial",
+    "note": "가우디 가로등 불빛 아래 야자수 광장"
+   },
+   {
+    "name": "산 자우메 광장",
+    "nameLocal": "Plaça de Sant Jaume",
+    "note": "시청과 자치정부 청사가 마주 보는 곳"
+   },
+   {
+    "name": "산 펠립 네리 광장",
+    "nameLocal": "Plaça de Sant Felip Neri",
+    "note": "밤이면 더 고요한 작은 광장"
+   },
+   {
+    "name": "주교의 다리",
+    "nameLocal": "Pont del Bisbe",
+    "note": "골목 위 고딕 다리, 조명 받으면 최고"
+   },
+   {
+    "name": "바르셀로나 대성당",
+    "nameLocal": "Catedral de Barcelona (Pla de la Seu)",
+    "note": "정면 광장에서 보는 성당 야경"
+   },
+   {
+    "name": "왕의 광장",
+    "nameLocal": "Plaça del Rei",
+    "note": "중세 궁전에 둘러싸인 돌 광장"
+   },
+   {
+    "name": "산타 마리아 델 마르 성당",
+    "nameLocal": "Basílica de Santa Maria del Mar",
+    "note": "본 지구의 카탈루냐 고딕 성당"
+   },
+   {
+    "name": "본 거리",
+    "nameLocal": "Passeig del Born",
+    "note": "산책 끝은 바와 타파스 거리에서"
+   }
+  ]
+ }
+]

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>지도 상세 패널 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --paper:#F6F1E9; --surface:#FFFFFF; --sunken:#F1EBE1; --line:#E9E0D3; --line-strong:#D8CBB8;
+  --ink:#221E19; --ink-2:#4E463D; --muted:#73695C; --stroke:rgba(34,30,25,.20);
+  --terra-50:#FBF0E9; --terra-100:#F6DCCD; --terra-300:#E7A283; --terra-500:#C65A2E; --terra-600:#A9471F;
+  --azul-500:#22508F;
+  --ok:#3F7A44; --ok-bg:#E6F0E2; --warn:#A2700F; --warn-bg:#FBF0D6; --danger:#BE3A2A; --danger-bg:#FBE6E1;
+  --c-bcn:#E2683C; --c-bcn-bg:#FCE7DD; --c-bcn-fg:#9A3A16;
+  --c-mad:#B3343C; --c-mad-bg:#F8E0E1; --c-mad-fg:#8A2129;
+  --c-opo:#2C5DA3; --c-opo-bg:#E1EAF6; --c-opo-fg:#1F4478;
+  --c-lis:#E0A42A; --c-lis-bg:#FBEFD2; --c-lis-fg:#7D5A0E;
+  --c-agp:#2D8C80; --c-agp-bg:#DDF0ED; --c-agp-fg:#1C6359;
+  --land-es:#F3DCCB; --land-pt:#D9E4F2;
+  --serif:'Fraunces',Georgia,serif; --sans:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(34,30,25,.05),0 6px 20px rgba(34,30,25,.06);
+  --sh-2:0 2px 6px rgba(34,30,25,.06),0 18px 40px rgba(34,30,25,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7E0D5;color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none}
+.tnum{font-variant-numeric:tabular-nums}
+.page{max-width:1400px;margin:0 auto;padding:56px 32px 120px}
+.page-h{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.02em}
+.page-p{color:var(--ink-2);margin-top:8px;font-size:15px}
+.board{display:flex;flex-wrap:wrap;gap:40px 32px;margin-top:40px;align-items:flex-start}
+.slot-l{font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 12px 6px}
+.slot-l span{font-weight:500;color:var(--muted);margin-left:6px}
+
+.phone{width:390px;min-height:844px;background:var(--paper);border-radius:44px;box-shadow:0 0 0 10px #1c1a17,0 30px 60px rgba(0,0,0,.25);position:relative;overflow:hidden;padding-bottom:116px}
+.status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:600}
+.status i{display:flex;gap:6px}
+.status svg{width:17px;height:17px}
+.scr{padding:6px 16px 0}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;justify-content:space-around;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:24px;padding:10px 6px;box-shadow:var(--sh-2);z-index:1000}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);flex:1}
+.tab svg{width:22px;height:22px;stroke-width:1.9}
+.tab.on{color:var(--ink)}
+.tab.on svg{stroke-width:2.3}
+
+.eyebrow{font-size:12px;font-weight:700;color:var(--terra-600);letter-spacing:.02em}
+.h1{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.serif{font-family:var(--serif)}
+.k{font-size:12px;color:var(--muted);font-weight:500}
+.v{font-size:17px;font-weight:700;margin-top:2px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;margin:26px 4px 12px}
+.sec-t h3{font-size:17px;font-weight:700}
+.sec-t a{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;display:flex;align-items:center;gap:2px}
+.sec-t a svg{width:15px;height:15px}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.row{display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge svg{width:13px;height:13px}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-danger{background:var(--danger-bg);color:var(--danger)} .b-mute{background:var(--sunken);color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:600 14px var(--sans);white-space:nowrap;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--terra-500);color:#fff;box-shadow:0 6px 16px rgba(198,90,46,.28)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-soft{background:var(--sunken);color:var(--ink)}
+.btn-outline{background:var(--surface);color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.btn-sm{height:34px;padding:0 13px;font-size:13px}
+.btn-sm svg{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke);white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.chip i.dot{width:8px;height:8px;border-radius:50%}
+.chip svg{width:15px;height:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+
+/* 홈 */
+.hero{padding:8px 4px 4px}
+.hero-title{font:500 34px/1.05 var(--serif);letter-spacing:-.02em;margin-top:8px}
+.hero-title em{font-style:italic;color:var(--terra-500)}
+.hero-meta{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.dday-big{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:.9;color:var(--terra-500)}
+.summary{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:20px;box-shadow:var(--sh-2)}
+.summary .s-l{font-size:13px;color:rgba(255,255,255,.62)}
+.summary .s-n{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.summary .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
+.summary .bar b{display:block;height:100%;background:var(--terra-300);border-radius:99px}
+.next{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.08)}
+.next svg{width:18px;height:18px;color:var(--terra-300)}
+.next .t{font-size:14px;font-weight:600}
+.next .s{font-size:12px;color:rgba(255,255,255,.6);margin-top:1px}
+.next .d{margin-left:auto;font-size:17px;font-weight:800}
+
+/* 캘린더 */
+.calendar{padding:16px 12px 6px}
+.dows,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dows div{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:6px}
+.dows div:last-child{color:var(--danger)}
+.week{grid-template-rows:auto 26px 26px;row-gap:5px;padding:8px 0 10px}
+.week+.week{border-top:1px solid var(--line)}
+.date{grid-row:1;text-align:center;font-size:14px;font-weight:700;line-height:28px}
+.date span{display:inline-block;min-width:28px;height:28px;padding:0 4px;border-radius:999px}
+.date.out{color:var(--muted);font-weight:500}
+.date.sun{color:var(--danger)}
+.date.today span{background:var(--ink);color:#fff}
+.stay-pill{grid-row:2;margin:0 2px;border-radius:8px;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.stay-pill.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.stay-pill.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.stay-pill small{font-weight:500;opacity:.85;margin-left:4px;font-size:12px}
+.evt{grid-row:3;display:flex;justify-content:center;align-items:center;gap:2px;min-width:0}
+.evt svg{width:17px;height:17px;stroke-width:1.75;flex-shrink:0}
+.e-ok{color:var(--muted)} .e-need{color:var(--danger)} .e-tbd{color:var(--warn)}
+.cal-lg .week{grid-template-rows:auto 28px auto;padding:12px 0 14px;min-height:118px}
+.cal-lg .date{text-align:left;padding-left:8px;font-size:15px}
+.cal-lg .evt{flex-direction:column;align-items:stretch;gap:4px;padding:2px 6px 0;justify-content:flex-start}
+.cal-lg .evt div{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-lg .evt svg{width:15px;height:15px}
+.cal-lg .stay-pill{font-size:13px;margin:0 3px}
+
+/* 지도 일러스트 */
+.atlas{padding:10px 8px 4px;overflow:hidden}
+.atlas svg{display:block;width:100%;height:auto}
+.land{filter:drop-shadow(0 10px 14px rgba(120,80,40,.16))}
+
+/* 할 일 */
+.task{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px}
+.task-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.chk{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--line-strong);display:grid;place-items:center;margin-top:1px}
+.chk.lock{box-shadow:none;background:var(--sunken);color:var(--ink-2)}
+.chk svg{width:15px;height:15px}
+.task .t{font-size:15px;font-weight:700;line-height:1.4}
+.task .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;background:var(--sunken);color:var(--ink-2);font-size:12px;font-weight:600}
+.tag svg{width:13px;height:13px}
+.dday{text-align:right}
+.dday .n{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dday .s{font-size:12px;color:var(--ink-2);margin-top:4px;white-space:nowrap}
+.window{margin:14px 0 0 38px}
+.track{position:relative;height:6px;border-radius:99px;background:var(--sunken)}
+.track b{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.track i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 3px currentColor}
+.window-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:7px}
+.open-hint{display:flex;align-items:center;gap:6px;margin:12px 0 0 38px;padding:9px 12px;border-radius:var(--r-sm);background:var(--sunken);font-size:13px;color:var(--ink-2);font-weight:500}
+.open-hint svg{width:15px;height:15px}
+.group-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:22px 4px 10px}
+.group-h .cnt{font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--sunken)}
+.stack{display:grid;gap:10px}
+
+/* 예약 */
+.pass{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);position:relative}
+.pass-top{padding:18px 20px 16px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:16px}
+.iata{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.route-line{display:flex;align-items:center;gap:8px;color:var(--terra-500)}
+.route-line span{flex:1;border-top:1.5px dashed var(--line-strong)}
+.route-line svg{width:20px;height:20px}
+.pass-times{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+.pass-times .r{text-align:right}
+.pass-cut{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.pass-cut::before,.pass-cut::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.pass-cut::before{left:-29px} .pass-cut::after{right:-29px}
+.pass-bottom{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:14px 20px 18px;font-size:13px}
+.pass-bottom .val{font-weight:600}
+.stay{padding:18px}
+.city-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:italic 600 20px var(--serif);flex-shrink:0}
+.stay-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.time-tile{background:var(--sunken);border-radius:var(--r-md);padding:11px 13px}
+.time-tile .v{font-size:17px}
+.time-tile .sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.actions .btn{padding:0 8px;width:100%}
+.mini{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.mini .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.mini .t{font-size:16px;font-weight:700}
+.mini .s{font-size:13px;color:var(--muted);margin-top:2px}
+.month-h{font-size:13px;font-weight:700;color:var(--muted);margin:22px 4px 10px}
+
+/* 일정 */
+.city-head{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-top:6px}
+.city-head svg.stamp{width:92px;height:70px;flex-shrink:0}
+.day{margin-top:14px}
+.day-h{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px}
+.day-h .n{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.day-h .w{font-size:14px;font-weight:600;color:var(--ink-2)}
+.day-h .tag2{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.slot{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start}
+.slot+.slot{margin-top:8px}
+.slot .time{font-size:13px;font-weight:700;color:var(--ink-2);padding-top:15px;text-align:right}
+.item{padding:13px 14px;display:flex;align-items:center;gap:12px}
+.item .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.item .ic svg{width:19px;height:19px}
+.item .t{font-size:15px;font-weight:700}
+.item .s{font-size:12px;color:var(--muted);margin-top:2px}
+.memo{margin-top:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;color:var(--ink-2);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.memo svg{width:16px;height:16px;margin-top:2px;flex-shrink:0;color:var(--muted)}
+.memo.empty{color:var(--muted)}
+.idea{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* 지도 화면 */
+.map-scr{position:absolute;inset:0;padding-bottom:0}
+.map{position:absolute;inset:0}
+.map-top{position:absolute;top:50px;left:0;right:0;z-index:900;padding:6px 16px;display:grid;gap:8px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:950;background:var(--paper);border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(34,30,25,.14);padding:10px 16px 118px}
+.grab{width:40px;height:5px;border-radius:99px;background:var(--line-strong);margin:0 auto 12px}
+.place-row{display:flex;align-items:center;gap:12px;padding:10px 4px}
+.place-row+.place-row{border-top:1px solid var(--line)}
+.p-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.p-ic svg{width:17px;height:17px}
+.pin{width:32px;height:32px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.22);border:2.5px solid #fff}
+.pin svg{transform:rotate(45deg);width:14px;height:14px;color:#fff}
+.pin.big{width:42px;height:42px}
+.pin.big svg{width:18px;height:18px}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-tile-pane{filter:saturate(.5) sepia(.2) brightness(1.04) contrast(.95)}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.7)!important}
+
+/* PC */
+.desk{width:1280px;height:820px;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px rgba(0,0,0,.18);display:grid;grid-template-columns:232px 1fr 340px;overflow:hidden}
+.side{padding:28px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.side .logo{font:500 24px/1.05 var(--serif);letter-spacing:-.02em;padding:0 10px 22px}
+.side .logo em{font-style:italic;color:var(--terra-500)}
+.nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav svg{width:20px;height:20px}
+.nav.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.nav .cnt{margin-left:auto;font-size:12px;font-weight:700;background:var(--sunken);border-radius:99px;padding:2px 8px}
+.sync{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:0 12px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.main{padding:28px 32px;overflow:hidden}
+.aside{padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.mp-pc{position:relative;width:1180px;height:720px;border-radius:20px;overflow:hidden;box-shadow:var(--sh-2);background:var(--sunken)}
+.mp-map{position:absolute;inset:0;z-index:0}
+.mp-list{position:absolute;left:16px;top:16px;bottom:16px;width:380px;background:var(--paper);border-radius:28px;box-shadow:var(--sh-2);z-index:500;display:flex;flex-direction:column;overflow:hidden}
+.mp-sub{position:absolute;left:408px;top:16px;bottom:16px;width:360px;background:var(--surface);border-radius:28px;box-shadow:var(--sh-2);z-index:500;overflow:hidden;display:flex;flex-direction:column}
+.mp-chips{position:absolute;top:16px;left:784px;right:16px;z-index:500;display:flex;gap:8px;flex-wrap:wrap}
+.lh{padding:22px 20px 12px}
+.lh .c{font:italic 600 30px/1 var(--serif);color:var(--c-bcn-fg)}
+.stay{display:flex;align-items:center;gap:12px;margin:0 18px;padding:12px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh-1)}
+.fchips{display:flex;gap:6px;padding:12px 18px 10px;overflow:hidden}
+.fchips .chip{height:30px;font-size:12px;padding:0 11px}
+.grp{font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 22px 6px}
+.grp small{color:var(--muted);margin-left:4px}
+.lst{margin:0 16px;background:var(--surface);border-radius:20px;box-shadow:var(--sh-1);padding:4px}
+.rw{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
+.rw .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.rw .ic svg{width:18px;height:18px}
+.rw .t{font-size:14.5px;font-weight:700}
+.rw .s{font-size:12px;color:var(--muted);margin-top:1px}
+.rw .d{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-2);text-align:right}
+.rw.on{background:#ECEAF8}
+.rw.on .t{color:#5B4FB5}
+.hero{height:190px;background:var(--sunken) center/cover;position:relative;flex:none}
+.hero .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center}
+.hero .x svg{width:19px;height:19px}
+.hero small{position:absolute;right:10px;bottom:8px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.dt{padding:16px 18px;overflow:hidden;flex:1}
+.dt .n{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.tags{display:flex;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600}
+.facts{margin-top:12px;display:grid;gap:6px;border-radius:14px;background:var(--sunken);padding:10px 12px;font-size:13px}
+.facts div{display:flex;gap:8px;align-items:center}
+.facts svg{width:14px;height:14px;color:var(--muted)}
+.facts span{width:30px;color:var(--muted)}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.addph{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--stroke);margin-top:12px}
+.addph svg{width:15px;height:15px}
+.mob-map{position:absolute;left:0;right:0;top:0;height:400px;z-index:0}
+.mob-panel{position:absolute;left:0;right:0;bottom:0;top:360px;background:var(--paper);border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(34,30,25,.14);z-index:500;overflow:hidden;padding-top:10px}
+.mob-panel .grab{width:40px;height:5px;border-radius:99px;background:var(--line-strong);margin:0 auto 10px}
+.back{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 10px}
+.back a{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px 0 8px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);background:var(--surface);box-shadow:var(--sh-1)}
+.back a svg{width:18px;height:18px}
+.cap{max-width:1180px;margin-top:14px;font-size:13px;color:var(--ink-2);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="page-h">지도 상세 패널 시안</h1>
+  <p class="page-p">장소를 누르면 PC에서는 목록 옆에 서브 패널이 떠요. 목록은 그대로 두고 고른 장소만 강조해요. 폰에서는 패널이 상세 화면으로 바뀌고, 왼쪽 위 "목록"으로 돌아가면 보던 위치 그대로예요.</p>
+
+  <div class="board">
+    <div>
+      <div class="slot-l">지도<span>PC, 카사 바트요 선택</span></div>
+      <div class="mp-pc">
+        <div class="mp-map" id="map-pc"></div>
+        <div class="mp-chips"><span class="chip on" style="color:#F59B79">바르셀로나</span><span class="chip">마드리드</span><span class="chip">포르투</span><span class="chip">리스본</span><span class="chip">말라가</span></div>
+        <div class="mp-list">
+          <div class="lh"><div class="c">Barcelona</div><div class="k" style="margin-top:6px">4월 26일부터 5박</div></div>
+          <div class="stay"><div class="p-ic" style="background:var(--terra-50);color:var(--terra-500)"><i data-lucide="bed-double" style="color:var(--terra-500)"></i></div><div style="flex:1"><div class="k">거리 기준</div><div style="font-size:15px;font-weight:700">바르셀로 산츠 호텔</div></div><span class="btn btn-outline btn-sm"><i data-lucide="navigation"></i>숙소로</span></div>
+          <div class="fchips"><span class="chip on">전체</span><span class="chip"><i data-lucide="landmark"></i>관광 35</span><span class="chip"><i data-lucide="utensils"></i>맛집 37</span><span class="chip"><i data-lucide="footprints"></i>러닝 3</span></div>
+          <div class="grp">관광<small>35</small></div>
+          <div class="lst">
+            <div class="rw"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="t">스페인 광장</div><div class="s">호텔에서 걸어갈 거리</div></div><div class="d">9분<div class="k">0.7km</div></div></div>
+            <div class="rw on"><div class="ic" style="background:#5B4FB5;color:#fff"><i data-lucide="landmark"></i></div><div><div class="t">카사 바트요</div><div class="s">밤에 보는 용 비늘 지붕</div></div><div class="d">지하철<div class="k">2.4km</div></div></div>
+            <div class="rw"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="t">카사 밀라 (라 페드레라)</div><div class="s">굴뚝 병사들이 서 있는 옥상</div></div><div class="d">지하철<div class="k">2.7km</div></div></div>
+            <div class="rw"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="t">사그라다 파밀리아</div><div class="s">사전 예약 필수</div></div><div class="d">지하철<div class="k">3.9km</div></div></div>
+          </div>
+        </div>
+        <div class="mp-sub">
+          <div class="hero" id="hero-pc"><span class="x"><i data-lucide="x"></i></span><small>사진: Google</small></div>
+          <div class="dt">
+            <div class="row" style="gap:12px;align-items:flex-start">
+              <div class="p-ic" style="background:#5B4FB5;width:44px;height:44px;border-radius:14px"><i data-lucide="landmark" style="color:#fff"></i></div>
+              <div style="flex:1"><div class="n">카사 바트요</div><div class="k">Casa Batlló</div>
+                <div class="tags"><span class="tag" style="background:var(--sunken);color:var(--ink-2)">건축물</span><span class="tag" style="background:var(--warn-bg);color:var(--warn);font-weight:700">예약 권장</span></div></div>
+              <span class="tag" style="background:var(--sunken);color:var(--ink-2);font-weight:700">2.4km</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-top:10px">밤에 보는 용 비늘 지붕 외관이 멋져요</p>
+            <div class="facts"><div><i data-lucide="calendar-x"></i><span>휴무</span><b>연중무휴</b></div><div><i data-lucide="wallet"></i><span>가격</span><b>입장 35유로부터</b></div></div>
+            <span class="addph"><i data-lucide="image-plus"></i>사진 추가</span>
+            <div class="btn2"><span class="btn btn-dark"><i data-lucide="navigation"></i>길찾기</span><span class="btn btn-soft"><i data-lucide="map"></i>구글맵에서 보기</span></div>
+            <span class="btn btn-outline" style="width:100%;margin-top:8px"><i data-lucide="calendar-plus"></i>일정에 넣기</span>
+          </div>
+        </div>
+      </div>
+      <p class="cap">서브 패널은 목록과 같은 높이로 떠요. 목록에서 다른 장소를 누르면 내용만 바뀌고, X나 지도 빈 곳을 누르면 닫혀요. 지도는 두 패널 오른쪽 빈 공간 가운데에 고른 장소가 오도록 옮겨요.</p>
+    </div>
+  </div>
+
+  <div class="board">
+    <div>
+      <div class="slot-l">지도<span>폰, 목록</span></div>
+      <div class="phone" style="height:844px;padding-bottom:0">
+        <div class="mob-map" id="map-m1"></div>
+        <div class="status" style="position:relative;z-index:600"><span>9:41</span></div>
+        <div class="mob-panel">
+          <div class="grab"></div>
+          <div class="stay" style="margin:0 16px"><div style="flex:1"><div class="k">거리 기준</div><div style="font-size:15px;font-weight:700">바르셀로 산츠 호텔</div></div><span class="btn btn-outline btn-sm"><i data-lucide="navigation"></i>숙소로</span></div>
+          <div class="fchips" style="padding:12px 16px 4px"><span class="chip on">전체</span><span class="chip"><i data-lucide="landmark"></i>관광 35</span><span class="chip"><i data-lucide="utensils"></i>맛집 37</span></div>
+          <div class="grp" style="margin:10px 20px 6px">관광<small>35</small></div>
+          <div class="lst">
+            <div class="rw"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="t">스페인 광장</div><div class="s">호텔에서 걸어갈 거리</div></div><div class="d">9분</div></div>
+            <div class="rw"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="t">카사 바트요</div><div class="s">밤에 보는 용 비늘 지붕</div></div><div class="d">2.4km</div></div>
+            <div class="rw"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="t">카사 밀라</div><div class="s">굴뚝 병사들이 서 있는 옥상</div></div><div class="d">2.7km</div></div>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="tab"><i data-lucide="house"></i>홈</span><span class="tab"><i data-lucide="calendar-days"></i>일정</span><span class="tab"><i data-lucide="wallet"></i>예약</span><span class="tab"><i data-lucide="list-checks"></i>할 일</span><span class="tab on"><i data-lucide="map"></i>지도</span><span class="tab"><i data-lucide="receipt-text"></i>가계부</span></nav>
+      </div>
+    </div>
+
+    <div>
+      <div class="slot-l">지도<span>폰, 장소를 누른 뒤</span></div>
+      <div class="phone" style="height:844px;padding-bottom:0">
+        <div class="mob-map" id="map-m2"></div>
+        <div class="status" style="position:relative;z-index:600"><span>9:41</span></div>
+        <div class="mob-panel">
+          <div class="back"><a><i data-lucide="chevron-left"></i>목록</a><span class="tag" style="background:var(--sunken);color:var(--ink-2);font-weight:700">2.4km</span></div>
+          <div style="margin:0 16px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-1)">
+            <div class="hero" id="hero-m" style="height:110px"><small>사진: Google</small></div>
+            <div class="dt" style="padding:14px 16px">
+              <div class="n">카사 바트요</div><div class="k">Casa Batlló</div>
+              <div class="tags"><span class="tag" style="background:var(--sunken);color:var(--ink-2)">건축물</span><span class="tag" style="background:var(--warn-bg);color:var(--warn);font-weight:700">예약 권장</span></div>
+              <p style="font-size:13px;color:var(--ink-2);margin-top:8px">밤에 보는 용 비늘 지붕 외관이 멋져요</p>
+              <div class="facts"><div><i data-lucide="calendar-x"></i><span>휴무</span><b>연중무휴</b></div><div><i data-lucide="wallet"></i><span>가격</span><b>입장 35유로부터</b></div></div>
+              <div class="btn2"><span class="btn btn-dark"><i data-lucide="navigation"></i>길찾기</span><span class="btn btn-outline"><i data-lucide="calendar-plus"></i>일정에 넣기</span></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="tab"><i data-lucide="house"></i>홈</span><span class="tab"><i data-lucide="calendar-days"></i>일정</span><span class="tab"><i data-lucide="wallet"></i>예약</span><span class="tab"><i data-lucide="list-checks"></i>할 일</span><span class="tab on"><i data-lucide="map"></i>지도</span><span class="tab"><i data-lucide="receipt-text"></i>가계부</span></nav>
+      </div>
+      <p class="cap" style="max-width:390px">폰의 뒤로가기 동작(제스처, 뒤로 버튼)으로도 목록으로 돌아와요. 목록은 아까 보던 스크롤 위치 그대로예요.</p>
+    </div>
+  </div>
+</div>
+<script>
+const PIN = { stay: ['#C65A2E', 'bed-double'], sight: ['#5B4FB5', 'landmark'], food: ['#C2457A', 'utensils'] }
+const PTS = [['stay', 41.3793, 2.1399], ['sight', 41.3916, 2.1649, true], ['sight', 41.3953, 2.1619], ['sight', 41.4036, 2.1744], ['sight', 41.3745, 2.1485], ['food', 41.3818, 2.1716], ['food', 41.3742, 2.1657], ['food', 41.3878, 2.1532], ['sight', 41.3849, 2.1812], ['food', 41.3789, 2.1884]]
+function makeMap(id, center, zoom) {
+  const map = L.map(id, { zoomControl: false, attributionControl: false }).setView(center, zoom)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map)
+  PTS.forEach(([cat, lat, lng, sel]) => {
+    const [color, icon] = PIN[cat]
+    const big = cat === 'stay' || sel
+    const html = `<div class="pin ${big ? 'big' : ''}" style="background:${color};${sel ? 'box-shadow:0 0 0 6px rgba(91,79,181,.25),0 4px 10px rgba(0,0,0,.25)' : ''}"><i data-lucide="${icon}"></i></div>`
+    const s = big ? 42 : 32
+    L.marker([lat, lng], { icon: L.divIcon({ html, className: '', iconSize: [s, s], iconAnchor: [s * 0.15, s * 1.05] }) }).addTo(map)
+  })
+}
+makeMap('map-pc', [41.3905, 2.1220], 14)
+makeMap('map-m1', [41.3870, 2.1600], 13)
+makeMap('map-m2', [41.3935, 2.1649], 15)
+fetch('https://en.wikipedia.org/api/rest_v1/page/summary/Casa_Batll%C3%B3').then(r => r.json()).then(j => { const s = j.thumbnail?.source?.replace(/\/\d+px-/, '/960px-'); if (s) for (const id of ['hero-pc', 'hero-m']) document.getElementById(id).style.backgroundImage = `url(${s})` }).catch(() => {})
+setTimeout(() => lucide.createIcons(), 50)
+</script>
+</body>
+</html>

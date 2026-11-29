@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  --color-paper: #f6f1e9;
+  --color-surface: #ffffff;
+  --color-sunken: #f1ebe1;
+  --color-line: #e9e0d3;
+  --color-line-strong: #d8cbb8;
+  --color-ink: #221e19;
+  --color-ink-2: #4e463d;
+  --color-muted: #73695c;
+
+  --color-terra-50: #fbf0e9;
+  --color-terra-100: #f6dccd;
+  --color-terra-300: #e7a283;
+  --color-terra-500: #c65a2e;
+  --color-terra-600: #a9471f;
+  --color-azul-500: #22508f;
+
+  --color-ok: #3f7a44;
+  --color-ok-bg: #e6f0e2;
+  --color-warn: #a2700f;
+  --color-warn-bg: #fbf0d6;
+  --color-danger: #be3a2a;
+  --color-danger-bg: #fbe6e1;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-1: 0 1px 2px rgb(34 30 25 / 0.05), 0 6px 20px rgb(34 30 25 / 0.06);
+  --shadow-2: 0 2px 6px rgb(34 30 25 / 0.06), 0 18px 40px rgb(34 30 25 / 0.1);
+}
+
+:root {
+  --stroke: rgb(34 30 25 / 0.2);
+  --land-es: #f3dccb;
+  --land-pt: #d9e4f2;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.soft-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(34 30 25 / 0.22) transparent;
+  scrollbar-gutter: stable;
+}
+.soft-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 14px 0;
+}
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgb(34 30 25 / 0.18);
+  border: 3px solid transparent;
+  border-radius: 99px;
+  background-clip: padding-box;
+}
+.soft-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(34 30 25 / 0.32);
+  background-clip: padding-box;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #f2efe9;
+}
+.leaflet-tile-pane {
+  filter: saturate(0.5) sepia(0.2) brightness(1.04) contrast(0.95);
+}
+.pin-wrap {
+  background: none;
+  border: 0;
+}
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgb(255 255 255 / 0.7) !important;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  border: 2.5px solid #fff;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.22);
+}
+.pin svg {
+  transform: rotate(45deg);
+  width: 14px;
+  height: 14px;
+  color: #fff;
+}
+.pin.big {
+  width: 42px;
+  height: 42px;
+}
+.pin.big svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ticket-shadow {
+  filter: drop-shadow(0 2px 3px rgb(34 30 25 / 0.06)) drop-shadow(0 12px 18px rgb(34 30 25 / 0.08));
+}
+.ticket-top {
+  -webkit-mask: radial-gradient(circle 10px at 0 100%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 100%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 10px at 0 100%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 100%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+}
+.ticket-bottom {
+  -webkit-mask: radial-gradient(circle 10px at 0 0, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 0, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 10px at 0 0, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 0, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+}
+
+.run-map {
+  filter: saturate(0.35) sepia(0.15) contrast(0.92) brightness(1.03);
+}
+
+.land {
+  filter: drop-shadow(0 10px 14px rgb(120 80 40 / 0.16));
+}
+
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.45; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.8s ease-out infinite;
+}

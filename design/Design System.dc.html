@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>신혼여행 허브 디자인 시스템</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<style>
+:root{
+  --paper:#F6F1E9; --surface:#FFFFFF; --sunken:#F1EBE1; --line:#E9E0D3; --line-strong:#D8CBB8;
+  --ink:#221E19; --ink-2:#4E463D; --muted:#73695C; --stroke:rgba(34,30,25,.20);
+  --terra-50:#FBF0E9; --terra-100:#F6DCCD; --terra-300:#E7A283; --terra-500:#C65A2E; --terra-600:#A9471F; --terra-700:#7F3517;
+  --azul-50:#EAF0F8; --azul-100:#CCDBEF; --azul-500:#22508F; --azul-700:#183B6A;
+  --ok:#3F7A44; --ok-bg:#E6F0E2; --warn:#A2700F; --warn-bg:#FBF0D6; --danger:#BE3A2A; --danger-bg:#FBE6E1;
+  --c-bcn:#E2683C; --c-bcn-bg:#FCE7DD; --c-bcn-fg:#9A3A16; --c-bcn-on:#F59B79;
+  --c-mad:#B3343C; --c-mad-bg:#F8E0E1; --c-mad-fg:#8A2129; --c-mad-on:#F2939A;
+  --c-opo:#2C5DA3; --c-opo-bg:#E1EAF6; --c-opo-fg:#1F4478; --c-opo-on:#9BBDF0;
+  --c-lis:#E0A42A; --c-lis-bg:#FBEFD2; --c-lis-fg:#7D5A0E; --c-lis-on:#F3CA6E;
+  --c-agp:#2D8C80; --c-agp-bg:#DDF0ED; --c-agp-fg:#1C6359; --c-agp-on:#80D2C5;
+  --land-es:#F3DCCB; --land-pt:#D9E4F2;
+  --serif:'Fraunces',Georgia,serif; --sans:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(34,30,25,.05),0 6px 20px rgba(34,30,25,.06);
+  --sh-2:0 2px 6px rgba(34,30,25,.06),0 18px 40px rgba(34,30,25,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:64px 32px 120px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--terra-600)}
+.h-display{font-family:var(--serif);font-weight:500;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.h-display em{font-style:italic;color:var(--terra-500)}
+section{margin-top:88px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head .num{font-family:var(--serif);font-style:italic;color:var(--terra-500);font-size:22px}
+.sec-head h2{font-size:22px;font-weight:700}
+.sec-head p{flex-basis:100%;color:var(--muted);font-size:14px;margin-top:2px;line-height:1.6}
+.grid{display:grid;gap:16px}
+.lbl{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.lbl b{color:var(--ink-2);font-weight:600;display:block}
+.swatch{height:88px;border-radius:var(--r-md);display:flex;align-items:flex-end;padding:10px;font-size:11px;font-weight:600}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.specimen{background:var(--surface);border-radius:var(--r-lg);padding:28px;box-shadow:var(--sh-1)}
+.phone{max-width:390px;width:100%}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--ink-2);line-height:1.75}
+.note b{color:var(--ink)}
+.tnum{font-variant-numeric:tabular-nums}
+.cols-6{grid-template-columns:repeat(6,1fr)} .cols-5{grid-template-columns:repeat(5,1fr)} .cols-4{grid-template-columns:repeat(4,1fr)}
+.split{grid-template-columns:390px 1fr;gap:40px;align-items:start}
+.two-one{grid-template-columns:2fr 1fr} .half{grid-template-columns:1fr 1fr} .wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.pair{grid-template-columns:repeat(2,minmax(0,390px));gap:28px;align-items:start}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:600 14px var(--sans);border:0;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--terra-500);color:#fff;box-shadow:0 6px 16px rgba(198,90,46,.28)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-tint{background:var(--terra-50);color:var(--terra-600)}
+.btn-outline{background:var(--surface);color:var(--ink-2);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.btn-outline svg{stroke-width:1.75}
+.btn-soft{background:var(--sunken);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-sm{height:34px;padding:0 13px;font-size:13px}
+.btn-sm svg{width:15px;height:15px}
+.icon-btn{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:var(--surface);color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.icon-btn svg{width:19px;height:19px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge svg{width:13px;height:13px}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-danger{background:var(--danger-bg);color:var(--danger)} .b-mute{background:var(--sunken);color:var(--ink-2)}
+.city{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 5px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.city i{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font:italic 600 12px var(--serif)}
+.city.on{background:var(--ink);color:#fff;box-shadow:none}
+
+.pass{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);position:relative}
+.pass-top{padding:20px 22px 18px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:18px}
+.iata{font-family:var(--serif);font-size:42px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.route-line{display:flex;align-items:center;gap:8px;color:var(--terra-500)}
+.route-line span{flex:1;border-top:1.5px dashed var(--line-strong)}
+.route-line svg{width:20px;height:20px}
+.pass-times{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}
+.pass-times .r{text-align:right}
+.k{font-size:12px;color:var(--muted);font-weight:500}
+.v{font-size:17px;font-weight:700;margin-top:2px}
+.pass-cut{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.pass-cut::before,.pass-cut::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.pass-cut::before{left:-29px} .pass-cut::after{right:-29px}
+.pass-bottom{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:16px 22px 20px;font-size:13px}
+.pass-bottom .val{font-weight:600}
+
+.stay{padding:20px}
+.stay-head{display:flex;align-items:center;gap:12px}
+.city-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:italic 600 20px var(--serif);flex-shrink:0}
+.stay-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.time-tile{background:var(--sunken);border-radius:var(--r-md);padding:12px 14px}
+.time-tile .v{font-size:18px}
+.time-tile .sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.actions .btn{padding:0 8px;width:100%}
+
+.calendar{padding:18px 14px 8px}
+.dows,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dows div{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:8px}
+.dows div:last-child{color:var(--danger)}
+.week{grid-template-rows:auto 26px 30px;row-gap:6px;padding:10px 0 12px}
+.week+.week{border-top:1px solid var(--line)}
+.date{grid-row:1;text-align:center;font-size:14px;font-weight:700;line-height:28px}
+.date span{display:inline-block;min-width:28px;height:28px;padding:0 4px;border-radius:999px}
+.date.out{color:var(--muted);font-weight:500}
+.date.sun{color:var(--danger)}
+.date.today span{background:var(--ink);color:#fff}
+.stay-pill{grid-row:2;margin:0 2px;border-radius:8px;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.stay-pill.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.stay-pill.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.stay-pill small{font-weight:500;opacity:.8;margin-left:4px;font-size:12px}
+.evt{grid-row:3;display:flex;justify-content:center;gap:3px}
+.evt > i{width:22px;height:26px;display:grid;place-items:center}
+.evt svg{width:17px;height:17px;stroke-width:1.75}
+.e-ok{color:var(--muted)} .e-need{color:var(--danger)} .e-tbd{color:var(--warn)}
+
+.group-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:4px 2px 2px}
+.group-h .cnt{font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center}
+.task{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px}
+.task-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.chk{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--line-strong);display:grid;place-items:center;margin-top:1px}
+.chk.on{background:var(--ink);box-shadow:none;color:#fff}
+.chk svg{width:16px;height:16px}
+.task .t{font-size:15px;font-weight:700;line-height:1.4}
+.task .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;background:var(--sunken);color:var(--ink-2);font-size:12px;font-weight:600}
+.tag svg{width:13px;height:13px}
+.dday{text-align:right}
+.dday .n{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dday .s{font-size:12px;color:var(--ink-2);margin-top:4px;white-space:nowrap}
+.window{margin:14px 0 0 38px}
+.track{position:relative;height:6px;border-radius:99px;background:var(--sunken)}
+.track b{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.track i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 3px currentColor}
+.window-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:7px}
+.task.wait .t{color:var(--ink-2)}
+.task.done{box-shadow:none;background:rgba(255,255,255,.6)}
+.task.done .t{color:var(--ink-2);font-weight:600;text-decoration:line-through;text-decoration-color:var(--ink-2);text-decoration-thickness:1.5px}
+.open-hint{display:flex;align-items:center;gap:6px;margin:12px 0 0 38px;padding:9px 12px;border-radius:var(--r-sm);background:var(--sunken);font-size:13px;color:var(--ink-2);font-weight:500}
+.open-hint svg{width:15px;height:15px}
+
+.pin{width:36px;height:36px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.18);border:2.5px solid #fff;margin:0 auto}
+.pin svg{transform:rotate(45deg);width:16px;height:16px;color:#fff}
+.tabbar{display:flex;justify-content:space-around;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:24px;padding:10px 8px;box-shadow:var(--sh-2)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);flex:1}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--ink)}
+
+.atlas{position:relative;background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--sh-1);padding:24px;overflow:hidden}
+.atlas svg{display:block;width:100%;height:auto}
+.land{filter:drop-shadow(0 10px 14px rgba(120,80,40,.16))}
+.city-label{font:italic 600 15px var(--serif)}
+.city-sub{font:600 10.5px var(--sans);fill:var(--muted)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:12px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stamp{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:14px 14px 16px;position:relative;overflow:hidden}
+.stamp svg{display:block;width:100%;height:auto}
+.stamp .nm{font:italic 600 19px var(--serif);margin-top:6px}
+.stamp .dt{font-size:12px;color:var(--muted);margin-top:2px}
+
+.panel{width:380px;max-width:100%;height:680px;background:var(--paper);border-radius:28px;box-shadow:var(--sh-2);display:flex;flex-direction:column;overflow:hidden}
+.panel-top{padding:22px 18px 14px;display:grid;gap:14px}
+.panel-body{flex:1;overflow-y:auto;padding:4px 8px 18px 18px;display:grid;gap:18px;align-content:start;scrollbar-gutter:stable}
+.panel-body.fade{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent 100%)}
+.soft-scroll{scrollbar-width:thin;scrollbar-color:rgba(34,30,25,.22) transparent}
+.soft-scroll::-webkit-scrollbar{width:10px;height:10px}
+.soft-scroll::-webkit-scrollbar-track{background:transparent;margin:14px 0}
+.soft-scroll::-webkit-scrollbar-thumb{background:rgba(34,30,25,.18);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+.soft-scroll::-webkit-scrollbar-thumb:hover{background:rgba(34,30,25,.32);background-clip:padding-box;border:3px solid transparent}
+.sb-demo{height:150px;overflow-y:auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:14px 8px 14px 18px}
+.sb-demo p{font-size:13px;color:var(--ink-2);line-height:1.8}
+.panel-h{display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px}
+.base{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--sh-1)}
+.seg{display:flex;gap:6px;overflow:hidden}
+.seg span{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke);white-space:nowrap}
+.seg span.on{background:var(--ink);color:#fff;box-shadow:none}
+.seg b{font-weight:700;opacity:.6}
+.grp-h{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2);padding:0 4px;margin-bottom:6px}
+.grp-h small{font-size:12px;font-weight:600;color:var(--muted)}
+.plist{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:4px}
+.prow{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
+.prow.sel .n{color:var(--sel)}
+.prow.sel .pic{background:var(--sel)!important;color:#fff!important;box-shadow:0 4px 10px color-mix(in srgb,var(--sel) 35%,transparent)}
+.prow.sel .walk span{color:var(--sel)}
+.pic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.pic svg{width:18px;height:18px;stroke-width:1.9}
+.prow .n{font-size:14.5px;font-weight:700}
+.prow .d{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.walk{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex-shrink:0}
+.walk span{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.walk span svg{width:13px;height:13px}
+.walk small{font-size:11px;color:var(--muted)}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.run{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-1);padding:10px 12px 12px}
+.run svg.course{display:block;width:100%;height:58px;background:#E3F1E8;border-radius:10px}
+.run .n{font-size:13.5px;font-weight:700;margin-top:8px}
+.run .d{font-size:12px;color:var(--muted);margin-top:1px}
+.trip{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
+.trip .t{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--sunken);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.sel-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:16px}
+
+.sheet-demo{width:390px;max-width:100%;background:var(--paper);border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(34,30,25,.14);overflow:hidden}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px}
+.sheet-h h4{font-size:17px;font-weight:700}
+.sheet-x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2)}
+.sheet-b{display:grid;gap:12px;padding:0 20px 16px}
+.sheet-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 20px 22px}
+.segm{display:flex;background:var(--sunken);border-radius:999px;padding:4px}
+.segm span{flex:1;height:36px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink-2)}
+.segm span.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.fld{background:var(--surface);border-radius:var(--r-sm);padding:10px 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fld.focus{box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.fld .k{font-size:12px}
+.fld .val{font-size:15px;font-weight:600;margin-top:2px}
+.fld .ph{font-size:15px;color:var(--muted);margin-top:2px}
+.fld .memo{font-size:15px;line-height:1.6;color:var(--ink);margin-top:2px;min-height:72px}
+.dim{background:rgba(34,30,25,.4);border-radius:var(--r-xl);padding:120px 0 0;display:flex;justify-content:center;overflow:hidden}
+.memo-chip{display:flex;align-items:flex-start;gap:8px;border-radius:var(--r-sm);padding:10px 12px;font-size:13px;line-height:1.6;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface)}
+.memo-chip svg{width:14px;height:14px;margin-top:3px;color:var(--muted);flex-shrink:0}
+.ref-row{display:flex;align-items:center;gap:8px;background:var(--sunken);border-radius:var(--r-sm);padding:10px 12px;font-size:13px}
+.edit-btn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.edit-btn svg{width:14px;height:14px}
+.chip-s{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke);white-space:nowrap}
+.chip-s.on{background:var(--ink);color:#fff;box-shadow:none}
+
+.cchip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke);white-space:nowrap}
+.cchip.on{font-weight:700}
+.tk{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px}
+.tk-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.tk-chk{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;margin-top:1px}
+.tk-chk svg{width:16px;height:16px;color:#fff}
+.tk .t{font-size:15px;font-weight:700;line-height:1.4}
+.tk-tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.tk-tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:700}
+.tk-tag svg{width:13px;height:13px}
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.amen div{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--sunken);border-radius:var(--r-sm);padding:9px 10px}
+.amen div svg{width:16px;height:16px;flex-shrink:0}
+.amen div.no{color:var(--muted);background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.amen div.no span{text-decoration:line-through}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px}
+.facts dt{color:var(--muted)}
+.facts dd{font-weight:600}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.photos .ph{aspect-ratio:1;border-radius:10px;background-size:cover;background-position:center}
+.photos .add{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface)}
+.money-hero{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--sh-1);padding:20px}
+.stack-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin-top:14px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.legend b{margin-left:auto;font-weight:700}
+.exp{display:flex;align-items:center;gap:12px;padding:11px 10px}
+.exp+.exp{border-top:1px solid var(--line)}
+.exp .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.exp .ic svg{width:18px;height:18px}
+.exp .amt{margin-left:auto;text-align:right}
+.exp .amt b{display:block;font-size:15px;font-weight:800}
+.exp .amt small{font-size:11.5px;color:var(--muted)}
+.cur{display:flex;background:var(--sunken);border-radius:999px;padding:3px}
+.cur span{height:30px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink-2)}
+.cur span.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.big-amt{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.town-head{border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:var(--sh-1)}
+.town-img{height:120px;background-size:cover;background-position:center;position:relative}
+.town-img small{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.85}
+.route-steps{display:grid;gap:0}
+.rstep{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0}
+.rstep .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sunken);color:var(--ink-2)}
+.rstep .dot svg{width:15px;height:15px}
+
+.sk{display:block;width:100%;height:auto}
+.rcard{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:12px}
+.rthumb{width:120px;flex-shrink:0;border-radius:14px;overflow:hidden}
+.rstats{display:flex;gap:12px;margin-top:4px;font-size:12.5px;color:var(--ink-2)}
+.rstats b{font-weight:800;color:var(--ink)}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat4 div{background:var(--surface);border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--sh-1)}
+.stat4 b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.vp{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:9px 4px}
+.vp+.vp{border-top:1px solid var(--line)}
+.vp i{width:24px;height:24px;border-radius:50%;background:#C65A2E;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+.log{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px}
+.log+.log{border-top:1px solid var(--line)}
+.feel{display:inline-flex;height:22px;padding:0 8px;border-radius:8px;font-size:11.5px;font-weight:700;align-items:center}
+
+@media (max-width:760px){
+  .wrap{padding:40px 16px 80px}
+  .h-display{font-size:40px}
+  section{margin-top:64px}
+  .cols-6,.cols-5,.cols-4{grid-template-columns:1fr 1fr}
+  .split,.pair,.two-one,.half,.wide{grid-template-columns:minmax(0,1fr)}
+  .specimen{padding:20px}
+  .type-row{flex-direction:column;align-items:flex-start!important;gap:6px!important}
+  .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atlas{padding:12px}
+  .pins{grid-template-columns:repeat(4,1fr)!important;row-gap:16px!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">신혼여행 허브 디자인 시스템 v2</div>
+  <h1 class="h-display" style="margin-top:14px">Spain <em>&amp;</em> Portugal</h1>
+  <p class="note" style="margin-top:18px;max-width:600px;font-size:16px">
+    평소엔 여행 잡지를 넘기듯 보기 좋게, 여행 중엔 한 손으로 바로 찾을 수 있게.
+    제목과 도시 이름은 세리프로 분위기를 내고, 시간과 날짜처럼 바로 봐야 하는 숫자는 굵은 고딕으로 크게 보여줘요.
+  </p>
+</header>
+
+<section>
+  <div class="sec-head"><span class="num">01</span><h2>색</h2><p>따뜻한 종이색 바탕에 테라코타를 주색으로, 포르투 타일의 파랑을 보조색으로 써요.</p></div>
+  <div class="grid cols-6">
+    <div><div class="swatch" style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)">Paper</div><div class="lbl"><b>paper #F6F1E9</b>앱 배경</div></div>
+    <div><div class="swatch" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)">Surface</div><div class="lbl"><b>surface #FFFFFF</b>카드</div></div>
+    <div><div class="swatch" style="background:var(--sunken)">Sunken</div><div class="lbl"><b>sunken #F1EBE1</b>카드 안 정보 칸</div></div>
+        <div><div class="swatch" style="background:var(--muted);color:#fff">Muted</div><div class="lbl"><b>muted #73695C</b>날짜, 라벨처럼 작은 글자</div></div>
+    <div><div class="swatch" style="background:var(--ink-2);color:#fff">Ink 2</div><div class="lbl"><b>ink-2 #4E463D</b>보조 글자</div></div>
+    <div><div class="swatch" style="background:var(--ink);color:#fff">Ink</div><div class="lbl"><b>ink #221E19</b>본문, 진한 버튼</div></div>
+  </div>
+  <p class="note" style="margin-top:14px">흰 카드 위에서 가장 흐린 글자인 muted도 대비 4.5:1 이상을 지켜요. 이보다 흐린 색은 글자에 쓰지 않아요.</p>
+
+  <div class="grid two-one" style="margin-top:24px">
+    <div>
+      <div style="display:flex;border-radius:var(--r-md);overflow:hidden">
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--terra-50);color:var(--terra-700)">50</div>
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--terra-100);color:var(--terra-700)">100</div>
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--terra-300);color:var(--terra-700)">300</div>
+        <div class="swatch" style="flex:1.4;border-radius:0;background:var(--terra-500);color:#fff">500</div>
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--terra-600);color:#fff">600</div>
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--terra-700);color:#fff">700</div>
+      </div>
+      <div class="lbl"><b>테라코타</b>가장 중요한 버튼, D-day 숫자. 채운 버튼은 한 화면에 하나만.</div>
+    </div>
+    <div>
+      <div style="display:flex;border-radius:var(--r-md);overflow:hidden">
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--azul-50);color:var(--azul-700)">50</div>
+        <div class="swatch" style="flex:1;border-radius:0;background:var(--azul-100);color:var(--azul-700)">100</div>
+        <div class="swatch" style="flex:1.4;border-radius:0;background:var(--azul-500);color:#fff">500</div>
+      </div>
+      <div class="lbl"><b>아줄레주 블루</b>링크, 길찾기처럼 밖으로 나가는 동작</div>
+    </div>
+  </div>
+
+  <div class="grid cols-5" style="margin-top:24px">
+    <div><div class="swatch" style="background:var(--c-bcn);color:#fff;font:italic 500 19px var(--serif)">Barcelona</div><div class="lbl"><b>바르셀로나</b>가우디 타일의 주황</div></div>
+    <div><div class="swatch" style="background:var(--c-mad);color:#fff;font:italic 500 19px var(--serif)">Madrid</div><div class="lbl"><b>마드리드</b>마드리드 레드</div></div>
+    <div><div class="swatch" style="background:var(--c-opo);color:#fff;font:italic 500 19px var(--serif)">Porto</div><div class="lbl"><b>포르투</b>아줄레주 파랑</div></div>
+    <div><div class="swatch" style="background:var(--c-lis);color:#3a2a06;font:italic 500 19px var(--serif)">Lisboa</div><div class="lbl"><b>리스본</b>트램 노랑</div></div>
+    <div><div class="swatch" style="background:var(--c-agp);color:#fff;font:italic 500 19px var(--serif)">Málaga</div><div class="lbl"><b>말라가</b>지중해 청록</div></div>
+  </div>
+  <p class="note" style="margin-top:14px">도시 색은 캘린더의 숙박 표시, 도시 칩, 지도에만 써요. 예약 상태를 나타낼 때는 쓰지 않아요.
+    화면에서는 진한 원색 대신 <b>연한 바탕에 진한 글자</b>로 써요.</p>
+  <div class="row" style="margin-top:12px;gap:8px">
+    <span class="badge" style="background:var(--c-bcn-bg);color:var(--c-bcn-fg)">바르셀로나</span>
+    <span class="badge" style="background:var(--c-mad-bg);color:var(--c-mad-fg)">마드리드</span>
+    <span class="badge" style="background:var(--c-opo-bg);color:var(--c-opo-fg)">포르투</span>
+    <span class="badge" style="background:var(--c-lis-bg);color:var(--c-lis-fg)">리스본</span>
+    <span class="badge" style="background:var(--c-agp-bg);color:var(--c-agp-fg)">말라가</span>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">02</span><h2>글자</h2><p>Fraunces는 분위기를, Pretendard는 정보를 맡아요.</p></div>
+  <div class="specimen grid" style="gap:26px">
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>디스플레이</b>Fraunces 500, 44</span><span style="font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1.1">Barcelona <em style="color:var(--terra-500)">5 nights</em></span></div>
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>큰 숫자</b>Pretendard 800, 56</span><span class="tnum" style="font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1">D-148</span></div>
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>화면 제목</b>Pretendard 700, 22</span><span style="font-size:22px;font-weight:700">바르셀로나에서 마드리드로</span></div>
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>카드 제목</b>Pretendard 700, 17</span><span style="font-size:17px;font-weight:700">쁘띠 팰리스 트리발</span></div>
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>본문</b>Pretendard 400, 15</span><span style="font-size:15px;line-height:1.6;color:var(--ink-2);max-width:620px">체크인은 밤 12시까지예요. 늦을 것 같으면 숙소에 미리 메시지를 보내 두세요.</span></div>
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>라벨</b>Pretendard 500, 12</span><span class="row k" style="gap:18px"><span>출발</span><span>도착</span><span>체크인</span><span>좌석</span></span></div>
+    <div class="row type-row" style="align-items:baseline;gap:28px"><span class="lbl" style="width:150px;margin:0"><b>도시 이름</b>Fraunces Italic 600, 20</span><span style="font-family:var(--serif);font-style:italic;font-weight:600;font-size:20px;color:var(--c-opo-fg)">Porto</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">03</span><h2>모양과 그림자</h2><p>테두리나 색 띠 없이, 둥근 모서리와 옅은 그림자로 면을 나눠요.</p></div>
+  <div class="grid cols-4">
+    <div><div class="card" style="height:96px;border-radius:var(--r-sm)"></div><div class="lbl"><b>10</b>체크박스, 작은 칩</div></div>
+    <div><div class="card" style="height:96px;border-radius:var(--r-md)"></div><div class="lbl"><b>14</b>카드 안의 정보 칸</div></div>
+    <div><div class="card" style="height:96px;border-radius:var(--r-lg)"></div><div class="lbl"><b>20</b>카드, 티켓</div></div>
+    <div><div class="card" style="height:96px;border-radius:var(--r-xl);box-shadow:var(--sh-2)"></div><div class="lbl"><b>28, 진한 그림자</b>홈 상단 요약, 바텀시트</div></div>
+  </div>
+  <div class="grid half" style="gap:28px;margin-top:28px;align-items:center">
+    <div class="sb-demo soft-scroll">
+      <p>스크롤 막대는 얇고 둥글게, 바탕 없이 손잡이만 보여요. 평소엔 옅게 있다가 마우스를 올리면 진해져요.</p>
+      <p>막대는 카드의 둥근 모서리에 닿지 않도록 위아래로 14px 띄우고, 가장자리에서 3px 안쪽으로 들어와 있어요.</p>
+      <p>스크롤이 생겨도 내용이 옆으로 밀리지 않게 막대 자리를 미리 비워 둬요.</p>
+      <p>모바일에서는 기기 기본 스크롤 막대를 그대로 써요. 손가락으로 움직일 때만 잠깐 보이기 때문이에요.</p>
+      <p>이 칸을 스크롤해서 직접 확인해 보세요.</p>
+    </div>
+    <div class="lbl" style="margin:0"><b>스크롤 막대</b>폭 10px 안에 손잡이 4px, 잉크색 18%이고 마우스를 올리면 32%. 카드 안 목록이나 지도 패널처럼 안쪽에서 스크롤되는 곳에 써요.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">04</span><h2>버튼과 칩</h2><p>손가락으로 누르기 편하게 높이 44를 기본으로 해요.</p></div>
+  <div class="specimen grid" style="gap:22px">
+    <div class="row">
+      <button class="btn btn-primary"><i data-lucide="plus"></i>할 일 추가</button>
+      <button class="btn btn-dark"><i data-lucide="navigation"></i>길찾기</button>
+      <button class="btn btn-tint"><i data-lucide="map-pin"></i>숙소 위치</button>
+      <button class="btn btn-outline"><i data-lucide="phone"></i>전화</button>
+      <button class="btn btn-ghost">전체 보기</button>
+      <span class="icon-btn"><i data-lucide="copy"></i></span>
+    </div>
+    <div class="row">
+      <button class="btn btn-outline btn-sm"><i data-lucide="map"></i>구글맵</button>
+      <button class="btn btn-outline btn-sm"><i data-lucide="external-link"></i>예약 페이지</button>
+      <button class="btn btn-tint btn-sm"><i data-lucide="route"></i>코스 보기</button>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="city on"><i style="background:var(--c-bcn);color:#fff">B</i>바르셀로나</span>
+      <span class="city"><i style="background:var(--c-mad-bg);color:var(--c-mad-fg)">M</i>마드리드</span>
+      <span class="city"><i style="background:var(--c-opo-bg);color:var(--c-opo-fg)">P</i>포르투</span>
+      <span class="city"><i style="background:var(--c-lis-bg);color:var(--c-lis-fg)">L</i>리스본</span>
+      <span class="city"><i style="background:var(--c-agp-bg);color:var(--c-agp-fg)">M</i>말라가</span>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="badge b-ok"><i data-lucide="check"></i>예약 완료</span>
+      <span class="badge b-danger"><i data-lucide="circle-alert"></i>예약 전</span>
+      <span class="badge b-warn"><i data-lucide="clock-3"></i>날짜 미정</span>
+      <span class="badge b-mute"><i data-lucide="lock"></i>1월 15일 오픈</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">05</span><h2>예약 카드</h2><p>모바일 폭 390을 기준으로 맞췄어요. 가장 자주 확인하는 정보가 가장 크게 보여요.</p></div>
+  <div class="grid pair">
+    <div class="pass phone">
+      <div class="pass-top">
+        <div class="row" style="justify-content:space-between">
+          <span class="badge b-ok"><i data-lucide="check"></i>예약 완료</span>
+          <span class="k">OZ0511 <span style="color:var(--ink-2)">KE로 변경</span></span>
+        </div>
+        <div class="pass-route">
+          <div class="iata">ICN</div>
+          <div class="route-line"><span></span><i data-lucide="plane"></i><span></span></div>
+          <div class="iata">BCN</div>
+        </div>
+        <div class="pass-times">
+          <div><div class="k">인천 출발</div><div class="v tnum">11:50</div></div>
+          <div class="r"><div class="k">바르셀로나 도착</div><div class="v tnum">19:10</div></div>
+        </div>
+        <div class="k" style="margin-top:12px;color:var(--ink-2);font-weight:600">4월 26일 월요일</div>
+      </div>
+      <div class="pass-cut"></div>
+      <div class="pass-bottom">
+        <span class="k">좌석</span><span class="val">일반석 2석</span>
+        <span class="k">탑승객</span><span class="val">HONG GILDONG<br/>KIM YOUNGHEE</span>
+      </div>
+    </div>
+
+    <div class="card stay phone">
+      <div class="stay-head">
+        <div class="city-mark" style="background:var(--c-mad-bg);color:var(--c-mad-fg)">M</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:700;color:var(--c-mad-fg)">마드리드 3박</div>
+          <div class="k" style="margin-top:1px">5월 1일 ~ 5월 4일</div>
+        </div>
+        <span class="badge b-ok">예약 완료</span>
+      </div>
+      <div style="font-size:19px;font-weight:700;margin-top:16px">쁘띠 팰리스 트리발</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px">스탠다드 더블룸, 환불 불가</div>
+      <div class="stay-times">
+        <div class="time-tile"><div class="k">체크인</div><div class="v">5/1 토</div><div class="sub tnum">14:00부터</div></div>
+        <div class="time-tile"><div class="k">체크아웃</div><div class="v">5/4 화</div><div class="sub tnum">12:00까지</div></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-dark"><i data-lucide="navigation"></i>길찾기</button>
+        <button class="btn btn-soft"><i data-lucide="map-pin"></i>위치</button>
+        <button class="btn btn-soft"><i data-lucide="phone"></i>전화</button>
+      </div>
+    </div>
+
+    <div class="card phone" style="padding:16px 18px;display:flex;gap:14px;align-items:center">
+      <div style="width:46px;height:46px;border-radius:14px;background:var(--danger-bg);color:var(--danger);display:grid;place-items:center;flex-shrink:0"><i data-lucide="train-front"></i></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:16px;font-weight:700">바르셀로나에서 마드리드</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">5월 1일 토요일, 약 2시간 30분</div>
+      </div>
+      <span class="badge b-danger">예약 전</span>
+    </div>
+
+    <div class="card phone" style="padding:16px 18px;display:flex;gap:14px;align-items:center">
+      <div style="width:46px;height:46px;border-radius:14px;background:var(--warn-bg);color:var(--warn);display:grid;place-items:center;flex-shrink:0"><i data-lucide="trophy"></i></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:16px;font-weight:700">아틀레티코 대 알라베스</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">라리가 34라운드, 이강인 출전</div>
+      </div>
+      <span class="badge b-warn">날짜 미정</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">06</span><h2>여행 캘린더</h2><p>월요일부터 시작해요. 출발일 4월 26일이 월요일이라 3주가 꼭 맞게 들어가요. 숙박은 일정 막대처럼 날짜 위를 가로질러 보여줘요.</p></div>
+  <div class="grid split">
+    <div class="card calendar phone">
+      <div class="dows"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div></div>
+      <div class="week">
+        <div class="date" style="grid-column:1"><span>26</span></div>
+        <div class="date" style="grid-column:2"><span>27</span></div>
+        <div class="date today" style="grid-column:3"><span>28</span></div>
+        <div class="date" style="grid-column:4"><span>29</span></div>
+        <div class="date" style="grid-column:5"><span>30</span></div>
+        <div class="date" style="grid-column:6"><span>5/1</span></div>
+        <div class="date sun" style="grid-column:7"><span>2</span></div>
+        <div class="stay-pill" style="grid-column:1/span 5;background:var(--c-bcn-bg);color:var(--c-bcn-fg)">바르셀로나<small>5박</small></div>
+        <div class="stay-pill cont-r" style="grid-column:6/span 2;background:var(--c-mad-bg);color:var(--c-mad-fg)">마드리드<small>3박</small></div>
+        <div class="evt" style="grid-column:1"><i class="e-ok"><i data-lucide="plane-landing"></i></i></div>
+        <div class="evt" style="grid-column:3"><i class="e-need"><i data-lucide="ticket"></i></i></div>
+        <div class="evt" style="grid-column:6"><i class="e-need"><i data-lucide="train-front"></i></i></div>
+        <div class="evt" style="grid-column:7"><i class="e-tbd"><i data-lucide="trophy"></i></i></div>
+      </div>
+      <div class="week">
+        <div class="date" style="grid-column:1"><span>3</span></div>
+        <div class="date" style="grid-column:2"><span>4</span></div>
+        <div class="date" style="grid-column:3"><span>5</span></div>
+        <div class="date" style="grid-column:4"><span>6</span></div>
+        <div class="date" style="grid-column:5"><span>7</span></div>
+        <div class="date" style="grid-column:6"><span>8</span></div>
+        <div class="date sun" style="grid-column:7"><span>9</span></div>
+        <div class="stay-pill cont-l" style="grid-column:1;background:var(--c-mad-bg);color:var(--c-mad-fg)"></div>
+        <div class="stay-pill" style="grid-column:2/span 4;background:var(--c-opo-bg);color:var(--c-opo-fg)">포르투<small>4박</small></div>
+        <div class="stay-pill cont-r" style="grid-column:6/span 2;background:var(--c-lis-bg);color:var(--c-lis-fg)">리스본<small>3박</small></div>
+        <div class="evt" style="grid-column:2"><i class="e-need"><i data-lucide="plane"></i></i></div>
+        <div class="evt" style="grid-column:6"><i class="e-need"><i data-lucide="train-front"></i></i></div>
+      </div>
+      <div class="week">
+        <div class="date" style="grid-column:1"><span>10</span></div>
+        <div class="date" style="grid-column:2"><span>11</span></div>
+        <div class="date" style="grid-column:3"><span>12</span></div>
+        <div class="date" style="grid-column:4"><span>13</span></div>
+        <div class="date" style="grid-column:5"><span>14</span></div>
+        <div class="date" style="grid-column:6"><span>15</span></div>
+        <div class="date out sun" style="grid-column:7"><span>16</span></div>
+        <div class="stay-pill cont-l" style="grid-column:1;background:var(--c-lis-bg);color:var(--c-lis-fg)"></div>
+        <div class="stay-pill" style="grid-column:2/span 3;background:var(--c-agp-bg);color:var(--c-agp-fg)">말라가<small>3박</small></div>
+        <div class="stay-pill" style="grid-column:5/span 2;background:var(--sunken);color:var(--ink-2)">귀국</div>
+        <div class="evt" style="grid-column:2"><i class="e-need"><i data-lucide="plane"></i></i></div>
+        <div class="evt" style="grid-column:5"><i class="e-need"><i data-lucide="train-front"></i></i><i class="e-ok"><i data-lucide="plane-takeoff"></i></i></div>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <p class="note"><b>숙박 막대</b>는 그날 밤 자는 도시예요. 이동하는 날은 새 도시 막대가 그날부터 시작해서, 막대가 바뀌는 곳이 곧 이동일이에요.
+        다음 주로 이어지는 막대는 맞닿는 쪽 모서리를 각지게 해서 이어진다는 걸 보여줘요.</p>
+      <p class="note"><b>일정 아이콘</b>은 배경 없이 선 색으로만 상태를 보여줘요. 하루 최대 2개까지예요.
+        <span style="color:var(--danger);font-weight:600">빨간색</span>은 아직 예약 전,
+        <span style="color:var(--warn);font-weight:600">노란색</span>은 날짜 미정, 회색은 예약을 마친 일정이에요.</p>
+      <p class="note"><b>오늘</b>은 날짜 숫자를 검은 원으로 표시해요. 날짜를 누르면 그날 일정이 아래에서 올라와요.</p>
+      <p class="note"><b>PC</b>에서는 칸이 넓어지니 아이콘 옆에 "가우디 투어"처럼 일정 이름도 함께 보여줘요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">07</span><h2>할 일</h2><p>무엇을, 언제까지, 어떤 예약과 관련된 일인지 카드 하나에 담았어요. 예약이 열린 날부터 마감까지 얼마나 지났는지도 막대로 보여줘요.</p></div>
+  <div class="grid split">
+    <div class="grid phone" style="gap:10px">
+      <div class="group-h" style="color:var(--danger)">마감 임박 <span class="cnt" style="background:var(--danger-bg)">1</span></div>
+      <div class="task">
+        <div class="task-top">
+          <span class="chk"></span>
+          <div>
+            <div class="t">마드리드에서 포르투 가는 항공권</div>
+            <div class="meta"><span class="tag"><i data-lucide="plane"></i>5/4 화</span><span class="tag">교통</span></div>
+          </div>
+          <div class="dday"><div class="n tnum" style="color:var(--danger)">D-12</div><div class="s">2/28 마감</div></div>
+        </div>
+        <div class="window">
+          <div class="track" style="color:var(--danger)"><b style="width:86%;background:var(--danger-bg)"></b><i style="left:86%"></i></div>
+          <div class="window-l"><span>지금 예약 가능</span><span>12일 남음</span></div>
+        </div>
+      </div>
+
+      <div class="group-h" style="margin-top:12px">지금 예약 가능 <span class="cnt" style="background:var(--sunken)">5</span></div>
+      <div class="task">
+        <div class="task-top">
+          <span class="chk"></span>
+          <div>
+            <div class="t">가우디 투어 신청</div>
+            <div class="meta"><span class="tag"><i data-lucide="ticket"></i>바르셀로나</span><span class="tag">투어</span></div>
+          </div>
+          <div class="dday"><div class="n tnum">D-106</div><div class="s">3/15 마감</div></div>
+        </div>
+        <div class="window">
+          <div class="track" style="color:var(--ink)"><b style="width:8%;background:var(--line-strong)"></b><i style="left:8%"></i></div>
+          <div class="window-l"><span>지금 예약 가능</span><span>여유 있어요</span></div>
+        </div>
+      </div>
+
+      <div class="group-h" style="margin-top:12px;color:var(--ink-2)">아직 안 열림 <span class="cnt" style="background:var(--sunken)">8</span></div>
+      <div class="task wait">
+        <div class="task-top">
+          <span class="chk" style="box-shadow:none;background:var(--sunken);color:var(--ink-2)"><i data-lucide="lock"></i></span>
+          <div>
+            <div class="t">바르셀로나에서 마드리드 가는 기차</div>
+            <div class="meta"><span class="tag"><i data-lucide="train-front"></i>5/1 토</span><span class="tag">교통</span></div>
+          </div>
+          <div class="dday"><div class="n tnum" style="color:var(--ink-2);font-size:18px">47일 후</div><div class="s">3/31 마감</div></div>
+        </div>
+        <div class="open-hint"><i data-lucide="bell"></i>1월 15일부터 예약할 수 있어요</div>
+      </div>
+
+      <div class="group-h" style="margin-top:12px;color:var(--ok)">완료 <span class="cnt" style="background:var(--ok-bg)">4</span></div>
+      <div class="task done" style="padding:14px 16px">
+        <div class="task-top" style="align-items:center">
+          <span class="chk on"><i data-lucide="check"></i></span>
+          <div class="t">여권 유효기간 확인</div>
+          <div style="font-size:12px;color:var(--ink-2)">11/29 동준</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:14px">
+      <div class="card" style="padding:22px;background:var(--ink);color:#fff;border-radius:var(--r-xl)">
+        <div style="font-size:13px;color:rgba(255,255,255,.6)">남은 할 일</div>
+        <div class="row" style="align-items:baseline;gap:8px;margin-top:4px"><span class="tnum" style="font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1">15</span><span style="color:rgba(255,255,255,.7)">개, 그중 마감 임박 1개</span></div>
+        <div style="height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden"><div style="width:21%;height:100%;background:var(--terra-300)"></div></div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:8px">19개 중 4개 끝냈어요</div>
+      </div>
+      <p class="note"><b>요약 위젯</b>은 홈 맨 위에 둬요. 화면에서 유일한 어두운 면이라 가장 먼저 눈에 들어와요.</p>
+      <p class="note"><b>관련 예약 태그</b>를 누르면 해당 예약 카드로 이동해요. 체크는 둘이 함께 쓰는 거라 누가 언제 끝냈는지 남겨요.</p>
+      <p class="note"><b>막대</b>는 예약이 열린 날부터 마감일까지예요. 동그라미가 오늘 위치라서, 오른쪽 끝에 가까울수록 서둘러야 해요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">08</span><h2>지도 핀과 탭바</h2><p>장소 종류는 핀 색과 아이콘으로 구분하고, 숙소만 테라코타로 크게 보여줘요.</p></div>
+  <div class="grid half" style="gap:28px;align-items:center">
+    <div class="specimen pins" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center">
+      <div><div class="pin" style="background:var(--terra-500);width:42px;height:42px"><i data-lucide="bed-double"></i></div><div class="lbl">숙소</div></div>
+      <div><div class="pin" style="background:#5B4FB5"><i data-lucide="landmark"></i></div><div class="lbl">관광</div></div>
+      <div><div class="pin" style="background:#C2457A"><i data-lucide="utensils"></i></div><div class="lbl">맛집</div></div>
+      <div><div class="pin" style="background:#2F8A5B"><i data-lucide="footprints"></i></div><div class="lbl">러닝</div></div>
+      <div><div class="pin" style="background:var(--ink)"><i data-lucide="ticket"></i></div><div class="lbl">경기</div></div>
+      <div><div class="pin" style="background:#7A7064"><i data-lucide="train-front"></i></div><div class="lbl">교통</div></div>
+      <div><div class="pin" style="background:#8A5A2B"><i data-lucide="compass"></i></div><div class="lbl">근교</div></div>
+    </div>
+    <div>
+      <div class="tabbar phone">
+        <span class="tab on"><i data-lucide="house"></i>홈</span>
+        <span class="tab"><i data-lucide="calendar-days"></i>일정</span>
+        <span class="tab"><i data-lucide="wallet"></i>예약</span>
+        <span class="tab"><i data-lucide="list-checks"></i>할 일</span>
+        <span class="tab"><i data-lucide="map"></i>지도</span>
+      </div>
+      <p class="note" style="margin-top:14px">모바일에서는 화면 아래에 떠 있는 탭바, PC에서는 왼쪽 사이드바로 바뀌어요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">09</span><h2>일러스트 지도</h2><p>실제 국경선을 오려 붙인 것처럼 흰 테두리와 그림자를 줘서, 스티커 같은 지도를 만들어요. 구글맵은 길을 찾을 때 쓰고, 이 지도는 여행 전체를 한눈에 보거나 화면을 꾸미는 용도예요.</p></div>
+
+  <div class="grid wide" style="gap:32px">
+    <div>
+      <div class="atlas"><svg id="atlas" viewBox="0 0 640 520" aria-label="스페인과 포르투갈 여행 경로"></svg></div>
+      <div class="leg">
+        <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#221E19" stroke-width="2.5" stroke-linecap="round"/></svg>기차</span>
+        <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#C65A2E" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>비행기</span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#fff" stroke="#221E19" stroke-width="2"/></svg>숙박 도시</span>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>홈 상단</b>에 여행 전체 경로를 보여줘요. 도시를 누르면 그 도시 화면으로 넘어가요.</p>
+      <p class="note"><b>나라별 색</b>은 스페인은 테라코타, 포르투갈은 아줄레주 파랑의 연한 톤으로 칠해요.</p>
+      <p class="note"><b>이동 수단</b>은 선 모양으로 구분해요. 기차는 땅 위를 잇는 실선, 비행기는 하늘로 휘어지는 점선이에요.</p>
+      <p class="note"><b>여행 중</b>에는 지금 있는 도시에 맥박처럼 퍼지는 표시를 넣어요.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px">
+    <div class="note" style="margin-bottom:14px"><b>도시 카드</b>에는 그 도시가 나라 안 어디쯤인지 작은 지도로 보여줘요. 일정 화면에서 도시가 바뀌는 구간의 머리말로 써요.</div>
+    <div class="stamps" id="stamps"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">10</span><h2>지도 옆 장소 패널</h2><p>PC에서는 지도 왼쪽에 떠 있는 패널, 모바일에서는 아래에서 올라오는 시트로 같은 내용을 보여줘요. 숙소를 기준으로 걸어서 몇 분인지 바로 보이게 했어요.</p></div>
+  <div class="grid split" style="grid-template-columns:380px 1fr;gap:40px">
+    <div class="panel">
+      <div class="panel-top">
+      <div class="panel-h">
+        <div>
+          <div style="font:italic 600 30px/1 var(--serif);color:var(--c-opo-fg)">Porto</div>
+          <div class="k" style="margin-top:6px">5월 4일부터 4박</div>
+        </div>
+        <span class="badge" style="background:var(--c-opo-bg);color:var(--c-opo-fg)">장소 19곳</span>
+      </div>
+
+      <div class="base">
+        <div class="pic" style="background:var(--terra-50);color:var(--terra-500)"><i data-lucide="bed-double"></i></div>
+        <div style="flex:1;min-width:0">
+          <div class="k">거리 기준</div>
+          <div style="font-size:15px;font-weight:700;margin-top:1px">더 게이트</div>
+        </div>
+        <button class="btn btn-outline btn-sm"><i data-lucide="navigation"></i>숙소로</button>
+      </div>
+
+      <div class="seg">
+        <span class="on">전체</span><span><i data-lucide="landmark" style="width:14px"></i>관광 <b>7</b></span><span><i data-lucide="utensils" style="width:14px"></i>맛집 <b>3</b></span><span><i data-lucide="footprints" style="width:14px"></i>러닝 <b>2</b></span>
+      </div>
+      </div>
+      <div class="panel-body soft-scroll fade">
+
+      <div>
+        <div class="grp-h">관광<small>7</small></div>
+        <div class="plist">
+          <div class="prow sel" style="--sel:#5B4FB5">
+            <div class="pic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div>
+            <div style="min-width:0"><div class="n">상벤투역</div><div class="d">아줄레주 타일 벽화</div></div>
+            <div class="walk"><span><i data-lucide="footprints"></i>4분</span><small>0.3km</small></div>
+          </div>
+          <div class="prow">
+            <div class="pic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div>
+            <div style="min-width:0"><div class="n">렐루 서점</div><div class="d">온라인 입장권</div></div>
+            <div class="walk"><span><i data-lucide="footprints"></i>7분</span><small>0.5km</small></div>
+          </div>
+          <div class="prow">
+            <div class="pic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div>
+            <div style="min-width:0"><div class="n">동 루이스 1세 다리</div><div class="d">위층으로 걸어서 건너기</div></div>
+            <div class="walk"><span><i data-lucide="footprints"></i>12분</span><small>0.9km</small></div>
+          </div>
+          <div class="prow">
+            <div class="pic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div>
+            <div style="min-width:0"><div class="n">모후 정원</div><div class="d">강 건너 일몰 명소</div></div>
+            <div class="walk"><span><i data-lucide="footprints"></i>16분</span><small>1.2km</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grp-h">맛집<small>3</small></div>
+        <div class="plist">
+          <div class="prow">
+            <div class="pic" style="background:#F9E6EE;color:#C2457A"><i data-lucide="utensils"></i></div>
+            <div style="min-width:0"><div class="n">마제스틱 카페</div><div class="d">1921년 문 연 카페</div></div>
+            <div class="walk"><span><i data-lucide="footprints"></i>3분</span><small>0.2km</small></div>
+          </div>
+          <div class="prow">
+            <div class="pic" style="background:#F9E6EE;color:#C2457A"><i data-lucide="utensils"></i></div>
+            <div style="min-width:0"><div class="n">카페 산티아고</div><div class="d">프란세지냐</div></div>
+            <div class="walk"><span><i data-lucide="footprints"></i>4분</span><small>0.3km</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grp-h">러닝 코스<small>2</small></div>
+        <div class="runs">
+          <div class="run">
+            <svg class="course" viewBox="0 0 160 58"><polyline points="12,18 40,22 70,28 100,34 128,40 148,44" fill="none" stroke="#2F8A5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18" r="4.5" fill="#fff" stroke="#2F8A5B" stroke-width="2.5"/></svg>
+            <div class="n">도루 강변에서 포즈</div><div class="d">7km, 평지</div>
+          </div>
+          <div class="run">
+            <svg class="course" viewBox="0 0 160 58"><path d="M50,14 Q95,6 112,26 Q120,46 80,48 Q40,50 42,30 Q44,18 50,14Z" fill="none" stroke="#2F8A5B" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="14" r="4.5" fill="#fff" stroke="#2F8A5B" stroke-width="2.5"/></svg>
+            <div class="n">시티 파크 한 바퀴</div><div class="d">5km, 공원</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grp-h">근교<small>4</small></div>
+        <div class="plist">
+          <div class="trip"><div class="pic" style="background:#F3EADF;color:#8A5A2B"><i data-lucide="compass"></i></div><div><div class="n" style="font-size:14.5px;font-weight:700">기마랑이스</div><div class="d" style="font-size:12px;color:var(--muted)">포르투갈이 시작된 곳</div></div><span class="t">기차 1시간 10분</span></div>
+          <div class="trip"><div class="pic" style="background:#F3EADF;color:#8A5A2B"><i data-lucide="compass"></i></div><div><div class="n" style="font-size:14.5px;font-weight:700">도루 밸리</div><div class="d" style="font-size:12px;color:var(--muted)">와이너리 투어</div></div><span class="t">기차 2시간 30분</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:16px;align-content:start">
+      <div class="sel-card" style="max-width:390px">
+        <div class="row" style="align-items:flex-start;gap:12px">
+          <div class="pic" style="background:#ECEAF8;color:#5B4FB5;width:44px;height:44px;border-radius:14px"><i data-lucide="landmark"></i></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:18px;font-weight:700">상벤투역</div>
+            <div class="k" style="margin-top:2px">Estação de São Bento</div>
+          </div>
+          <div class="walk"><span><i data-lucide="footprints"></i>4분</span><small>0.3km</small></div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.6">역 안 벽을 가득 채운 아줄레주 타일 벽화. 리스본 가는 날 캄파냐역 대신 여기서 출발해도 돼요.</p>
+        <div class="actions" style="grid-template-columns:1fr 1fr">
+          <button class="btn btn-dark"><i data-lucide="navigation"></i>길찾기</button>
+          <button class="btn btn-soft"><i data-lucide="map"></i>구글맵에서 보기</button>
+        </div>
+      </div>
+      <p class="note"><b>거리 기준</b>은 그 도시의 숙소예요. 거리 대신 <b>걸어서 몇 분</b>을 크게 보여주고, 1.5km가 넘으면 "지하철 추천"처럼 다른 이동 수단을 적어요.</p>
+      <p class="note"><b>종류별로 묶어서</b> 보여줘요. 아이콘은 진한 원색 대신 연한 바탕에 색 있는 선으로 그려서, 목록이 길어도 정신없지 않게 했어요.</p>
+      <p class="note"><b>러닝 코스</b>는 코스 모양을 작은 그림으로 보여주는 카드, <b>근교</b>는 숙소 기준 거리 대신 가는 데 걸리는 시간을 보여줘요.</p>
+      <p class="note"><b>선택한 장소</b>는 바탕을 칠하지 않고, 아이콘 칸을 그 종류의 색으로 채우고 이름과 시간도 같은 색으로 바꿔요. 지도 위 핀도 같은 색으로 커지니 둘이 짝지어 보여요.</p>
+      <p class="note"><b>스크롤</b>은 도시 이름, 거리 기준, 필터를 위에 고정하고 목록만 움직여요. 목록 아래 끝만 살짝 흐려져서 더 있다는 걸 알려줘요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">11</span><h2>편집 시트</h2><p>예약과 할 일을 고칠 때 아래에서 올라오는 시트예요. PC에서는 화면 가운데에 떠요. 입력 칸은 흰 바탕에 옅은 테두리, 누르고 있는 칸만 테두리가 진해져요.</p></div>
+  <div class="grid split">
+    <div class="dim">
+      <div class="sheet-demo">
+        <div class="sheet-h"><h4>아틀레티코 대 알라베스</h4><span class="sheet-x"><i data-lucide="x"></i></span></div>
+        <div class="sheet-b">
+          <div class="segm"><span>예약 전</span><span>날짜 미정</span><span class="on">예약 완료</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="fld"><div class="k">날짜</div><div class="val tnum">2027. 5. 2.</div></div>
+            <div class="fld"><div class="k">시간</div><div class="val tnum">21:00</div></div>
+          </div>
+          <div class="fld"><div class="k">예약번호</div><div class="ph">확인 메일의 예약번호</div></div>
+          <div class="fld focus"><div class="k">메모</div><div class="memo">동쪽 스탠드 2층, 메트로 7호선 Estadio Metropolitano 역에서 내리기</div></div>
+        </div>
+        <div class="sheet-f"><button class="btn btn-soft">취소</button><button class="btn btn-dark">저장</button></div>
+      </div>
+    </div>
+    <div class="grid" style="gap:16px;align-content:start">
+      <p class="note"><b>상태</b>는 맨 위 세 칸짜리 선택 버튼으로 바꿔요. 예약을 마치면 "예약 완료"로 바꾸고 예약번호를 넣으면 돼요.</p>
+      <p class="note"><b>날짜와 시간</b>을 고치면 일정, 캘린더, 홈의 오늘 일정에도 같이 바뀌어요. 숙소는 체크인과 체크아웃이 정해져 있어서 날짜 칸이 없어요.</p>
+      <p class="note"><b>버튼</b>은 아래에 나란히 둬요. 저장만 진한 색이고, 이미 있는 항목을 고칠 때는 맨 왼쪽에 연한 빨간 바탕의 "삭제" 버튼이 붙어요. 삭제해도 잠깐 "되돌리기"가 떠요.</p>
+      <div class="card" style="padding:16px 18px;max-width:390px">
+        <div class="row" style="justify-content:space-between">
+          <div class="row" style="gap:10px"><div style="width:38px;height:38px;border-radius:12px;background:var(--sunken);color:var(--ink-2);display:grid;place-items:center"><i data-lucide="trophy" style="width:19px"></i></div><div><div style="font-size:15px;font-weight:700">아틀레티코 대 알라베스</div><div class="k">5월 2일 일요일 21:00</div></div></div>
+          <span class="edit-btn"><i data-lucide="pencil"></i></span>
+        </div>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <div class="ref-row"><span class="k">예약번호</span><span class="tnum" style="margin-left:auto;font-weight:700;letter-spacing:.03em">ATM-48213</span><i data-lucide="copy" style="width:14px;color:var(--muted)"></i></div>
+          <div class="memo-chip"><i data-lucide="pencil-line"></i>동쪽 스탠드 2층, 메트로 7호선 Estadio Metropolitano 역에서 내리기</div>
+        </div>
+      </div>
+      <p class="note"><b>저장한 뒤</b>에는 카드에 예약번호(복사 버튼과 함께)와 메모가 보여요. 원래 있던 안내 문구는 회색 칸, 우리가 적은 메모는 연필 아이콘이 있는 흰 칸으로 구분해요.</p>
+    </div>
+  </div>
+
+  <div class="grid split" style="margin-top:40px">
+    <div class="dim">
+      <div class="sheet-demo">
+        <div class="sheet-h"><h4>할 일 편집</h4><span class="sheet-x"><i data-lucide="x"></i></span></div>
+        <div class="sheet-b">
+          <div class="fld"><div class="k">할 일</div><div class="val">마드리드에서 포르투 가는 항공권</div></div>
+          <div class="row" style="gap:6px;flex-wrap:nowrap;overflow:hidden">
+            <span class="chip-s on">교통</span><span class="chip-s">티켓</span><span class="chip-s">서류</span><span class="chip-s">준비물</span><span class="chip-s">숙소</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="fld"><div class="k">언제부터 가능</div><div class="ph">연도. 월. 일.</div></div>
+            <div class="fld"><div class="k">언제까지</div><div class="val tnum">2027. 2. 28.</div></div>
+          </div>
+          <p style="background:var(--sunken);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;color:var(--ink-2);line-height:1.6">일찍 살수록 저렴해요</p>
+          <div class="fld"><div class="k">메모</div><div class="ph" style="min-height:48px">예매한 사이트, 가격, 확인한 내용</div></div>
+        </div>
+        <div class="sheet-f"><button class="btn btn-soft">취소</button><button class="btn btn-dark">저장</button></div>
+      </div>
+    </div>
+    <div class="grid" style="gap:16px;align-content:start">
+      <p class="note"><b>할 일 편집</b>은 카드 제목이나 "편집"을 누르면 열려요. 새로 추가할 때도 같은 시트를 써요.</p>
+      <p class="note"><b>원래 안내</b>(회색 칸)는 고칠 수 없고 참고로만 보여주고, 우리 메모는 따로 적어요. 직접 추가한 할 일은 시트 아래에 삭제 버튼이 생겨요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">12</span><h2>도시 칩 v2</h2><p>선택된 칩은 지금처럼 검은 바탕을 쓰고, 글자만 그 도시 색으로 바꿔요. 검은 바탕에서도 잘 읽히게 도시 색을 밝게 조정한 글자색(on 색)을 따로 둬요. 점은 빼요.</p></div>
+  <div class="specimen grid" style="gap:16px">
+    <div class="row" style="gap:8px">
+      <span class="cchip on" style="background:var(--ink);color:var(--c-bcn-on);box-shadow:none">바르셀로나</span><span class="cchip">마드리드</span><span class="cchip">포르투</span><span class="cchip">리스본</span><span class="cchip">말라가</span>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="cchip">바르셀로나</span><span class="cchip on" style="background:var(--ink);color:var(--c-mad-on);box-shadow:none">마드리드</span><span class="cchip">포르투</span><span class="cchip">리스본</span><span class="cchip">말라가</span>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="cchip">바르셀로나</span><span class="cchip">마드리드</span><span class="cchip on" style="background:var(--ink);color:var(--c-opo-on);box-shadow:none">포르투</span><span class="cchip">리스본</span><span class="cchip">말라가</span>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="cchip">바르셀로나</span><span class="cchip">마드리드</span><span class="cchip">포르투</span><span class="cchip on" style="background:var(--ink);color:var(--c-lis-on);box-shadow:none">리스본</span><span class="cchip on" style="background:var(--ink);color:var(--c-agp-on);box-shadow:none">말라가</span>
+    </div>
+    <div class="lbl" style="margin:0"><b>on 색 (검은 바탕 위 글자)</b>바르셀로나 #F59B79, 마드리드 #F2939A, 포르투 #9BBDF0, 리스본 #F3CA6E, 말라가 #80D2C5. 모두 대비 7:1 이상</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">13</span><h2>할 일 색감</h2><p>분류마다 색을 정해서 체크박스 테두리, 분류 태그, 진행 막대를 그 색으로 칠해요. 완료하면 체크박스가 분류 색으로 채워져요. "체크하는 사람"은 빼고 완료한 날짜만 남겨요.</p></div>
+  <div class="row" style="gap:8px;margin-bottom:18px">
+    <span class="tk-tag" style="background:#EAF0F8;color:#22508F"><i data-lucide="train-front"></i>교통</span>
+    <span class="tk-tag" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="ticket"></i>티켓</span>
+    <span class="tk-tag" style="background:#EDF1E0;color:#56702A"><i data-lucide="file-text"></i>서류</span>
+    <span class="tk-tag" style="background:#DDF0ED;color:#1C6359"><i data-lucide="backpack"></i>준비물</span>
+    <span class="tk-tag" style="background:#FBF0E9;color:#A9471F"><i data-lucide="bed-double"></i>숙소</span>
+    <span class="tk-tag" style="background:var(--sunken);color:var(--ink-2)"><i data-lucide="circle-ellipsis"></i>기타</span>
+  </div>
+  <div class="grid split">
+    <div class="grid phone" style="gap:10px">
+      <div class="tk">
+        <div class="tk-top">
+          <span class="tk-chk" style="box-shadow:inset 0 0 0 2px #22508F"></span>
+          <div><div class="t">마드리드에서 포르투 가는 항공권</div>
+            <div class="tk-tags"><span class="tk-tag" style="background:#EAF0F8;color:#22508F"><i data-lucide="train-front"></i>교통</span><span class="tk-tag" style="background:var(--sunken);color:var(--ink-2);font-weight:600"><i data-lucide="plane"></i>5/4 화</span></div></div>
+          <div class="dday"><div class="n tnum" style="color:#22508F">D-91</div><div class="s">2/28 마감</div></div>
+        </div>
+        <div class="window"><div class="track" style="color:#22508F"><b style="width:12%;background:#CCDBEF"></b><i style="left:12%"></i></div><div class="window-l"><span>지금 할 수 있어요</span><span>91일 남음</span></div></div>
+      </div>
+      <div class="tk">
+        <div class="tk-top">
+          <span class="tk-chk" style="box-shadow:inset 0 0 0 2px #5B4FB5"></span>
+          <div><div class="t">가우디 투어 신청</div>
+            <div class="tk-tags"><span class="tk-tag" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="ticket"></i>티켓</span></div></div>
+          <div class="dday"><div class="n tnum" style="color:#5B4FB5">D-106</div><div class="s">3/15 마감</div></div>
+        </div>
+      </div>
+      <div class="tk" style="background:rgba(255,255,255,.6);box-shadow:none;padding:14px 16px">
+        <div class="tk-top" style="align-items:center">
+          <span class="tk-chk" style="background:#56702A"><i data-lucide="check"></i></span>
+          <div class="t" style="color:var(--ink-2);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px">여권 유효기간 확인</div>
+          <div style="font-size:12px;color:var(--ink-2)">11/29 완료</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>색은 분류에서만</b> 와요. 기한 임박이나 지남은 지금처럼 D-숫자와 막대를 빨간색으로 바꿔서, 분류 색보다 먼저 눈에 띄게 해요.</p>
+      <p class="note"><b>분류 태그</b>에는 아이콘을 넣고 분류 색으로 칠해요. 관련 예약 태그는 회색으로 두어 구분해요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">14</span><h2>숙소 상세와 사진</h2><p>숙소 카드에서 객실, 침대, 조식, 편의시설, 규정을 한눈에 봐요. 편집 시트에서 칸을 채우고 사진도 올려요.</p></div>
+  <div class="grid split">
+    <div class="card phone" style="padding:18px">
+      <div class="row" style="gap:12px">
+        <div class="city-mark" style="background:var(--c-opo-bg);color:var(--c-opo-fg)">P</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--c-opo-fg)">포르투 4박</div><div class="k">5월 4일 ~ 5월 8일</div></div>
+        <span class="badge b-ok">예약 완료</span><span class="edit-btn"><i data-lucide="pencil"></i></span>
+      </div>
+      <div style="font-size:18px;font-weight:700;margin-top:14px">더 게이트</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px">테라스 있는 더블룸</div>
+      <div class="photos" style="margin-top:12px">
+        <div class="ph" style="background-image:linear-gradient(135deg,#d9c7b0,#a88f72)"></div><div class="ph" style="background-image:linear-gradient(135deg,#c9d6e3,#8aa2bd)"></div><div class="ph" style="background-image:linear-gradient(135deg,#e8d9c4,#c4a888)"></div><div class="add"><i data-lucide="image-plus"></i></div>
+      </div>
+      <div style="margin-top:14px;font-size:13px;font-weight:700;color:var(--ink-2)">숙소 정보</div>
+      <dl class="facts" style="margin-top:8px">
+        <dt>객실</dt><dd>더블룸, 테라스, 창문 있음</dd>
+        <dt>침대</dt><dd>더블 침대 1개</dd>
+        <dt>크기</dt><dd>20m², 성인 2명</dd>
+        <dt>체크인</dt><dd>5/4 화 15:00 ~ 24:00</dd>
+        <dt>체크아웃</dt><dd>5/8 토 08:00 ~ 12:00</dd>
+        <dt>조식</dt><dd>포함 안 됨</dd>
+        <dt>환불</dt><dd>예약 사이트에서 확인</dd>
+      </dl>
+      <div class="amen" style="margin-top:12px">
+        <div><i data-lucide="wifi"></i><span>와이파이</span></div>
+        <div><i data-lucide="cigarette-off"></i><span>금연</span></div>
+        <div><i data-lucide="car-taxi-front"></i><span>픽업 서비스</span></div>
+        <div><i data-lucide="luggage"></i><span>짐 보관</span></div>
+        <div><i data-lucide="sun"></i><span>테라스</span></div>
+        <div><i data-lucide="maximize"></i><span>창문</span></div>
+      </div>
+      <div class="actions"><button class="btn btn-dark"><i data-lucide="navigation"></i>길찾기</button><button class="btn btn-soft"><i data-lucide="map-pin"></i>위치</button><button class="btn btn-soft"><i data-lucide="phone"></i>전화</button></div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>사진 줄</b>은 정사각형 4칸이에요. 마지막 칸이 사진 추가 버튼이고, 사진을 누르면 크게 보여요. 사진은 올릴 때 자동으로 줄여서 Supabase Storage에 저장해요.</p>
+      <p class="note"><b>편의시설</b>은 있는 것만 보여줘요. 없거나 모르는 건 표시하지 않아요. 조식처럼 꼭 알아야 하는 건 숙소 정보의 "조식" 줄에 글로 적어요.</p>
+      <p class="note"><b>같은 사진 줄</b>을 예약 메모, 할 일 메모, 날짜별 메모, 장소 상세에도 써요.</p>
+      <div class="card" style="overflow:hidden;max-width:390px">
+        <div class="town-img" style="background-image:linear-gradient(135deg,#b9a3d6,#6f5fb0);height:150px"><small>사진: Google</small></div>
+        <div style="padding:14px 16px">
+          <div style="font-size:17px;font-weight:700">사그라다 파밀리아</div>
+          <div class="k" style="margin-top:2px">Basílica de la Sagrada Família</div>
+          <div class="photos" style="margin-top:10px;grid-template-columns:repeat(5,1fr)"><div class="ph" style="background-image:linear-gradient(135deg,#e0d5c3,#b69a76)"></div><div class="ph" style="background-image:linear-gradient(135deg,#cdd6c4,#8ea37c)"></div><div class="add"><i data-lucide="image-plus"></i></div></div>
+        </div>
+      </div>
+      <p class="note"><b>장소 상세</b> 맨 위에는 구글 장소 사진을 크게 보여주고, 출처 표시를 꼭 넣어요. 그 아래 우리가 올린 사진 줄이 붙어요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">15</span><h2>가계부</h2><p>새 탭이에요. 위에는 지금까지 쓴 돈과 분류별 비율, 아래에는 날짜별 내역을 보여줘요. 유로와 원화 둘 다 입력할 수 있고, 유로는 그날 환율로 원화를 같이 보여줘요.</p></div>
+  <div class="grid split">
+    <div class="grid phone" style="gap:12px">
+      <div class="money-hero">
+        <div class="k">지금까지 쓴 돈</div>
+        <div class="big-amt tnum" style="margin-top:4px">4,642,833<span style="font-size:20px;font-weight:700;margin-left:2px">원</span></div>
+        <div class="k" style="margin-top:2px">유로 환율 1€ = 1,512원, 오늘 기준</div>
+        <div class="stack-bar"><span style="flex:3969600;background:#22508F"></span><span style="flex:673233;background:#C65A2E"></span></div>
+        <div class="legend">
+          <div><i style="background:#22508F"></i>항공<b class="tnum">3,969,600</b></div>
+          <div><i style="background:#C65A2E"></i>숙소<b class="tnum">673,233</b></div>
+          <div><i style="background:#2D8C80"></i>교통<b class="tnum">0</b></div>
+          <div><i style="background:#C2457A"></i>식비<b class="tnum">0</b></div>
+        </div>
+      </div>
+      <div class="segm" style="margin-top:4px"><span class="on">날짜별</span><span>전체</span><span>항목별</span></div>
+      <div class="group-h" style="margin-top:8px">2026년 11월</div>
+      <div class="card" style="padding:4px">
+        <div class="exp"><div class="ic" style="background:#EAF0F8;color:#22508F"><i data-lucide="plane"></i></div><div><div style="font-size:14.5px;font-weight:700">왕복 항공권 2인</div><div class="tk-tags" style="margin-top:4px"><span class="tk-tag" style="background:var(--sunken);color:var(--ink-2);font-weight:600"><i data-lucide="link"></i>인천에서 바르셀로나</span></div></div><div class="amt"><b class="tnum">3,969,600원</b><small>카드</small></div></div>
+        <div class="exp"><div class="ic" style="background:#FBF0E9;color:#C65A2E"><i data-lucide="bed-double"></i></div><div><div style="font-size:14.5px;font-weight:700">쁘띠 팰리스 트리발 3박</div><div class="tk-tags" style="margin-top:4px"><span class="tk-tag" style="background:var(--sunken);color:var(--ink-2);font-weight:600"><i data-lucide="link"></i>마드리드 숙소</span></div></div><div class="amt"><b class="tnum">673,233원</b><small>카드</small></div></div>
+      </div>
+      <div class="group-h" style="margin-top:8px">5월 2일 일요일 <span class="cnt" style="background:var(--sunken)">예시</span><span style="margin-left:auto;font-size:13px;font-weight:700" class="tnum">330,372원</span></div>
+      <div class="card" style="padding:4px">
+        <div class="exp"><div class="ic" style="background:#F9E6EE;color:#C2457A"><i data-lucide="utensils"></i></div><div><div style="font-size:14.5px;font-weight:700">산 미겔 시장 점심</div><div class="k" style="margin-top:2px">마드리드</div></div><div class="amt"><b class="tnum">38.50€</b><small class="tnum">58,212원</small></div></div>
+        <div class="exp"><div class="ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="ticket"></i></div><div><div style="font-size:14.5px;font-weight:700">아틀레티코 경기 티켓</div><div class="tk-tags" style="margin-top:4px"><span class="tk-tag" style="background:var(--sunken);color:var(--ink-2);font-weight:600"><i data-lucide="link"></i>축구 경기</span></div></div><div class="amt"><b class="tnum">180€</b><small class="tnum">272,160원</small></div></div>
+      </div>
+    </div>
+    <div class="grid" style="gap:16px;align-content:start">
+      <div class="dim" style="padding-top:60px">
+        <div class="sheet-demo">
+          <div class="sheet-h"><h4>쓴 돈 추가</h4><span class="sheet-x"><i data-lucide="x"></i></span></div>
+          <div class="sheet-b">
+            <div class="row" style="justify-content:space-between;align-items:flex-end">
+              <div><div class="k">금액</div><div class="big-amt tnum" style="font-size:34px">38.50<span style="font-size:20px;margin-left:2px">€</span></div><div class="k tnum">약 58,212원</div></div>
+              <div class="cur"><span class="on">€ 유로</span><span>₩ 원화</span></div>
+            </div>
+            <div class="row" style="gap:6px;flex-wrap:nowrap;overflow:hidden">
+              <span class="chip-s">항공</span><span class="chip-s">숙소</span><span class="chip-s">교통</span><span class="chip-s on">식비</span><span class="chip-s">입장권</span><span class="chip-s">쇼핑</span>
+            </div>
+            <div class="fld"><div class="k">내용</div><div class="val">산 미겔 시장 점심</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="fld"><div class="k">날짜</div><div class="val tnum">2027. 5. 2.</div></div>
+              <div class="fld"><div class="k">결제</div><div class="val">카드</div></div>
+            </div>
+            <div class="fld"><div class="k">예약과 연결</div><div class="ph">연결 안 함</div></div>
+          </div>
+          <div class="sheet-f"><button class="btn btn-soft">취소</button><button class="btn btn-dark">추가</button></div>
+        </div>
+      </div>
+      <p class="note"><b>보기 방식</b>은 세 가지예요. <b>날짜별</b>은 쓴 날짜로 묶고 날마다 합계를 보여줘요. <b>전체</b>는 묶지 않고 최근 순서로 쭉 보여줘요. <b>항목별</b>은 항공, 숙소, 식비처럼 분류로 묶고 분류마다 합계를 보여줘요.</p>
+      <p class="note"><b>분류</b>는 항공, 숙소, 교통, 식비, 입장권, 쇼핑, 기타. 분류마다 색을 정해 위 막대와 아이콘에 써요.</p>
+      <p class="note"><b>환율</b>은 무료 환율 API로 하루 한 번 가져와 저장해요. 오프라인이면 마지막 환율을 쓰고, 이미 입력한 내역은 그때 환율로 고정돼요.</p>
+      <p class="note"><b>예약과 연결</b>하면 예약 카드에도 "가계부에 있어요" 표시가 생기고, 예약 카드에 있던 금액 칸은 없애요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">16</span><h2>지도의 근교 보기</h2><p>지도에서 도시를 고르면 도시 칩 아래에 "시내"와 근교 칩이 나와요. 근교를 누르면 지도가 그곳으로 이동하고, 패널에는 가는 법과 그곳의 명소가 나와요.</p></div>
+  <div class="grid split">
+    <div class="grid phone" style="gap:10px">
+      <div class="row" style="gap:8px;flex-wrap:nowrap;overflow:hidden">
+        <span class="cchip on" style="background:var(--c-bcn-bg);color:var(--c-bcn-fg);box-shadow:inset 0 0 0 1.5px var(--c-bcn)">바르셀로나</span><span class="cchip">마드리드</span><span class="cchip">포르투</span>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:nowrap;overflow:hidden">
+        <span class="chip-s">시내</span><span class="chip-s on"><i data-lucide="compass" style="width:13px;margin-right:4px"></i>몬세라트</span><span class="chip-s">시체스</span><span class="chip-s">지로나</span>
+      </div>
+      <div class="panel" style="height:auto;margin-top:6px">
+        <div style="padding:18px;display:grid;gap:14px">
+          <div class="town-head">
+            <div class="town-img" style="background-image:linear-gradient(135deg,#c7b8a0,#8a7559)"><small>사진: Google</small></div>
+            <div style="padding:12px 14px">
+              <div style="font:italic 600 26px/1 var(--serif);color:#6B4A22">Montserrat</div>
+              <div class="k" style="margin-top:4px">톱니 모양 바위산 위의 수도원, 반나절이면 충분해요</div>
+            </div>
+          </div>
+          <div class="card" style="padding:12px 16px">
+            <div class="row" style="justify-content:space-between"><div style="font-size:13px;font-weight:700;color:var(--ink-2)">숙소에서 가는 법</div><span class="tk-tag" style="background:var(--sunken);color:var(--ink-2)">약 1시간 30분</span></div>
+            <div class="route-steps" style="margin-top:6px">
+              <div class="rstep"><span class="dot"><i data-lucide="train-front"></i></span><div><div style="font-size:14px;font-weight:700">에스파냐역에서 R5 기차</div><div class="k">Monistrol de Montserrat 방면, 약 1시간</div></div></div>
+              <div class="rstep"><span class="dot"><i data-lucide="cable-car"></i></span><div><div style="font-size:14px;font-weight:700">산악열차나 케이블카</div><div class="k">기차표와 묶음표(트랜스몬세라트)가 편해요</div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="grp-h">명소<small>3</small></div>
+            <div class="plist">
+              <div class="prow"><div class="pic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="n">몬세라트 수도원</div><div class="d">검은 성모상</div></div></div>
+              <div class="prow"><div class="pic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="mountain"></i></div><div><div class="n">산트 제로니 전망대</div><div class="d">푸니쿨라로 올라가는 정상</div></div></div>
+              <div class="prow"><div class="pic" style="background:#F9E6EE;color:#C2457A"><i data-lucide="utensils"></i></div><div><div class="n">수도원 카페테리아</div><div class="d">점심 해결</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>근교 칩</b>은 도시 칩 바로 아래 한 줄로 나와요. "시내"가 기본이고, 근교를 고르면 그곳의 장소만 지도에 보여요.</p>
+      <p class="note"><b>가는 법</b>은 숙소에서 출발하는 순서대로 단계를 보여주고, 전체 걸리는 시간은 오른쪽 위에 붙여요. 단계는 기차, 버스, 케이블카 같은 아이콘으로 구분해요.</p>
+      <p class="note"><b>근교 정보</b>(가는 법, 명소, 한 줄 소개)는 제가 초안을 채워 두고, 편집으로 고칠 수 있게 해요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">17</span><h2>러닝 코스</h2><p>도시마다 2~3개 코스를 실제 보행로를 따라 그린 약도로 보여줘요. 지도 앱으로 넘어가지 않아도 어디로 달리는지, 몇 km 지점에 뭐가 있는지 바로 알 수 있게 했어요. 지도와 홈에서 들어가요.</p></div>
+  <div class="grid split">
+    <div class="grid phone" style="gap:10px">
+      <div class="h1" style="font-size:24px;font-weight:800;margin:4px 4px 6px">러닝</div>
+      <div class="row" style="gap:8px;flex-wrap:nowrap;overflow:hidden"><span class="cchip">바르셀로나</span><span class="cchip">마드리드</span><span class="cchip">포르투</span><span class="cchip on" style="background:var(--ink);color:var(--c-lis-on);box-shadow:none">리스본</span></div>
+      <div class="rcard"><div class="rthumb"><svg viewBox="0 0 120 96" class="sk"><rect width="120" height="96" rx="18" fill="#F3EEE4"/><polyline points="104.6,34.6 104.6,34.8 105.1,34.7 105.9,37.5 105.9,37.7 106.0,37.7 105.9,37.7 105.8,37.9 105.1,37.2 104.9,37.3 104.8,37.0 98.8,38.7 97.6,38.9 97.0,39.9 96.2,39.9 96.1,41.0 94.4,41.0 91.8,40.1 91.6,40.7 91.2,40.5 87.3,41.4 87.1,40.9 86.4,41.1 86.2,40.7 84.8,41.0 84.7,40.7 82.9,41.0 82.8,40.7 81.2,41.5 81.1,41.7 79.5,42.6 78.2,43.2 77.1,43.5 76.6,43.9 76.1,44.1 76.0,44.0 75.7,44.0 75.7,43.8 74.0,44.1 69.2,44.0 68.5,44.4 68.6,44.6 63.7,45.7 63.6,45.2 64.0,45.0 63.9,44.8 62.0,45.9 61.9,44.8 61.7,44.7 61.6,44.8 61.0,45.0 60.5,45.9 60.4,45.9 60.2,46.0 60.2,46.3 58.3,47.5 58.4,47.7 54.7,49.9 51.5,51.3 48.9,52.0 46.8,52.4 47.1,53.0 46.7,53.1 46.8,53.7 38.7,55.6 39.1,55.3 39.2,55.1 38.8,54.8 38.4,54.8 36.8,54.9 35.4,55.5 34.8,55.5 34.7,55.0 32.3,55.4 31.4,55.6 31.4,55.8 31.2,55.8 31.2,55.7 27.6,56.7 27.2,56.7 25.8,57.0 26.1,58.1 25.6,58.2 25.7,58.4 25.6,58.2 25.2,58.3 25.1,57.2 25.0,57.1 21.6,58.0 17.2,58.4 17.0,58.7 16.0,58.8 15.4,60.3 14.2,61.3 14.0,61.4" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104.6,34.6 104.6,34.8 105.1,34.7 105.9,37.5 105.9,37.7 106.0,37.7 105.9,37.7 105.8,37.9 105.1,37.2 104.9,37.3 104.8,37.0 98.8,38.7 97.6,38.9 97.0,39.9 96.2,39.9 96.1,41.0 94.4,41.0 91.8,40.1 91.6,40.7 91.2,40.5 87.3,41.4 87.1,40.9 86.4,41.1 86.2,40.7 84.8,41.0 84.7,40.7 82.9,41.0 82.8,40.7 81.2,41.5 81.1,41.7 79.5,42.6 78.2,43.2 77.1,43.5 76.6,43.9 76.1,44.1 76.0,44.0 75.7,44.0 75.7,43.8 74.0,44.1 69.2,44.0 68.5,44.4 68.6,44.6 63.7,45.7 63.6,45.2 64.0,45.0 63.9,44.8 62.0,45.9 61.9,44.8 61.7,44.7 61.6,44.8 61.0,45.0 60.5,45.9 60.4,45.9 60.2,46.0 60.2,46.3 58.3,47.5 58.4,47.7 54.7,49.9 51.5,51.3 48.9,52.0 46.8,52.4 47.1,53.0 46.7,53.1 46.8,53.7 38.7,55.6 39.1,55.3 39.2,55.1 38.8,54.8 38.4,54.8 36.8,54.9 35.4,55.5 34.8,55.5 34.7,55.0 32.3,55.4 31.4,55.6 31.4,55.8 31.2,55.8 31.2,55.7 27.6,56.7 27.2,56.7 25.8,57.0 26.1,58.1 25.6,58.2 25.7,58.4 25.6,58.2 25.2,58.3 25.1,57.2 25.0,57.1 21.6,58.0 17.2,58.4 17.0,58.7 16.0,58.8 15.4,60.3 14.2,61.3 14.0,61.4" fill="none" stroke="#2F8A5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104.6" cy="34.6" r="5" fill="#221E19" stroke="#fff" stroke-width="2"/></svg></div><div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="badge" style="background:#FBF0D6;color:#A2700F">보통</span><span class="k">편도</span></div><div style="font-size:15px;font-weight:700;margin-top:5px">테주 강변에서 벨렝 탑까지</div><div class="rstats"><span><b class="tnum">8.8km</b></span><span>오르막 <b class="tnum">33m</b></span></div></div></div><div class="rcard"><div class="rthumb"><svg viewBox="0 0 120 96" class="sk"><rect width="120" height="96" rx="18" fill="#F3EEE4"/><polyline points="44.3,81.0 44.7,82.0 56.7,78.5 59.0,77.3 66.7,81.7 66.9,81.2 70.5,81.2 73.8,81.8 73.9,79.0 72.5,78.6 72.6,78.1 79.2,74.2 80.5,71.9 80.7,68.4 81.4,68.5 82.3,67.3 81.8,67.8 81.0,67.5 82.2,65.3 80.2,62.8 80.5,59.2 82.1,57.8 81.2,54.2 79.5,51.9 79.8,51.0 78.0,46.4 76.6,38.8 80.2,39.9 81.9,38.9 81.5,36.8 83.2,30.7 83.5,27.1 77.1,25.7 76.8,24.8 72.1,22.9 70.7,21.0 70.4,19.7 69.9,19.8 70.0,18.8 70.9,18.1 67.9,15.1 62.8,15.0 62.1,15.5 62.0,21.0 61.4,20.5 60.2,17.9 59.6,14.4 58.4,14.0 58.2,15.6 55.8,15.6 55.8,16.3 55.2,16.3 53.7,33.3 53.4,34.0 51.6,35.1 50.3,38.4 51.2,38.8 50.6,40.4 49.7,40.0 49.3,40.8 48.6,40.6 46.7,45.5 45.1,47.2 45.8,50.2 39.9,51.7 40.3,53.2 36.8,54.2 36.5,53.8 37.5,55.0 37.7,57.5 38.6,59.0 39.9,59.2 45.4,77.2 43.5,78.0 44.3,81.0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="44.3,81.0 44.7,82.0 56.7,78.5 59.0,77.3 66.7,81.7 66.9,81.2 70.5,81.2 73.8,81.8 73.9,79.0 72.5,78.6 72.6,78.1 79.2,74.2 80.5,71.9 80.7,68.4 81.4,68.5 82.3,67.3 81.8,67.8 81.0,67.5 82.2,65.3 80.2,62.8 80.5,59.2 82.1,57.8 81.2,54.2 79.5,51.9 79.8,51.0 78.0,46.4 76.6,38.8 80.2,39.9 81.9,38.9 81.5,36.8 83.2,30.7 83.5,27.1 77.1,25.7 76.8,24.8 72.1,22.9 70.7,21.0 70.4,19.7 69.9,19.8 70.0,18.8 70.9,18.1 67.9,15.1 62.8,15.0 62.1,15.5 62.0,21.0 61.4,20.5 60.2,17.9 59.6,14.4 58.4,14.0 58.2,15.6 55.8,15.6 55.8,16.3 55.2,16.3 53.7,33.3 53.4,34.0 51.6,35.1 50.3,38.4 51.2,38.8 50.6,40.4 49.7,40.0 49.3,40.8 48.6,40.6 46.7,45.5 45.1,47.2 45.8,50.2 39.9,51.7 40.3,53.2 36.8,54.2 36.5,53.8 37.5,55.0 37.7,57.5 38.6,59.0 39.9,59.2 45.4,77.2 43.5,78.0 44.3,81.0" fill="none" stroke="#2F8A5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44.3" cy="81.0" r="5" fill="#221E19" stroke="#fff" stroke-width="2"/></svg></div><div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="badge" style="background:#FBE6E1;color:#BE3A2A">어려움</span><span class="k">한 바퀴</span></div><div style="font-size:15px;font-weight:700;margin-top:5px">알파마 전망대 잇기</div><div class="rstats"><span><b class="tnum">4.1km</b></span><span>오르막 <b class="tnum">89m</b></span></div></div></div><div class="rcard"><div class="rthumb"><svg viewBox="0 0 120 96" class="sk"><rect width="120" height="96" rx="18" fill="#F3EEE4"/><polyline points="80.6,82.0 80.2,80.5 81.0,80.3 78.3,71.4 78.4,71.3 77.8,71.2 77.3,70.4 77.2,69.1 76.6,68.5 76.2,68.9 75.8,67.4 75.5,67.2 75.3,66.6 73.3,65.8 72.5,64.6 73.1,63.9 72.2,62.5 71.6,62.2 70.6,60.6 70.7,60.3 65.5,53.2 58.2,41.7 52.5,33.7 52.8,32.7 52.2,32.6 52.1,31.6 51.5,30.4 50.8,30.0 50.0,31.0 50.8,30.0 50.3,29.8 50.3,29.4 48.9,28.7 39.7,15.1 40.0,14.9 39.7,14.4 39.4,14.6 38.9,14.0 39.4,14.6 39.7,14.4 40.0,14.9 39.7,15.1 48.9,28.7 50.3,29.4 50.3,29.8 50.8,30.0 50.0,31.0 50.8,30.0 51.5,30.4 52.1,31.6 52.2,32.6 52.8,32.7 52.5,33.7 70.7,60.3 70.6,60.6 71.6,62.2 72.2,62.5 73.1,63.9 72.5,64.6 73.3,65.8 75.3,66.6 75.5,67.2 75.8,67.4 76.2,68.9 76.6,68.5 77.2,69.1 77.3,70.4 77.8,71.2 78.4,71.3 81.1,80.1 80.2,80.5 80.6,82.0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="80.6,82.0 80.2,80.5 81.0,80.3 78.3,71.4 78.4,71.3 77.8,71.2 77.3,70.4 77.2,69.1 76.6,68.5 76.2,68.9 75.8,67.4 75.5,67.2 75.3,66.6 73.3,65.8 72.5,64.6 73.1,63.9 72.2,62.5 71.6,62.2 70.6,60.6 70.7,60.3 65.5,53.2 58.2,41.7 52.5,33.7 52.8,32.7 52.2,32.6 52.1,31.6 51.5,30.4 50.8,30.0 50.0,31.0 50.8,30.0 50.3,29.8 50.3,29.4 48.9,28.7 39.7,15.1 40.0,14.9 39.7,14.4 39.4,14.6 38.9,14.0 39.4,14.6 39.7,14.4 40.0,14.9 39.7,15.1 48.9,28.7 50.3,29.4 50.3,29.8 50.8,30.0 50.0,31.0 50.8,30.0 51.5,30.4 52.1,31.6 52.2,32.6 52.8,32.7 52.5,33.7 70.7,60.3 70.6,60.6 71.6,62.2 72.2,62.5 73.1,63.9 72.5,64.6 73.3,65.8 75.3,66.6 75.5,67.2 75.8,67.4 76.2,68.9 76.6,68.5 77.2,69.1 77.3,70.4 77.8,71.2 78.4,71.3 81.1,80.1 80.2,80.5 80.6,82.0" fill="none" stroke="#2F8A5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80.6" cy="82.0" r="5" fill="#221E19" stroke="#fff" stroke-width="2"/></svg></div><div style="min-width:0;flex:1"><div class="row" style="gap:6px"><span class="badge" style="background:#FBF0D6;color:#A2700F">보통</span><span class="k">한 바퀴</span></div><div style="font-size:15px;font-weight:700;margin-top:5px">리베르다드 대로와 공원</div><div class="rstats"><span><b class="tnum">6.3km</b></span><span>오르막 <b class="tnum">97m</b></span></div></div></div>
+      <div class="group-h" style="margin-top:10px">우리 기록 <span class="cnt" style="background:var(--sunken)">예시</span></div>
+      <div class="card" style="padding:2px">
+        <div class="log"><div style="width:38px;height:38px;border-radius:12px;background:#E3F1E8;color:#2F8A5B;display:grid;place-items:center"><i data-lucide="footprints" style="width:18px"></i></div><div><div style="font-size:14px;font-weight:700">테주 강변에서 벨렝 탑까지</div><div class="k">5월 9일 일요일 아침</div></div><div style="text-align:right"><div class="tnum" style="font-size:15px;font-weight:800">8.8km</div><div class="k tnum">52:30, 5'58"/km</div></div></div>
+      </div>
+    </div>
+    <div class="grid phone" style="gap:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--c-lis-fg)">리스본 러닝</div>
+      <div style="font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25">테주 강변에서 벨렝 탑까지</div>
+      <div class="card" style="padding:6px;border-radius:24px"><svg viewBox="0 0 360 200" class="sk"><rect width="360" height="200" rx="18" fill="#F3EEE4"/><polyline points="315.6,93.3 315.9,94.0 317.3,93.6 319.8,102.0 319.7,102.7 320.0,102.7 319.7,102.7 319.5,103.3 317.2,101.1 316.5,101.3 316.2,100.4 298.1,105.8 294.3,106.3 292.5,109.2 290.2,109.2 290.0,112.7 284.7,112.7 276.8,110.1 276.2,111.8 274.9,111.2 263.0,113.9 262.6,112.4 260.2,113.0 259.8,111.8 255.6,112.8 255.2,111.8 249.7,112.6 249.5,111.7 244.6,114.3 244.2,114.8 239.3,117.7 235.4,119.5 232.0,120.3 230.4,121.5 228.9,122.0 228.8,121.7 227.9,121.7 227.7,121.2 222.7,122.0 208.1,121.9 206.0,123.1 206.1,123.5 191.2,126.9 190.8,125.5 192.0,124.8 191.8,124.3 186.1,127.6 185.8,124.2 185.1,124.0 184.8,124.4 183.2,124.7 181.6,127.7 181.3,127.6 180.7,128.0 180.7,128.9 174.9,132.6 175.2,133.0 164.0,139.8 154.0,144.1 146.4,146.3 139.9,147.4 140.9,149.3 139.4,149.6 139.7,151.4 115.1,157.1 116.3,156.3 116.6,155.5 115.6,154.8 114.1,154.6 109.4,155.1 105.2,156.7 103.2,156.8 103.0,155.4 95.8,156.4 93.0,157.0 93.0,157.7 92.4,157.9 92.4,157.5 81.4,160.4 80.2,160.4 75.8,161.4 76.8,164.7 75.4,165.0 75.6,165.7 75.4,165.0 74.0,165.3 73.9,161.9 73.5,161.6 63.0,164.3 49.6,165.7 49.2,166.6 46.1,167.0 44.3,171.5 40.7,174.6 40.0,174.7" fill="none" stroke="#DCE6F1" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><text x="235.4" y="125.5" font-family="Fraunces" font-style="italic" font-size="14" fill="#7F99B8" text-anchor="middle">Rio Tejo</text><polyline points="315.6,59.3 315.9,60.0 317.3,59.6 319.8,68.0 319.7,68.7 320.0,68.7 319.7,68.7 319.5,69.3 317.2,67.1 316.5,67.3 316.2,66.4 298.1,71.8 294.3,72.3 292.5,75.2 290.2,75.2 290.0,78.7 284.7,78.7 276.8,76.1 276.2,77.8 274.9,77.2 263.0,79.9 262.6,78.4 260.2,79.0 259.8,77.8 255.6,78.8 255.2,77.8 249.7,78.6 249.5,77.7 244.6,80.3 244.2,80.8 239.3,83.7 235.4,85.5 232.0,86.3 230.4,87.5 228.9,88.0 228.8,87.7 227.9,87.7 227.7,87.2 222.7,88.0 208.1,87.9 206.0,89.1 206.1,89.5 191.2,92.9 190.8,91.5 192.0,90.8 191.8,90.3 186.1,93.6 185.8,90.2 185.1,90.0 184.8,90.4 183.2,90.7 181.6,93.7 181.3,93.6 180.7,94.0 180.7,94.9 174.9,98.6 175.2,99.0 164.0,105.8 154.0,110.1 146.4,112.3 139.9,113.4 140.9,115.3 139.4,115.6 139.7,117.4 115.1,123.1 116.3,122.3 116.6,121.5 115.6,120.8 114.1,120.6 109.4,121.1 105.2,122.7 103.2,122.8 103.0,121.4 95.8,122.4 93.0,123.0 93.0,123.7 92.4,123.9 92.4,123.5 81.4,126.4 80.2,126.4 75.8,127.4 76.8,130.7 75.4,131.0 75.6,131.7 75.4,131.0 74.0,131.3 73.9,127.9 73.5,127.6 63.0,130.3 49.6,131.7 49.2,132.6 46.1,133.0 44.3,137.5 40.7,140.6 40.0,140.7" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="315.6,59.3 315.9,60.0 317.3,59.6 319.8,68.0 319.7,68.7 320.0,68.7 319.7,68.7 319.5,69.3 317.2,67.1 316.5,67.3 316.2,66.4 298.1,71.8 294.3,72.3 292.5,75.2 290.2,75.2 290.0,78.7 284.7,78.7 276.8,76.1 276.2,77.8 274.9,77.2 263.0,79.9 262.6,78.4 260.2,79.0 259.8,77.8 255.6,78.8 255.2,77.8 249.7,78.6 249.5,77.7 244.6,80.3 244.2,80.8 239.3,83.7 235.4,85.5 232.0,86.3 230.4,87.5 228.9,88.0 228.8,87.7 227.9,87.7 227.7,87.2 222.7,88.0 208.1,87.9 206.0,89.1 206.1,89.5 191.2,92.9 190.8,91.5 192.0,90.8 191.8,90.3 186.1,93.6 185.8,90.2 185.1,90.0 184.8,90.4 183.2,90.7 181.6,93.7 181.3,93.6 180.7,94.0 180.7,94.9 174.9,98.6 175.2,99.0 164.0,105.8 154.0,110.1 146.4,112.3 139.9,113.4 140.9,115.3 139.4,115.6 139.7,117.4 115.1,123.1 116.3,122.3 116.6,121.5 115.6,120.8 114.1,120.6 109.4,121.1 105.2,122.7 103.2,122.8 103.0,121.4 95.8,122.4 93.0,123.0 93.0,123.7 92.4,123.9 92.4,123.5 81.4,126.4 80.2,126.4 75.8,127.4 76.8,130.7 75.4,131.0 75.6,131.7 75.4,131.0 74.0,131.3 73.9,127.9 73.5,127.6 63.0,130.3 49.6,131.7 49.2,132.6 46.1,133.0 44.3,137.5 40.7,140.6 40.0,140.7" fill="none" stroke="#2F8A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294.2" cy="72.4" r="7.5" fill="#fff" stroke="#2F8A5B" stroke-width="1.5"/><text x="294.2" y="75.6" text-anchor="middle" font-size="9" font-weight="800" fill="#2F8A5B">1</text><circle cx="261.6" cy="78.7" r="7.5" fill="#fff" stroke="#2F8A5B" stroke-width="1.5"/><text x="261.6" y="81.9" text-anchor="middle" font-size="9" font-weight="800" fill="#2F8A5B">2</text><circle cx="226.8" cy="87.3" r="7.5" fill="#fff" stroke="#2F8A5B" stroke-width="1.5"/><text x="226.8" y="90.5" text-anchor="middle" font-size="9" font-weight="800" fill="#2F8A5B">3</text><circle cx="191.4" cy="90.6" r="7.5" fill="#fff" stroke="#2F8A5B" stroke-width="1.5"/><text x="191.4" y="93.8" text-anchor="middle" font-size="9" font-weight="800" fill="#2F8A5B">4</text><circle cx="127.3" cy="120.2" r="7.5" fill="#fff" stroke="#2F8A5B" stroke-width="1.5"/><text x="127.3" y="123.4" text-anchor="middle" font-size="9" font-weight="800" fill="#2F8A5B">6</text><circle cx="315.6" cy="59.3" r="12" fill="#221E19" stroke="#fff" stroke-width="3"/><text x="315.6" y="62.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">출발</text><g transform="translate(40.0,140.7)"><circle r="12" fill="#fff" stroke="#221E19" stroke-width="3"/><path d="M-4,-5 v10 M-4,-5 h8 l-2,3 l2,3 h-8" fill="none" stroke="#221E19" stroke-width="1.8" stroke-linejoin="round"/></g><line x1="320.0" y1="68.7" x2="320.0" y2="46.7" stroke="#C65A2E" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="320.0" cy="68.7" r="9.5" fill="#C65A2E" stroke="#fff" stroke-width="2.5"/><text x="320.0" y="72.3" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">1</text><text x="320.0" y="42.7" text-anchor="end" font-size="11.5" font-weight="700" fill="#4E463D" paint-order="stroke" stroke="#F3EEE4" stroke-width="4">코메르시우 광장</text><line x1="168.2" y1="100.8" x2="168.2" y2="118.8" stroke="#C65A2E" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="168.2" cy="100.8" r="9.5" fill="#C65A2E" stroke="#fff" stroke-width="2.5"/><text x="168.2" y="104.4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">2</text><text x="168.2" y="130.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4E463D" paint-order="stroke" stroke="#F3EEE4" stroke-width="4">4월 25일 다리</text><line x1="75.3" y1="132.1" x2="75.3" y2="110.1" stroke="#C65A2E" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="75.3" cy="132.1" r="9.5" fill="#C65A2E" stroke="#fff" stroke-width="2.5"/><text x="75.3" y="135.7" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">3</text><text x="75.3" y="106.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4E463D" paint-order="stroke" stroke="#F3EEE4" stroke-width="4">발견 기념비</text><line x1="39.3" y1="141.1" x2="39.3" y2="159.1" stroke="#C65A2E" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="39.3" cy="141.1" r="9.5" fill="#C65A2E" stroke="#fff" stroke-width="2.5"/><text x="39.3" y="144.7" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">4</text><text x="39.3" y="171.1" text-anchor="start" font-size="11.5" font-weight="700" fill="#4E463D" paint-order="stroke" stroke="#F3EEE4" stroke-width="4">벨렝 탑</text><g transform="translate(336,24)"><circle r="12" fill="#fff" stroke="#D8CBB8"/><path d="M0,-7 L3.5,3 L0,1 L-3.5,3Z" fill="#221E19"/></g><text x="336" y="47" text-anchor="middle" font-size="9" font-weight="800" fill="#73695C">N</text><g transform="translate(18,184)"><line x2="40.6" stroke="#4E463D" stroke-width="2"/><line y1="-4" y2="4" stroke="#4E463D" stroke-width="2"/><line x1="40.6" x2="40.6" y1="-4" y2="4" stroke="#4E463D" stroke-width="2"/><text x="20.3" y="-7" text-anchor="middle" font-size="10" font-weight="700" fill="#4E463D">1km</text></g></svg></div>
+      <div class="stat4">
+        <div><span class="k">거리</span><b class="tnum">8.8km</b></div>
+        <div><span class="k">오르막</span><b class="tnum">33m</b></div>
+        <div><span class="k">난이도</span><b style="color:#A2700F">보통</b></div>
+        <div><span class="k">예상</span><b class="tnum">70분</b></div>
+      </div>
+      <div class="card" style="padding:12px 14px">
+        <div class="k" style="margin-bottom:4px">높낮이</div>
+        <svg viewBox="0 0 340 90" style="width:100%;display:block"><path d="M10.0,76 L10.0,25.3 L13.6,33.3 L17.3,38.7 L20.5,41.3 L24.2,36.0 L27.8,36.0 L31.4,28.0 L35.1,20.0 L38.3,20.0 L42.0,33.3 L45.6,41.3 L49.2,49.3 L52.9,62.7 L56.1,70.7 L59.8,73.3 L63.4,73.3 L67.0,76.0 L70.7,76.0 L73.9,76.0 L77.6,76.0 L81.2,76.0 L84.8,76.0 L88.5,76.0 L91.7,73.3 L95.4,73.3 L99.0,70.7 L102.6,70.7 L106.3,65.3 L109.5,57.3 L113.2,49.3 L116.8,41.3 L120.4,30.7 L124.1,25.3 L127.3,28.0 L131.0,36.0 L134.6,46.7 L138.2,54.7 L141.9,65.3 L145.1,70.7 L148.8,70.7 L152.4,70.7 L156.0,70.7 L159.6,70.7 L162.9,70.7 L166.5,73.3 L170.2,73.3 L173.8,73.3 L177.4,73.3 L180.7,73.3 L184.3,68.0 L188.0,70.7 L191.6,68.0 L195.2,62.7 L198.5,62.7 L202.1,68.0 L205.8,68.0 L209.4,68.0 L213.0,73.3 L216.3,76.0 L219.9,73.3 L223.6,73.3 L227.2,73.3 L230.8,76.0 L234.1,76.0 L237.7,76.0 L241.4,76.0 L245.0,76.0 L248.6,73.3 L251.9,68.0 L255.5,68.0 L259.2,68.0 L262.8,68.0 L266.4,68.0 L269.7,70.7 L273.3,73.3 L277.0,73.3 L280.6,73.3 L284.2,76.0 L287.5,76.0 L291.1,73.3 L294.8,73.3 L298.4,73.3 L302.0,73.3 L305.3,73.3 L308.9,73.3 L312.6,73.3 L316.2,70.7 L319.8,73.3 L323.1,73.3 L326.7,73.3 L330.0,76.0 L330.0,76 Z" fill="#E3F1E8"/><polyline points="10.0,25.3 13.6,33.3 17.3,38.7 20.5,41.3 24.2,36.0 27.8,36.0 31.4,28.0 35.1,20.0 38.3,20.0 42.0,33.3 45.6,41.3 49.2,49.3 52.9,62.7 56.1,70.7 59.8,73.3 63.4,73.3 67.0,76.0 70.7,76.0 73.9,76.0 77.6,76.0 81.2,76.0 84.8,76.0 88.5,76.0 91.7,73.3 95.4,73.3 99.0,70.7 102.6,70.7 106.3,65.3 109.5,57.3 113.2,49.3 116.8,41.3 120.4,30.7 124.1,25.3 127.3,28.0 131.0,36.0 134.6,46.7 138.2,54.7 141.9,65.3 145.1,70.7 148.8,70.7 152.4,70.7 156.0,70.7 159.6,70.7 162.9,70.7 166.5,73.3 170.2,73.3 173.8,73.3 177.4,73.3 180.7,73.3 184.3,68.0 188.0,70.7 191.6,68.0 195.2,62.7 198.5,62.7 202.1,68.0 205.8,68.0 209.4,68.0 213.0,73.3 216.3,76.0 219.9,73.3 223.6,73.3 227.2,73.3 230.8,76.0 234.1,76.0 237.7,76.0 241.4,76.0 245.0,76.0 248.6,73.3 251.9,68.0 255.5,68.0 259.2,68.0 262.8,68.0 266.4,68.0 269.7,70.7 273.3,73.3 277.0,73.3 280.6,73.3 284.2,76.0 287.5,76.0 291.1,73.3 294.8,73.3 298.4,73.3 302.0,73.3 305.3,73.3 308.9,73.3 312.6,73.3 316.2,70.7 319.8,73.3 323.1,73.3 326.7,73.3 330.0,76.0" fill="none" stroke="#2F8A5B" stroke-width="2"/><text x="10" y="12" font-size="10" fill="#73695C">24m</text><text x="10" y="88" font-size="10" fill="#73695C">0km</text><text x="330" y="88" text-anchor="end" font-size="10" fill="#73695C">8.81km</text></svg>
+      </div>
+      <div class="card" style="padding:14px 16px;display:grid;gap:8px;font-size:13.5px">
+        <div class="row" style="gap:8px"><i data-lucide="flag" style="width:16px;color:var(--muted)"></i><span><b>출발</b> 숙소 앞에서 바로</span></div>
+        <div class="row" style="gap:8px"><i data-lucide="tram-front" style="width:16px;color:var(--muted)"></i><span><b>돌아오기</b> 15E 트램, 가는 길에 에그타르트</span></div>
+        <div class="row" style="gap:8px"><i data-lucide="sunrise" style="width:16px;color:var(--muted)"></i><span><b>추천</b> 아침, 강 위로 해가 떠요</span></div>
+        <div class="row" style="gap:8px"><i data-lucide="footprints" style="width:16px;color:var(--muted)"></i><span><b>노면</b> 강변 산책로, 일부 자갈길</span></div>
+      </div>
+      <div class="card" style="padding:4px 14px">
+        <div class="vp"><i>1</i><div><b style="font-size:14px">코메르시우 광장</b></div><span class="k tnum">0.3km</span></div>
+        <div class="vp"><i>2</i><div><b style="font-size:14px">4월 25일 다리 아래</b><div class="k">빨간 현수교 바로 아래</div></div><span class="k tnum">4.9km</span></div>
+        <div class="vp"><i>3</i><div><b style="font-size:14px">발견 기념비</b></div><span class="k tnum">7.6km</span></div>
+        <div class="vp"><i>4</i><div><b style="font-size:14px">벨렝 탑</b><div class="k">결승점</div></div><span class="k tnum">8.7km</span></div>
+      </div>
+      <div class="actions" style="grid-template-columns:1fr 1fr"><button class="btn btn-dark"><i data-lucide="pencil-line"></i>달린 기록 남기기</button><button class="btn btn-soft"><i data-lucide="navigation"></i>출발점 길찾기</button></div>
+    </div>
+  </div>
+  <div class="grid split" style="margin-top:32px">
+    <div class="dim" style="padding-top:60px">
+      <div class="sheet-demo">
+        <div class="sheet-h"><h4>달린 기록</h4><span class="sheet-x"><i data-lucide="x"></i></span></div>
+        <div class="sheet-b">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="fld"><div class="k">거리</div><div class="val tnum">8.8 km</div></div>
+            <div class="fld focus"><div class="k">시간</div><div class="val tnum">52:30</div></div>
+          </div>
+          <div class="k" style="padding:0 4px">페이스 <b class="tnum" style="color:var(--ink)">5'58"/km</b></div>
+          <div class="row" style="gap:6px"><span class="chip-s">가뿐했어요</span><span class="chip-s on">딱 좋았어요</span><span class="chip-s">힘들었어요</span></div>
+          <div class="fld"><div class="k">날짜</div><div class="val tnum">2027. 5. 9.</div></div>
+          <div class="fld"><div class="k">메모</div><div class="ph" style="min-height:40px">다리 밑에서 사진, 벨렝에서 에그타르트</div></div>
+          <div class="photos"><div class="add"><i data-lucide="image-plus"></i></div></div>
+        </div>
+        <div class="sheet-f"><button class="btn btn-soft">취소</button><button class="btn btn-dark">저장</button></div>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>약도</b>는 실제 길을 따라 그린 경로에 출발점, 1km마다 거리 표시, 번호 붙은 뷰포인트, 결승 깃발, 방위와 축척을 넣어요. 배경에는 같은 축척의 실제 지도(OpenStreetMap)를 채도를 낮춰 옅게 깔아서, 코스는 또렷하고 주변 길과 강, 바다는 은은하게 보여요. 약도 비율은 코스 모양에 맞춰 바뀌어요.</p>
+      <p class="note"><b>난이도</b>는 거리와 오르막 높이로 자동으로 정해요. 쉬움은 초록, 보통은 노랑, 어려움은 빨강이에요. <b>예상 시간</b>은 1km에 8분, 천천히 뛰는 기준이에요.</p>
+      <p class="note"><b>기록</b>은 거리(코스 거리가 미리 채워져 있어요), 시간, 느낌, 메모, 사진을 남겨요. 페이스는 자동으로 계산해요. 코스 목록 아래 "우리 기록"에 쌓여요.</p>
+      <p class="note"><b>약도를 누르면</b> 실제 지도로 크게 볼 수 있고, "출발점 길찾기"는 구글맵으로 넘어가요.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.d-card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.d-it{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.d-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.d-ic svg{width:19px;height:19px}
+.d-t{font-size:15px;font-weight:700}
+.d-s{font-size:12px;color:var(--muted);margin-top:2px}
+.d-leg{display:flex;align-items:center;gap:6px;padding:5px 0 5px 32px;font-size:12px;font-weight:600;color:var(--muted)}
+.d-leg svg{width:14px;height:14px}
+.d-leg:before{content:"";width:2px;height:14px;background:var(--line-strong);border-radius:2px;margin-right:6px}
+.d-warn{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:700;color:var(--danger)}
+.d-warn svg{width:13px;height:13px}
+.d-fixed{background:var(--sunken);border-radius:var(--r-lg);display:flex;align-items:center;gap:12px;padding:12px 14px}
+.d-facts{display:grid;gap:6px;border-radius:var(--r-md);background:var(--sunken);padding:10px 12px;font-size:13px}
+.d-facts div{display:flex;gap:8px;align-items:center}
+.d-facts svg{width:14px;height:14px;color:var(--muted)}
+.d-facts span{width:30px;color:var(--muted)}
+.d-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600}
+.d-link{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 8px 0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.d-link svg{width:14px;height:14px;color:var(--muted)}
+.d-tip{display:flex;gap:10px;background:var(--warn-bg);border-radius:var(--r-md);padding:12px 14px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.d-tip svg{width:18px;height:18px;color:var(--warn);flex:none}
+.d-tip b{display:block;color:var(--warn);font-size:12px;margin-bottom:2px}
+.d-dish{display:flex;gap:12px;padding:10px;align-items:flex-start}
+.d-ph{width:84px;height:84px;border-radius:14px;background:var(--sunken) center/cover;flex:none}
+.d-ck{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.d-ck svg{width:17px;height:17px;stroke-width:3}
+.d-op{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:800}
+.d-menu{background:var(--surface);border-radius:16px;box-shadow:var(--sh-2);padding:6px;width:190px}
+.d-menu div{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.d-menu svg{width:18px;height:18px;color:var(--ink-2)}
+</style>
+
+<section>
+  <div class="sec-head"><span class="num">18</span><h2>장소 정보</h2><p>지도 장소 상세에 종류와 예약 권장 태그, 휴무, 가격, 추천 메뉴를 회색 상자로 모아 보여줘요. 맛집의 추천 메뉴가 음식 페이지의 음식과 맞으면 "알아보기" 링크가 붙어요.</p></div>
+  <div class="grid split">
+    <div class="d-card" style="padding:16px">
+      <div class="row" style="gap:12px;align-items:flex-start">
+        <div class="d-ic" style="background:#F9E6EE;color:#C2457A;width:44px;height:44px"><i data-lucide="utensils"></i></div>
+        <div style="flex:1"><div style="font-size:18px;font-weight:700">칸 솔레</div><div class="k">Can Solé</div>
+          <div class="row" style="gap:6px;margin-top:6px"><span class="d-tag" style="background:var(--sunken);color:var(--ink-2)">해산물 식당</span><span class="d-tag" style="background:var(--warn-bg);color:var(--warn);font-weight:700">예약 권장</span></div></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-2);margin-top:10px">바르셀로네타 토박이들이 꼽는 백년 쌀요리집</p>
+      <div class="d-facts" style="margin-top:12px">
+        <div><i data-lucide="calendar-x"></i><span>휴무</span><b>일요일 저녁과 월요일 휴무</b></div>
+        <div><i data-lucide="wallet"></i><span>가격</span><b>1인 50~70유로</b></div>
+        <div><i data-lucide="chef-hat"></i><span>추천</span><b>해산물 파에야, 아로스 네그레</b></div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:8px"><span class="d-link">빠에야 알아보기<i data-lucide="chevron-right"></i></span></div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>태그</b>는 종류(회색)와 예약 권장(노랑) 두 가지만 써요.</p>
+      <p class="note"><b>정보 상자</b>는 값이 있는 줄만 보여요. 휴무, 가격, 추천 순서는 고정이에요.</p>
+      <p class="note"><b>음식 링크</b>는 테두리만 있는 작은 알약 모양이에요. 누르면 음식 상세로 가요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">19</span><h2>음식 카드</h2><p>할 일 탭 안의 "음식"이에요. 위키백과 사진, 현지 이름, 쉬운 설명, 먹을 수 있는 도시를 한 카드에 담고, 오른쪽 동그라미로 먹어 본 음식을 체크해요.</p></div>
+  <div class="grid split">
+    <div class="grid" style="gap:10px">
+      <div class="d-card d-dish"><div class="d-ph" id="ds-paella"></div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800">빠에야</div><div class="k">Paella</div><div style="font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.45">넓은 팬에 쌀과 해산물이나 고기를 넣고 졸여 만든 쌀 요리예요.</div><div class="row" style="gap:5px;margin-top:8px"><span class="badge" style="height:22px;font-size:11px;background:var(--c-bcn-bg);color:var(--c-bcn-fg)">바르셀로나</span><span class="badge" style="height:22px;font-size:11px;background:var(--sunken);color:var(--ink-2)">어디서나</span></div></div><span class="d-ck" style="box-shadow:inset 0 0 0 1.5px var(--line-strong);color:transparent"><i data-lucide="check"></i></span></div>
+      <div class="d-card d-dish"><div class="d-ph" id="ds-nata"></div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800">에그타르트</div><div class="k">Pastel de nata</div><div style="font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.45">바삭한 페이스트리 안에 부드러운 커스터드를 채워 구운 디저트예요.</div></div><span class="d-ck" style="background:var(--ok);color:#fff"><i data-lucide="check"></i></span></div>
+      <div class="d-tip"><i data-lucide="lightbulb"></i><div><b>알아 두면 좋아요</b>스페인 사람들은 빠에야를 주로 점심에 먹어요.</div></div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>먹어 봤어요</b>는 둘이 함께 보는 체크예요. 체크하면 초록으로 채워져요.</p>
+      <p class="note"><b>도시 태그</b>는 도시 배경색과 글자색을 그대로 써요. 어디서나 먹을 수 있으면 회색이에요.</p>
+      <p class="note"><b>팁 상자</b>는 노란 바탕에 전구 아이콘이에요. 음식 상세에서만 써요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">20</span><h2>일정 편집</h2><p>하루에 넣은 장소는 순서만 있고 시간은 없어요. 장소 사이에 걸어서 몇 분인지 보여 주고, 그날 닫는 곳은 빨갛게 알려요. 편집을 누르면 손잡이로 끌어서 순서를 바꿔요.</p></div>
+  <div class="grid split">
+    <div>
+      <div class="row" style="gap:8px;margin:0 4px 10px;align-items:baseline"><span style="font-size:20px;font-weight:800">5/1</span><span style="font-size:14px;font-weight:600;color:var(--ink-2)">토요일</span><span class="badge b-danger" style="height:20px;font-size:11px">노동절</span></div>
+      <div class="d-card d-it"><div class="d-ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="d-t">레티로 공원</div><div class="d-s">공원</div></div></div>
+      <div class="d-leg"><i data-lucide="footprints"></i>걸어서 12분</div>
+      <div class="d-card d-it"><div class="d-ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div><div class="d-t">프라도 미술관</div><div class="d-warn"><i data-lucide="calendar-x"></i>이날은 문을 닫아요 (5월 1일 휴관)</div></div></div>
+      <div class="d-leg"><i data-lucide="tram-front"></i>멀어요, 2.4km</div>
+      <div class="d-card d-it"><div class="d-ic" style="background:#F9E6EE;color:#C2457A"><i data-lucide="utensils"></i></div><div><div class="d-t">카사 루시오</div><div class="d-s">레스토랑, 1인 40~60유로</div></div></div>
+      <div style="height:16px"></div>
+      <div class="d-card d-it" style="padding-left:6px;box-shadow:0 14px 34px rgba(34,30,25,.22);transform:rotate(-1deg)"><span style="color:var(--ink-2);width:28px;display:grid;place-items:center"><i data-lucide="grip-vertical" style="width:20px"></i></span><div class="d-ic" style="background:#ECEAF8;color:#5B4FB5"><i data-lucide="landmark"></i></div><div style="flex:1"><div class="d-t">레티로 공원</div></div><i data-lucide="ellipsis" style="width:20px;color:var(--muted)"></i></div>
+      <div style="height:8px"></div>
+      <div class="d-fixed"><i data-lucide="lock" style="width:16px;color:var(--line-strong)"></i><div><div class="d-t" style="color:var(--ink-2)">아틀레티코 대 알라베스</div><div class="d-s">예약이라 자리가 고정돼요</div></div></div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>이동 시간</b>은 직선 거리에 1.25를 곱해 시속 4.5km로 계산해요. 2km가 넘으면 "멀어요"로 바꿔요. 날짜 미정인 예약과는 계산하지 않아요.</p>
+      <p class="note"><b>휴무 경고</b>는 요일, 날짜, 공휴일을 함께 봐요. 공휴일은 날짜 옆에 빨간 알약으로 표시하고 캘린더 숫자도 빨갛게 칠해요.</p>
+      <p class="note"><b>끄는 중</b>에는 카드가 살짝 기울고 그림자가 깊어져요. 예약은 회색에 자물쇠를 달고 움직이지 않아요.</p>
+      <div class="d-menu"><div><i data-lucide="calendar-arrow-up"></i>다른 날로 옮기기</div><div><i data-lucide="map-pin"></i>지도에서 보기</div><div style="color:var(--danger)"><i data-lucide="minus-circle" style="color:var(--danger)"></i>일정에서 빼기</div></div>
+      <p class="note"><b>항목 메뉴</b>는 누른 ⋯ 바로 아래에 열리고, 끌기 시작하면 닫혀요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">21</span><h2>기차표와 예매 알림</h2><p>기차는 항공권과 같은 절취선 티켓에 도시와 역 이름을 크게 써요. 예매 전 표는 빈칸을 흐리게 두고, 아래에 예매 열리는 날을 노란 알림으로 보여줘요. 미예약 항공권도 같은 규칙이에요.</p></div>
+  <div class="grid split">
+    <div class="d-card" style="padding:18px 20px">
+      <div class="row" style="justify-content:space-between"><span class="badge b-ok">예약 완료</span><span class="row" style="gap:8px"><span class="d-op" style="background:#E3F1E8;color:#2F6B3F">CP</span><b class="tnum" style="font-size:13px;color:var(--ink-2)">131</b></span></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:16px">
+        <div><div style="font:italic 600 26px/1 var(--serif);color:var(--c-opo-fg)">Porto</div><div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-top:6px">캄파냐역</div></div>
+        <div style="color:var(--c-lis);padding-bottom:22px"><i data-lucide="train-front" style="width:20px"></i></div>
+        <div style="text-align:right"><div style="font:italic 600 26px/1 var(--serif);color:var(--c-lis-fg)">Lisboa</div><div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-top:6px">산타 아폴로니아역</div></div>
+      </div>
+      <div style="border-top:2px dashed var(--line);margin:16px -2px 14px"></div>
+      <div class="row" style="justify-content:space-between"><div><div class="k">열차</div><b class="tnum">131</b></div><div><div class="k">호차</div><b class="tnum">4</b></div><div><div class="k">좌석</div><b class="tnum">21, 22</b></div><div><div class="k">등급</div><b>2등석</b></div></div>
+      <div class="row" style="gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--warn-bg)"><i data-lucide="bell" style="width:18px;color:var(--warn)"></i><div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--warn)">4월 10일쯤 예매 열려요</div><div class="k" style="color:var(--ink-2)">4월 28일까지 사기</div></div><span class="btn btn-outline btn-sm">cp</span></div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>운영사 표시</b>는 Renfe AVE 보라, iryo 빨강, OUIGO 분홍, CP 초록을 옅은 바탕으로 써요.</p>
+      <div class="row" style="gap:6px"><span class="d-op" style="background:#EFE6F5;color:#5B2A86">Renfe AVE</span><span class="d-op" style="background:#FBE3E6;color:#B3122E">iryo</span><span class="d-op" style="background:#FCE4F1;color:#B0105F">OUIGO</span><span class="d-op" style="background:#E3F1E8;color:#2F6B3F">CP</span></div>
+      <p class="note"><b>빈칸</b>은 시각 --:--, 나머지는 -로 쓰고 선 색(line-strong)으로 흐리게 칠해요.</p>
+      <p class="note"><b>예매 알림</b>은 할 일의 예매 열리는 날과 마감일을 가져와요. 예약 완료가 되면 사라지고, 아래 여백은 좌우와 같은 20px이에요.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">22</span><h2>새 장소 추가</h2><p>구글에서 찾거나 직접 입력해요. 구글에서 고르면 사진, 주소, 휴무, 가격대가 채워지고 이름과 분류만 확인하면 돼요. 직접 입력은 지도를 눌러 핀을 꽂아요.</p></div>
+  <div class="grid split">
+    <div class="grid" style="gap:10px">
+      <div class="seg" style="display:flex;background:var(--sunken);border-radius:999px;padding:4px"><span style="flex:1;text-align:center;height:36px;line-height:36px;border-radius:999px;background:var(--surface);font-size:13px;font-weight:700;box-shadow:var(--sh-1)">구글에서 찾기</span><span style="flex:1;text-align:center;height:36px;line-height:36px;font-size:13px;font-weight:700;color:var(--ink-2)">직접 입력</span></div>
+      <div class="d-card" style="padding:12px"><div class="row" style="gap:12px;align-items:flex-start"><div style="width:64px;height:64px;border-radius:12px;background:var(--sunken)"></div><div><div style="font-size:16px;font-weight:800">Mercado de la Paz</div><div class="k">Cl. de Ayala 28, 마드리드</div><div class="k">시내 중심에서 1.9km</div></div></div>
+        <div class="d-facts" style="margin-top:10px"><div><i data-lucide="calendar-x"></i><span>휴무</span><b>일요일 휴무</b></div><div><i data-lucide="star"></i><span>평점</span><b>구글 4.5</b></div></div></div>
+      <div class="row" style="gap:6px"><span class="chip" style="height:32px;font-size:12.5px">관광</span><span class="chip on" style="height:32px;font-size:12.5px">맛집</span><span class="chip" style="height:32px;font-size:12.5px">근교</span><span class="chip" style="height:32px;font-size:12.5px">기타</span></div>
+    </div>
+    <div class="grid" style="gap:14px;align-content:start">
+      <p class="note"><b>분류</b>는 관광, 맛집, 근교, 기타 네 가지예요. 기타는 회갈색 핀을 써요.</p>
+      <p class="note"><b>맛집</b>을 고르면 추천 메뉴 칸이 생겨요. 여기 적은 메뉴로 음식 페이지와 이어져요.</p>
+      <p class="note"><b>직접 추가한 장소</b>는 지도 상세에 "수정" 버튼이 있고, 지우면 일정에 넣은 것도 같이 빠져요.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+lucide.createIcons()
+for (const [id,t] of [["ds-paella","Paella"],["ds-nata","Pastel_de_nata"]]) fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${t}`).then(r=>r.json()).then(j=>{const u=j.thumbnail?.source;if(u)document.getElementById(id).style.backgroundImage=`url(${u})`}).catch(()=>{})
+
+const CITIES = [
+  { id: 'bcn', name: 'Barcelona', ko: '바르셀로나', dates: '4/26 ~ 5/1', nights: 5, ll: [2.1734, 41.3851], country: 'es', anchor: 'end', dx: -12, dy: -10 },
+  { id: 'mad', name: 'Madrid', ko: '마드리드', dates: '5/1 ~ 5/4', nights: 3, ll: [-3.7038, 40.4168], country: 'es', anchor: 'start', dx: 13, dy: 22 },
+  { id: 'opo', name: 'Porto', ko: '포르투', dates: '5/4 ~ 5/8', nights: 4, ll: [-8.6110, 41.1496], country: 'pt', anchor: 'end', dx: -12, dy: 4 },
+  { id: 'lis', name: 'Lisboa', ko: '리스본', dates: '5/8 ~ 5/11', nights: 3, ll: [-9.1393, 38.7223], country: 'pt', anchor: 'end', dx: -12, dy: 4 },
+  { id: 'agp', name: 'Málaga', ko: '말라가', dates: '5/11 ~ 5/14', nights: 3, ll: [-4.4214, 36.7213], country: 'es', anchor: 'start', dx: 12, dy: 16 },
+]
+const LEGS = [
+  ['bcn', 'mad', 'train'], ['mad', 'opo', 'flight'], ['opo', 'lis', 'train'], ['lis', 'agp', 'flight'], ['agp', 'mad', 'train'],
+]
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim()
+const byId = Object.fromEntries(CITIES.map((c) => [c.id, c]))
+
+function mainland(feature) {
+  const keep = (poly) => poly[0].some(([x, y]) => x > -10.5 && y > 35.5)
+  const g = feature.geometry
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates
+  return { type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: polys.filter(keep) } }
+}
+
+function sticker(svg, features, projection, fills) {
+  const path = d3.geoPath(projection)
+  const g = svg.append('g').attr('class', 'land')
+  features.forEach((f, i) => g.append('path').attr('d', path(f)).attr('fill', '#fff').attr('stroke', '#fff').attr('stroke-width', 12).attr('stroke-linejoin', 'round'))
+  features.forEach((f, i) => g.append('path').attr('d', path(f)).attr('fill', fills[i]).attr('stroke', '#fff').attr('stroke-width', 1.5).attr('stroke-linejoin', 'round'))
+  return path
+}
+
+async function draw() {
+  const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')).json()
+  const countries = topojson.feature(topo, topo.objects.countries).features
+  const es = mainland(countries.find((f) => f.id === '724'))
+  const pt = mainland(countries.find((f) => f.id === '620'))
+  const fills = { es: css('--land-es'), pt: css('--land-pt') }
+
+  const svg = d3.select('#atlas')
+  const proj = d3.geoMercator().fitExtent([[56, 30], [600, 490]], { type: 'FeatureCollection', features: [es, pt] })
+  sticker(svg, [es, pt], proj, [fills.es, fills.pt])
+
+  const p = (id) => proj(byId[id].ll)
+  const routes = svg.append('g')
+  LEGS.forEach(([a, b, mode]) => {
+    const [x1, y1] = p(a), [x2, y2] = p(b)
+    if (mode === 'train') {
+      routes.append('line').attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
+        .attr('stroke', css('--ink')).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('opacity', a === 'agp' ? 0.35 : 1)
+    } else {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2
+      const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy)
+      const cx = mx + (dy / len) * len * 0.28, cy = my - (dx / len) * len * 0.28
+      routes.append('path').attr('d', `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`).attr('fill', 'none')
+        .attr('stroke', css('--terra-500')).attr('stroke-width', 2).attr('stroke-dasharray', '5 6').attr('stroke-linecap', 'round')
+    }
+  })
+
+  CITIES.forEach((c) => {
+    const [x, y] = p(c.id)
+    const g = svg.append('g').attr('transform', `translate(${x},${y})`)
+    g.append('circle').attr('r', 9).attr('fill', '#fff').attr('stroke', css(`--c-${c.id}`)).attr('stroke-width', 3)
+    g.append('circle').attr('r', 3.5).attr('fill', css(`--c-${c.id}`))
+    g.append('text').attr('class', 'city-label').attr('x', c.dx).attr('y', c.dy).attr('text-anchor', c.anchor).attr('fill', css(`--c-${c.id}-fg`)).text(c.name)
+    g.append('text').attr('class', 'city-sub').attr('x', c.dx).attr('y', c.dy + 15).attr('text-anchor', c.anchor).text(`${c.nights}박`)
+  })
+
+  svg.append('text').attr('x', 470).attr('y', 470).attr('fill', css('--muted')).attr('font-family', 'Fraunces').attr('font-style', 'italic').attr('font-size', 14).text('Mar Mediterráneo')
+  svg.append('text').attr('x', 18).attr('y', 410).attr('fill', css('--muted')).attr('font-family', 'Fraunces').attr('font-style', 'italic').attr('font-size', 14).attr('transform', 'rotate(-90 18 410)').attr('text-anchor', 'middle').text('Oceano Atlântico')
+
+  const stamps = d3.select('#stamps')
+  CITIES.forEach((c) => {
+    const land = c.country === 'es' ? es : pt
+    const card = stamps.append('div').attr('class', 'stamp')
+    const s = card.append('svg').attr('viewBox', '0 0 200 150')
+    const pr = d3.geoMercator().fitExtent([[14, 12], [186, 138]], land)
+    sticker(s, [land], pr, [css(`--c-${c.id}-bg`)])
+    const [x, y] = pr(c.ll)
+    s.append('circle').attr('cx', x).attr('cy', y).attr('r', 13).attr('fill', css(`--c-${c.id}`)).attr('opacity', 0.18)
+    s.append('circle').attr('cx', x).attr('cy', y).attr('r', 6).attr('fill', css(`--c-${c.id}`)).attr('stroke', '#fff').attr('stroke-width', 2.5)
+    card.append('div').attr('class', 'nm').style('color', css(`--c-${c.id}-fg`)).text(c.name)
+    card.append('div').attr('class', 'dt').text(`${c.ko} ${c.nights}박, ${c.dates}`)
+  })
+}
+draw()
+</script>
+</body>
+</html>

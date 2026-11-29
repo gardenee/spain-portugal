@@ -1,0 +1,439 @@
+[
+ {
+  "id": "es-paella",
+  "country": "스페인",
+  "kind": "식사",
+  "name": "빠에야",
+  "nameLocal": "Paella",
+  "what": "넓은 팬에 쌀과 해산물이나 고기를 넣고 졸여 만든 쌀 요리예요. 원래 발렌시아 음식이지만 바르셀로나 바닷가 식당에서도 많이 먹어요.",
+  "where": [
+   "bcn",
+   "any"
+  ],
+  "tip": "스페인 사람들은 빠에야를 주로 점심에 먹어요. 보통 2인분부터 주문받아요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Paella"
+  }
+ },
+ {
+  "id": "es-jamon-iberico",
+  "country": "스페인",
+  "kind": "타파스와 간식",
+  "name": "하몽 이베리코",
+  "nameLocal": "Jamón ibérico",
+  "what": "이베리코 흑돼지 뒷다리를 소금에 절여 오래 말린 햄이에요. 얇게 썰어서 그냥 먹어도 고소하고 기름이 사르르 녹아요.",
+  "where": [
+   "any"
+  ],
+  "tip": "도토리를 먹여 키운 최고 등급은 'bellota'라고 적혀 있어요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Jamón ibérico"
+  }
+ },
+ {
+  "id": "es-tortilla",
+  "country": "스페인",
+  "kind": "타파스와 간식",
+  "name": "또르띠야 데 빠따따스",
+  "nameLocal": "Tortilla de patatas",
+  "what": "감자와 달걀로 두툼하게 부친 스페인식 오믈렛이에요. 바에서 한 조각씩 파는 가장 기본적인 타파스예요.",
+  "where": [
+   "any"
+  ],
+  "tip": "한 조각만 시키고 싶으면 'un pincho de tortilla'라고 하면 돼요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Spanish omelette"
+  }
+ },
+ {
+  "id": "es-patatas-bravas",
+  "country": "스페인",
+  "kind": "타파스와 간식",
+  "name": "빠따따스 브라바스",
+  "nameLocal": "Patatas bravas",
+  "what": "깍둑 썬 감자튀김에 매콤한 브라바 소스를 뿌린 타파스예요. 마요네즈 같은 알리올리를 같이 올려 주는 곳도 많아요.",
+  "where": [
+   "mad",
+   "bcn"
+  ],
+  "tip": "맥주 한 잔이랑 같이 시키기 좋은 첫 안주예요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Patatas bravas"
+  }
+ },
+ {
+  "id": "es-pa-amb-tomaquet",
+  "country": "스페인",
+  "kind": "타파스와 간식",
+  "name": "판 콘 토마테",
+  "nameLocal": "Pa amb tomàquet",
+  "what": "구운 빵에 잘 익은 토마토를 문질러 바르고 올리브유와 소금을 뿌린 카탈루냐식 빵이에요. 단순한데 자꾸 손이 가는 맛이에요.",
+  "where": [
+   "bcn"
+  ],
+  "tip": "하몽이나 치즈를 올려 먹으면 한 끼 식사가 돼요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Pa amb tomàquet"
+  }
+ },
+ {
+  "id": "es-bomba",
+  "country": "스페인",
+  "kind": "타파스와 간식",
+  "name": "봄바",
+  "nameLocal": "Bomba",
+  "what": "으깬 감자 안에 다진 고기를 넣고 튀긴 다음 알리올리와 매운 소스를 얹은 바르셀로네타 명물이에요. 1944년부터 이어온 바 '라 코바 푸마다'에서 처음 만들었다고 알려져 있어요.",
+  "where": [
+   "bcn"
+  ],
+  "tip": "바르셀로네타 해변 근처 바에서 맥주와 함께 먹어 보세요."
+ },
+ {
+  "id": "es-crema-catalana",
+  "country": "스페인",
+  "kind": "디저트와 빵",
+  "name": "크레마 카탈라나",
+  "nameLocal": "Crema catalana",
+  "what": "부드러운 커스터드 위에 설탕을 뿌려 불로 그을린 카탈루냐 디저트예요. 크렘 브륄레랑 비슷한데 레몬과 계피 향이 나요.",
+  "where": [
+   "bcn"
+  ],
+  "tip": "숟가락으로 위에 바삭한 설탕층을 톡 깨서 드세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Crema catalana"
+  }
+ },
+ {
+  "id": "es-bocadillo-de-calamares",
+  "country": "스페인",
+  "kind": "타파스와 간식",
+  "name": "오징어 샌드위치",
+  "nameLocal": "Bocadillo de calamares",
+  "what": "바게트에 오징어 튀김을 가득 끼운 마드리드 대표 길거리 음식이에요. 2017년에 마드리드 지역 미식 문화유산 목록에도 올랐어요.",
+  "where": [
+   "mad"
+  ],
+  "tip": "마요르 광장 주변 골목 바들이 특히 유명하고 가격도 저렴한 편이에요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Squid sandwich"
+  }
+ },
+ {
+  "id": "es-cocido-madrileno",
+  "country": "스페인",
+  "kind": "식사",
+  "name": "꼬시도 마드릴레뇨",
+  "nameLocal": "Cocido madrileño",
+  "what": "병아리콩과 고기, 채소를 오래 끓인 마드리드식 스튜예요. 국물에 면을 넣은 수프, 병아리콩과 채소, 고기 순서로 세 번에 나눠 나와요.",
+  "where": [
+   "mad"
+  ],
+  "tip": "원래 겨울 음식이라 5월엔 메뉴에서 빠지는 곳도 있으니 미리 확인해 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Cocido madrileño"
+  }
+ },
+ {
+  "id": "es-churros-con-chocolate",
+  "country": "스페인",
+  "kind": "디저트와 빵",
+  "name": "추로스 콘 초콜라테",
+  "nameLocal": "Churros con chocolate",
+  "what": "갓 튀긴 추로스를 걸쭉한 핫초코에 찍어 먹는 스페인식 간식이에요. 마드리드에선 아침이나 밤늦게 먹는 사람이 많아요.",
+  "where": [
+   "mad",
+   "any"
+  ],
+  "tip": "더 굵고 폭신한 '포라스(porras)'도 같이 시켜서 비교해 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Churro"
+  }
+ },
+ {
+  "id": "es-espetos-de-sardinas",
+  "country": "스페인",
+  "kind": "식사",
+  "name": "에스페토",
+  "nameLocal": "Espetos de sardinas",
+  "what": "정어리를 꼬챙이에 꽂아 해변 모래 위 숯불에 구운 말라가 명물이에요. 현지에선 이름에 'r'이 없는 5~8월이 가장 맛있는 시기라고 해요.",
+  "where": [
+   "agp"
+  ],
+  "tip": "해변 식당 '치링기토'에서 바다 보며 먹는 게 정석이에요.",
+  "wiki": {
+   "lang": "es",
+   "title": "Espeto"
+  }
+ },
+ {
+  "id": "es-fritura-malaguena",
+  "country": "스페인",
+  "kind": "식사",
+  "name": "말라가식 생선튀김",
+  "nameLocal": "Fritura malagueña (pescaíto frito)",
+  "what": "멸치, 오징어, 작은 생선을 밀가루만 살짝 묻혀 바삭하게 튀겨낸 모둠 튀김이에요. 레몬을 뿌려 뜨거울 때 먹어요.",
+  "where": [
+   "agp"
+  ],
+  "tip": "식초에 절인 멸치 '보케로네스 엔 비나그레'도 같이 시켜 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Pescado frito"
+  }
+ },
+ {
+  "id": "es-porra-antequerana",
+  "country": "스페인",
+  "kind": "식사",
+  "name": "포라 안테케라나",
+  "nameLocal": "Porra antequerana",
+  "what": "토마토와 빵, 피망, 올리브유를 갈아 만든 말라가 지방의 차가운 수프예요. 살모레호보다 걸쭉하고 참치와 삶은 달걀을 얹어 먹어요.",
+  "where": [
+   "agp"
+  ],
+  "tip": "더운 날 점심 첫 접시로 시원하게 먹기 좋아요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Porra antequerana"
+  }
+ },
+ {
+  "id": "es-vermut",
+  "country": "스페인",
+  "kind": "음료",
+  "name": "베르무트",
+  "nameLocal": "Vermut",
+  "what": "허브와 향신료를 넣은 달콤쌉싸름한 와인이에요. 주말 점심 전에 올리브 같은 가벼운 안주와 한 잔 하는 게 마드리드식 문화예요.",
+  "where": [
+   "mad",
+   "bcn"
+  ],
+  "tip": "오래된 바에서는 통에서 바로 따라 주는 'vermut de grifo'를 시켜 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Vermouth"
+  }
+ },
+ {
+  "id": "es-tinto-de-verano",
+  "country": "스페인",
+  "kind": "음료",
+  "name": "띤또 데 베라노",
+  "nameLocal": "Tinto de verano",
+  "what": "레드와인에 레몬 탄산수를 섞은 시원한 음료예요. 상그리아보다 가볍고 현지인들이 더 즐겨 마셔요.",
+  "where": [
+   "any"
+  ],
+  "tip": "말라가 해변에서 생선 요리와 같이 마시기 좋아요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Tinto de verano"
+  }
+ },
+ {
+  "id": "pt-pastel-de-nata",
+  "country": "포르투갈",
+  "kind": "디저트와 빵",
+  "name": "에그타르트",
+  "nameLocal": "Pastel de nata",
+  "what": "바삭한 페이스트리 안에 부드러운 커스터드를 채워 구운 포르투갈 대표 디저트예요. 리스본 벨렝 지구의 '파스테이스 드 벨렝'이 원조로 유명해요.",
+  "where": [
+   "lis",
+   "any"
+  ],
+  "tip": "따뜻할 때 계피 가루와 슈가파우더를 뿌려 먹어 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Pastel de nata"
+  }
+ },
+ {
+  "id": "pt-francesinha",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "프란세지냐",
+  "nameLocal": "Francesinha",
+  "what": "빵 사이에 햄, 소시지, 스테이크를 겹겹이 넣고 치즈로 덮은 뒤 맥주가 들어간 토마토 소스를 부은 포르투 명물이에요. 감자튀김이 거의 항상 같이 나와요.",
+  "where": [
+   "opo"
+  ],
+  "tip": "양이 정말 많으니 두 명이면 하나 시켜 나눠 먹어도 돼요. 달걀프라이를 올리면 '에스페시알'이에요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Francesinha"
+  }
+ },
+ {
+  "id": "pt-tripas-a-moda-do-porto",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "포르투식 곱창 스튜",
+  "nameLocal": "Tripas à moda do Porto",
+  "what": "소 곱창과 흰 강낭콩, 소시지, 당근을 푹 끓여 밥과 함께 먹는 포르투 전통 요리예요. 포르투 사람들을 '트리페이루스(곱창 먹는 사람)'라고 부를 만큼 상징적인 음식이에요.",
+  "where": [
+   "opo"
+  ],
+  "tip": "내장 요리에 거부감이 없다면 포르투에서 꼭 도전해 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Tripas à moda do Porto"
+  }
+ },
+ {
+  "id": "pt-bifana",
+  "country": "포르투갈",
+  "kind": "타파스와 간식",
+  "name": "비파나",
+  "nameLocal": "Bifana",
+  "what": "화이트와인과 마늘 양념에 졸인 얇은 돼지고기를 빵에 끼운 샌드위치예요. 싸고 빨리 나와서 현지인들이 간단히 끼니를 때울 때 자주 먹어요.",
+  "where": [
+   "lis",
+   "opo"
+  ],
+  "tip": "머스터드를 뿌려 맥주 한 잔과 같이 먹어 보세요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Bifana"
+  }
+ },
+ {
+  "id": "pt-sardinhas-assadas",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "정어리 구이",
+  "nameLocal": "Sardinhas assadas",
+  "what": "통정어리에 굵은소금을 뿌려 숯불에 구운 리스본의 여름 음식이에요. 6월 산투 안토니우 축제 때 거리 곳곳에서 구워 먹어요.",
+  "where": [
+   "lis"
+  ],
+  "tip": "정어리 제철은 6월부터라 5월에는 아직 조금 이른 편이에요.",
+  "wiki": {
+   "lang": "pt",
+   "title": "Sardinha assada"
+  }
+ },
+ {
+  "id": "pt-bacalhau-a-bras",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "바칼라우 아 브라스",
+  "nameLocal": "Bacalhau à Brás",
+  "what": "잘게 찢은 소금 대구와 얇은 감자튀김을 달걀로 부드럽게 볶은 요리예요. 포르투갈 사람들이 사랑하는 대구 요리 중에서도 처음 먹기 가장 편해요.",
+  "where": [
+   "lis",
+   "any"
+  ],
+  "tip": "짭짤한 편이라 화이트와인이나 비뉴 베르드와 잘 어울려요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Bacalhau à Brás"
+  }
+ },
+ {
+  "id": "pt-polvo-a-lagareiro",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "문어 구이",
+  "nameLocal": "Polvo à lagareiro",
+  "what": "부드럽게 삶은 문어를 올리브유와 마늘을 듬뿍 둘러 오븐에 구운 요리예요. 주먹으로 눌러 으깬 작은 감자가 같이 나와요.",
+  "where": [
+   "any"
+  ],
+  "wiki": {
+   "lang": "en",
+   "title": "Polvo à lagareiro"
+  }
+ },
+ {
+  "id": "pt-caldo-verde",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "칼두 베르드",
+  "nameLocal": "Caldo verde",
+  "what": "감자 수프에 가늘게 썬 케일을 넣고 초리소 한 조각을 얹은 포르투갈 국민 수프예요. 담백하고 따뜻해서 속이 편해요.",
+  "where": [
+   "opo",
+   "any"
+  ],
+  "tip": "식사 전에 가볍게 첫 접시로 시키기 좋아요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Caldo verde"
+  }
+ },
+ {
+  "id": "pt-arroz-de-marisco",
+  "country": "포르투갈",
+  "kind": "식사",
+  "name": "해물밥",
+  "nameLocal": "Arroz de marisco",
+  "what": "새우, 조개, 게 같은 해산물을 토마토 국물에 넣고 밥을 촉촉하게 끓인 요리예요. 빠에야보다 국물이 자작해서 한국 사람 입맛에도 잘 맞아요.",
+  "where": [
+   "lis",
+   "opo"
+  ],
+  "tip": "보통 2인분 냄비로 나오니 둘이 나눠 먹기 좋아요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Arroz de marisco"
+  }
+ },
+ {
+  "id": "pt-port-wine",
+  "country": "포르투갈",
+  "kind": "음료",
+  "name": "포트와인",
+  "nameLocal": "Vinho do Porto",
+  "what": "발효 중에 브랜디를 넣어 달콤하고 도수가 높은 포르투갈 주정강화 와인이에요. 강 건너 빌라 노바 드 가이아에 와인 저장고들이 모여 있어요.",
+  "where": [
+   "opo"
+  ],
+  "tip": "와이너리 투어를 하면 시음이 포함된 경우가 많아요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Port wine"
+  }
+ },
+ {
+  "id": "pt-ginjinha",
+  "country": "포르투갈",
+  "kind": "음료",
+  "name": "진지냐",
+  "nameLocal": "Ginjinha",
+  "what": "신맛 나는 체리를 브랜디에 담가 설탕을 넣은 리스본 전통 체리주예요. 호시우 광장 근처 작은 가게에서 서서 한 잔 마시는 게 정석이에요.",
+  "where": [
+   "lis"
+  ],
+  "tip": "체리를 넣을지 물어보면 넣을 땐 'com elas', 뺄 땐 'sem elas'라고 하면 돼요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Ginjinha"
+  }
+ },
+ {
+  "id": "pt-vinho-verde",
+  "country": "포르투갈",
+  "kind": "음료",
+  "name": "비뉴 베르드",
+  "nameLocal": "Vinho Verde",
+  "what": "포르투갈 북부 미뉴 지방에서 만드는 가볍고 상큼한 와인이에요. 살짝 기포가 느껴져서 해산물 요리와 잘 어울려요.",
+  "where": [
+   "opo",
+   "any"
+  ],
+  "tip": "차갑게 마셔야 맛있어요.",
+  "wiki": {
+   "lang": "en",
+   "title": "Vinho Verde"
+  }
+ }
+]

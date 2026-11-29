@@ -1,0 +1,1509 @@
+{
+ "opo-guimaraes": {
+  "tips": [
+   "반나절이면 충분하고 브라가와 묶으면 하루 코스예요",
+   "공작 궁전과 성은 통합권이 더 싸요, 돌길이라 운동화 필수",
+   "상벤투역 기차로 1시간 10분, 막차는 밤 9~10시쯤이에요"
+  ],
+  "details": {
+   "t-guimaraes-castle": {
+    "kind": "성",
+    "note": "포르투갈이 시작된 곳이라 불리는 성",
+    "price": "입장 5유로 안팎"
+   },
+   "t-guimaraes-paco": {
+    "kind": "궁전",
+    "note": "굴뚝이 독특한 15세기 공작 저택",
+    "price": "입장 10유로, 성 통합 13유로"
+   },
+   "t-guimaraes-oliveira": {
+    "kind": "광장",
+    "note": "중세 골목 한가운데 카페 많은 광장",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-guimaraes-penha",
+    "category": "sight",
+    "kind": "케이블카",
+    "name": "페냐 케이블카",
+    "nameLocal": "Teleférico de Guimarães",
+    "latlng": [
+     41.44151,
+     -8.28541
+    ],
+    "note": "산꼭대기 성지까지 10분, 도시 전망 최고",
+    "price": "왕복 6유로 안팎"
+   },
+   {
+    "id": "t-guimaraes-wall",
+    "category": "sight",
+    "kind": "성벽",
+    "name": "여기서 포르투갈이 태어났다 성벽",
+    "nameLocal": "Torre da Alfândega (Aqui Nasceu Portugal)",
+    "latlng": [
+     41.44136,
+     -8.29505
+    ],
+    "note": "인증샷 필수인 글씨 새긴 옛 성벽",
+    "price": "무료"
+   },
+   {
+    "id": "t-guimaraes-costinhas",
+    "category": "food",
+    "kind": "빵집",
+    "name": "카자 코스티냐스",
+    "nameLocal": "Casa Costinhas",
+    "latlng": [
+     41.44491,
+     -8.29253
+    ],
+    "note": "백 년 넘은 기마랑이스 전통 과자집",
+    "price": "1인 3~6유로",
+    "mustTry": "토르타 드 기마랑이스, 토시뉴 두 세우"
+   },
+   {
+    "id": "t-guimaraes-solar",
+    "category": "food",
+    "kind": "레스토랑",
+    "name": "솔라르 두 아르쿠",
+    "nameLocal": "Solar do Arco",
+    "latlng": [
+     41.44389,
+     -8.29273
+    ],
+    "note": "산타 마리아 거리의 아늑한 미뉴 가정식",
+    "price": "1인 20~30유로",
+    "mustTry": "바칼랴우 요리, 비뉴 베르드"
+   }
+  ]
+ },
+ "opo-braga": {
+  "tips": [
+   "반나절 코스, 봉 제수스까지 넣으면 하루가 넉넉해요",
+   "봉 제수스는 시내에서 2번 버스로 가고 물로 움직이는 푸니쿨라 꼭 타보세요",
+   "상벤투역에서 1시간, 밤 10시 넘어서도 기차 있어요"
+  ],
+  "details": {
+   "t-braga-se": {
+    "kind": "성당",
+    "note": "포르투갈에서 가장 오래된 대성당",
+    "price": "성당 무료, 보물관 유료"
+   },
+   "t-braga-bomjesus": {
+    "kind": "성지",
+    "note": "지그재그 바로크 계단이 장관인 성지",
+    "price": "무료, 푸니쿨라 편도 2유로대"
+   },
+   "t-braga-garden": {
+    "kind": "정원",
+    "note": "옛 주교궁 옆 꽃이 가득한 작은 정원",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-braga-raio",
+    "category": "sight",
+    "kind": "궁전",
+    "name": "하이우 궁전",
+    "nameLocal": "Palácio do Raio",
+    "latlng": [
+     41.54834,
+     -8.42271
+    ],
+    "note": "파란 아줄레주로 뒤덮인 바로크 저택",
+    "price": "입장 3유로 안팎"
+   },
+   {
+    "id": "t-braga-sameiro",
+    "category": "sight",
+    "kind": "성지",
+    "name": "사메이루 성지",
+    "nameLocal": "Santuário do Sameiro",
+    "latlng": [
+     41.54182,
+     -8.36954
+    ],
+    "note": "봉 제수스 위쪽, 브라가 전체가 보여요",
+    "price": "무료"
+   },
+   {
+    "id": "t-braga-frigideiras",
+    "category": "food",
+    "kind": "빵집",
+    "name": "프리지데이라스 두 칸티뉴",
+    "nameLocal": "Frigideiras do Cantinho",
+    "latlng": [
+     41.55009,
+     -8.42518
+    ],
+    "note": "1796년부터 이어온 고기 파이 전문점",
+    "price": "1인 5~12유로",
+    "mustTry": "프리지데이라 고기 파이"
+   },
+   {
+    "id": "t-braga-brasileira",
+    "category": "food",
+    "kind": "카페",
+    "name": "아 브라질레이라",
+    "nameLocal": "A Brasileira",
+    "latlng": [
+     41.55084,
+     -8.42357
+    ],
+    "note": "1907년 문 연 브라가 대표 노천카페",
+    "price": "1인 3~10유로",
+    "mustTry": "에스프레소와 파스텔 드 나타"
+   }
+  ]
+ },
+ "opo-douro": {
+  "tips": [
+   "하루 코스예요, 아침 일찍 출발해서 저녁에 돌아와요",
+   "와이너리 투어는 미리 예약, 토요일은 리스본 이동일이라 평일에 가요",
+   "피냥에서 포르투행 막차는 저녁 7시 전후라 시간표 꼭 확인"
+  ],
+  "details": {
+   "t-douro-station": {
+    "kind": "기차역",
+    "note": "도우루 포도밭 그림 아줄레주가 예쁜 역",
+    "price": "무료"
+   },
+   "t-douro-bomfim": {
+    "kind": "와이너리",
+    "note": "역에서 걸어가는 시밍턴 포트와인 농장",
+    "price": "투어 25유로~",
+    "reserve": true
+   },
+   "t-douro-loivos": {
+    "kind": "전망대",
+    "note": "강 굽이와 계단식 포도밭이 한눈에",
+    "price": "무료, 택시 왕복 필요"
+   }
+  },
+  "places": [
+   {
+    "id": "t-douro-boat",
+    "category": "sight",
+    "kind": "보트",
+    "name": "피냥 도우루강 보트",
+    "nameLocal": "Cais do Pinhão",
+    "latlng": [
+     41.18909,
+     -7.54305
+    ],
+    "note": "1시간쯤 강 위에서 포도밭 구경",
+    "price": "1인 15~20유로"
+   },
+   {
+    "id": "t-douro-roeda",
+    "category": "sight",
+    "kind": "와이너리",
+    "name": "킨타 다 호에다 (크로프트)",
+    "nameLocal": "Quinta da Roêda",
+    "latlng": [
+     41.18668,
+     -7.52928
+    ],
+    "note": "포도밭 사이를 걷는 크로프트 와이너리",
+    "price": "투어 20유로~",
+    "reserve": true
+   },
+   {
+    "id": "t-douro-bomfim1896",
+    "category": "food",
+    "kind": "레스토랑",
+    "name": "봉핑 1896",
+    "nameLocal": "Bomfim 1896",
+    "latlng": [
+     41.18853,
+     -7.53912
+    ],
+    "note": "와이너리 테라스에서 먹는 셰프 요리",
+    "price": "1인 40~60유로",
+    "mustTry": "도우루 와인 페어링 점심",
+    "reserve": true
+   },
+   {
+    "id": "t-douro-veladouro",
+    "category": "food",
+    "kind": "레스토랑",
+    "name": "벨라도우루",
+    "nameLocal": "Veladouro",
+    "latlng": [
+     41.1903,
+     -7.54821
+    ],
+    "note": "강변 돌집에서 먹는 숯불 가정식",
+    "price": "1인 15~25유로",
+    "mustTry": "숯불구이 고기, 하우스 와인"
+   }
+  ]
+ },
+ "opo-aveiro": {
+  "tips": [
+   "반나절이면 시내 충분, 코스타 노바까지 하면 하루예요",
+   "코스타 노바는 버스나 택시 15분, 바닷바람 세니 겉옷 챙겨요",
+   "캄파냥역행 기차가 자주 있고 밤 10시 넘어서도 있어요"
+  ],
+  "details": {
+   "t-aveiro-canal": {
+    "kind": "운하",
+    "note": "알록달록 몰리세이루 배가 떠 있는 운하",
+    "price": "무료"
+   },
+   "t-aveiro-station": {
+    "kind": "기차역",
+    "note": "아줄레주 벽화가 예쁜 옛 역 건물",
+    "price": "무료"
+   },
+   "t-aveiro-costanova": {
+    "kind": "마을",
+    "note": "줄무늬 집이 늘어선 바닷가 마을",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-aveiro-moliceiro",
+    "category": "sight",
+    "kind": "보트",
+    "name": "몰리세이루 보트 투어",
+    "nameLocal": "Passeio de Moliceiro",
+    "latlng": [
+     40.64175,
+     -8.65671
+    ],
+    "note": "운하를 45분쯤 도는 곤돌라 같은 배",
+    "price": "1인 15유로 안팎"
+   },
+   {
+    "id": "t-aveiro-museu",
+    "category": "sight",
+    "kind": "박물관",
+    "name": "아베이루 박물관",
+    "nameLocal": "Museu de Aveiro - Santa Joana",
+    "latlng": [
+     40.63946,
+     -8.65118
+    ],
+    "note": "금박 성당이 화려한 옛 수녀원",
+    "closed": "월요일 휴무",
+    "price": "입장 5유로 안팎"
+   },
+   {
+    "id": "t-aveiro-peixinho",
+    "category": "food",
+    "kind": "빵집",
+    "name": "콘페이타리아 페이시뉴",
+    "nameLocal": "Confeitaria Peixinho",
+    "latlng": [
+     40.64102,
+     -8.6538
+    ],
+    "note": "1856년부터 오보스 몰레스 만든 원조집",
+    "price": "1인 3~8유로",
+    "mustTry": "오보스 몰레스"
+   },
+   {
+    "id": "t-aveiro-omoliceiro",
+    "category": "food",
+    "kind": "해산물 식당",
+    "name": "오 몰리세이루",
+    "nameLocal": "Restaurante O Moliceiro",
+    "latlng": [
+     40.64229,
+     -8.65612
+    ],
+    "note": "운하 옆 생선구이 맛집, 줄 서는 편",
+    "price": "1인 15~25유로",
+    "mustTry": "생선 숯불구이, 장어 요리"
+   }
+  ]
+ },
+ "lis-sintra": {
+  "tips": [
+   "하루 코스예요, 두세 곳만 골라 여유 있게 봐요",
+   "페나 성은 시간 지정 예약 필수, 일요일은 피하고 월요일 추천",
+   "호시우역행 기차가 20분마다, 자정 무렵까지 있어요"
+  ],
+  "details": {
+   "t-sintra-pena": {
+    "kind": "궁전",
+    "note": "언덕 위 알록달록 동화 같은 궁전",
+    "price": "입장 20유로 안팎",
+    "reserve": true
+   },
+   "t-sintra-regaleira": {
+    "kind": "정원",
+    "note": "나선 우물로 내려가는 신비한 정원",
+    "price": "입장 15유로 안팎",
+    "reserve": true
+   },
+   "t-sintra-mouros": {
+    "kind": "성",
+    "note": "산등성이 성벽 따라 걷는 전망 코스",
+    "price": "입장 12유로"
+   },
+   "t-sintra-palacio": {
+    "kind": "궁전",
+    "note": "하얀 원뿔 굴뚝 두 개가 상징인 왕궁",
+    "price": "입장 13유로 안팎"
+   }
+  },
+  "places": [
+   {
+    "id": "t-sintra-monserrate",
+    "category": "sight",
+    "kind": "궁전",
+    "name": "몬세하트 궁전",
+    "nameLocal": "Palácio de Monserrate",
+    "latlng": [
+     38.79423,
+     -9.42065
+    ],
+    "note": "이국 식물 정원 속 레이스 같은 궁전",
+    "price": "입장 12유로 안팎"
+   },
+   {
+    "id": "t-sintra-piriquita",
+    "category": "food",
+    "kind": "빵집",
+    "name": "피리키타",
+    "nameLocal": "Casa Piriquita",
+    "latlng": [
+     38.79671,
+     -9.39053
+    ],
+    "note": "신트라 하면 여기, 늘 줄 서는 빵집",
+    "closed": "수요일 휴무",
+    "price": "1인 3~8유로",
+    "mustTry": "트라베세이루, 케이자다"
+   },
+   {
+    "id": "t-sintra-tascantiga",
+    "category": "food",
+    "kind": "레스토랑",
+    "name": "타스칸치가",
+    "nameLocal": "Tascantiga",
+    "latlng": [
+     38.79571,
+     -9.39103
+    ],
+    "note": "왕궁 근처 포르투갈식 작은 접시 요리",
+    "price": "1인 15~25유로",
+    "mustTry": "문어 요리, 하몽 크로켓"
+   }
+  ]
+ },
+ "lis-cascais": {
+  "tips": [
+   "반나절 코스, 해 질 무렵까지 있으면 더 좋아요",
+   "월요일엔 파울라 헤고 미술관과 등대 박물관이 쉬어요",
+   "카이스 두 소드레행 기차가 새벽 1시 넘어서까지 있어요"
+  ],
+  "details": {
+   "t-cascais-boca": {
+    "kind": "해안 절벽",
+    "note": "파도가 바위 구멍으로 부서지는 절벽",
+    "price": "무료"
+   },
+   "t-cascais-rainha": {
+    "kind": "해변",
+    "note": "바위에 둘러싸인 아담한 시내 해변",
+    "price": "무료"
+   },
+   "t-cascais-cidadela": {
+    "kind": "요새",
+    "note": "요새 안에 호텔과 갤러리가 있는 곳",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-cascais-paularego",
+    "category": "sight",
+    "kind": "미술관",
+    "name": "파울라 헤고 미술관",
+    "nameLocal": "Casa das Histórias Paula Rego",
+    "latlng": [
+     38.69521,
+     -9.42404
+    ],
+    "note": "빨간 피라미드 건물이 눈에 띄는 미술관",
+    "closed": "월요일 휴무",
+    "price": "입장 5유로 안팎"
+   },
+   {
+    "id": "t-cascais-santamarta",
+    "category": "sight",
+    "kind": "등대",
+    "name": "산타 마르타 등대",
+    "nameLocal": "Farol Museu de Santa Marta",
+    "latlng": [
+     38.69039,
+     -9.42097
+    ],
+    "note": "파란 줄무늬 등대와 작은 박물관",
+    "closed": "월요일 휴무",
+    "price": "입장 5유로 안팎"
+   },
+   {
+    "id": "t-cascais-mardoinferno",
+    "category": "food",
+    "kind": "해산물 식당",
+    "name": "마르 두 인페르누",
+    "nameLocal": "Mar do Inferno",
+    "latlng": [
+     38.69099,
+     -9.43001
+    ],
+    "note": "지옥의 입 바로 옆 바다 보며 해산물",
+    "price": "1인 30~50유로",
+    "mustTry": "해산물 밥, 생선구이",
+    "reserve": true
+   },
+   {
+    "id": "t-cascais-santini",
+    "category": "food",
+    "kind": "젤라토",
+    "name": "산티니",
+    "nameLocal": "Santini",
+    "latlng": [
+     38.69855,
+     -9.42015
+    ],
+    "note": "카스카이스에서 시작된 국민 젤라토",
+    "price": "1인 3~6유로",
+    "mustTry": "딸기 셔벗, 초콜릿 젤라토"
+   }
+  ]
+ },
+ "lis-roca": {
+  "tips": [
+   "반나절이면 충분, 신트라나 카스카이스와 묶어요",
+   "바람이 정말 세니 바람막이 꼭, 노을 시간이 가장 예뻐요",
+   "신트라와 카스카이스 잇는 1624번 버스, 막차 저녁 7~8시쯤"
+  ],
+  "details": {
+   "t-roca-lighthouse": {
+    "kind": "등대",
+    "note": "유라시아 대륙 서쪽 끝 빨간 등대",
+    "price": "무료"
+   },
+   "t-roca-ursa": {
+    "kind": "해변",
+    "note": "거친 바위 기둥이 솟은 비밀 해변",
+    "price": "무료, 내려가는 길 험해요"
+   }
+  },
+  "places": [
+   {
+    "id": "t-roca-azenhas",
+    "category": "sight",
+    "kind": "마을",
+    "name": "아제냐스 두 마르",
+    "nameLocal": "Azenhas do Mar",
+    "latlng": [
+     38.84096,
+     -9.46191
+    ],
+    "note": "절벽에 하얀 집이 매달린 바닷가 마을",
+    "price": "무료"
+   },
+   {
+    "id": "t-roca-adraga",
+    "category": "sight",
+    "kind": "해변",
+    "name": "아드라가 해변",
+    "nameLocal": "Praia da Adraga",
+    "latlng": [
+     38.80366,
+     -9.48482
+    ],
+    "note": "바위 아치와 동굴이 있는 한적한 해변",
+    "price": "무료"
+   },
+   {
+    "id": "t-roca-adraga-rest",
+    "category": "food",
+    "kind": "해산물 식당",
+    "name": "아드라가 식당",
+    "nameLocal": "Restaurante Adraga",
+    "latlng": [
+     38.80233,
+     -9.48491
+    ],
+    "note": "해변 바로 앞 생선구이로 유명한 곳",
+    "price": "1인 25~40유로",
+    "mustTry": "생선 숯불구이, 해산물 밥",
+    "reserve": true
+   },
+   {
+    "id": "t-roca-azenhas-rest",
+    "category": "food",
+    "kind": "해산물 식당",
+    "name": "아제냐스 두 마르 식당",
+    "nameLocal": "Restaurante Azenhas do Mar",
+    "latlng": [
+     38.84061,
+     -9.46224
+    ],
+    "note": "천연 수영장 내려다보며 먹는 해산물",
+    "price": "1인 30~50유로",
+    "mustTry": "해산물 모둠, 생선구이",
+    "reserve": true
+   }
+  ]
+ },
+ "bcn-montserrat": {
+  "tips": [
+   "반나절이면 충분하고 하이킹까지 하면 하루예요",
+   "4월 27일은 몬세라트 성모 축일이라 엄청 붐벼요",
+   "R5 기차 연계 산악열차 막차는 18시 전후예요"
+  ],
+  "details": {
+   "t-montserrat-abbey": {
+    "kind": "수도원",
+    "note": "검은 성모상 보고 소년합창단도 들어봐요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-montserrat-jeroni": {
+    "kind": "산 정상",
+    "note": "푸니쿨라 내려서 1시간쯤 걸으면 정상이에요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-montserrat-funi": {
+    "kind": "푸니쿨라",
+    "note": "흐린 날엔 안개라 맑은 날 타는 게 좋아요",
+    "closed": "연중무휴",
+    "price": "왕복 15유로 안팎"
+   }
+  },
+  "places": [
+   {
+    "id": "t-montserrat-museum",
+    "category": "sight",
+    "kind": "미술관",
+    "name": "몬세라트 미술관",
+    "nameLocal": "Museu de Montserrat",
+    "latlng": [
+     41.59292,
+     1.83618
+    ],
+    "note": "산 위에서 피카소와 달리를 볼 수 있어요",
+    "closed": "연중무휴",
+    "price": "입장 10유로 안팎"
+   },
+   {
+    "id": "t-montserrat-santacova",
+    "category": "sight",
+    "kind": "예배당",
+    "name": "산타 코바 예배당",
+    "nameLocal": "Santa Cova",
+    "latlng": [
+     41.59244,
+     1.83942
+    ],
+    "note": "절벽길 따라 걷는 조용한 산책 코스예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-montserrat-abatcisneros",
+    "category": "food",
+    "kind": "카탈루냐 레스토랑",
+    "name": "아바트 시스네로스 레스토랑",
+    "nameLocal": "Restaurant Abat Cisneros",
+    "latlng": [
+     41.59296,
+     1.83598
+    ],
+    "note": "수도원 옆 호텔 식당이라 제대로 앉아 먹기 좋아요",
+    "closed": "연중무휴",
+    "price": "1인 30~45유로",
+    "mustTry": "카탈루냐식 고기 요리와 크레마 카탈라나",
+    "reserve": true
+   },
+   {
+    "id": "t-montserrat-cafeteria",
+    "category": "food",
+    "kind": "카페테리아",
+    "name": "라 카페테리아",
+    "nameLocal": "La Cafeteria",
+    "latlng": [
+     41.59283,
+     1.83683
+    ],
+    "note": "가볍게 먹고 근처 노점에서 마토 치즈도 사요",
+    "closed": "연중무휴",
+    "price": "1인 10~15유로",
+    "mustTry": "보카디요와 꿀 올린 마토 치즈"
+   }
+  ]
+ },
+ "bcn-sitges": {
+  "tips": [
+   "해변까지 즐기려면 하루, 동네만 보면 반나절이에요",
+   "박물관은 월요일 휴관이고 5월 1일도 확인 필요해요",
+   "R2S 기차로 40분, 밤 10시 넘어서도 다녀요"
+  ],
+  "details": {
+   "t-sitges-church": {
+    "kind": "성당",
+    "note": "바다 위 언덕에 선 시체스 대표 사진 명소예요",
+    "closed": "미사 시간 외엔 내부 닫힐 때가 많아요",
+    "price": "무료"
+   },
+   "t-sitges-beach": {
+    "kind": "해변",
+    "note": "산책로 따라 걷다 쉬어 가기 좋아요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-sitges-cauferrat": {
+    "kind": "미술관",
+    "note": "화가 루시뇰의 집이자 작업실이었어요",
+    "closed": "월요일 휴무",
+    "price": "마리셀 통합 10유로"
+   }
+  },
+  "places": [
+   {
+    "id": "t-sitges-maricel",
+    "category": "sight",
+    "kind": "미술관",
+    "name": "마리셀 미술관",
+    "nameLocal": "Museu de Maricel",
+    "latlng": [
+     41.2349,
+     1.81246
+    ],
+    "note": "바다를 내려다보는 창이 정말 예뻐요",
+    "closed": "월요일 휴무",
+    "price": "카우 페랏 통합 10유로"
+   },
+   {
+    "id": "t-sitges-santsebastia",
+    "category": "sight",
+    "kind": "해변",
+    "name": "산 세바스티아 해변",
+    "nameLocal": "Platja de Sant Sebastià",
+    "latlng": [
+     41.23589,
+     1.81444
+    ],
+    "note": "성당 뒤편 작은 해변이라 한결 한적해요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-sitges-elcable",
+    "category": "food",
+    "kind": "타파스 바",
+    "name": "엘 카블레",
+    "nameLocal": "El Cable",
+    "latlng": [
+     41.23618,
+     1.81193
+    ],
+    "note": "1941년부터 이어 온 동네 터줏대감 바예요",
+    "price": "1인 15~25유로",
+    "mustTry": "감바스와 안초비 타파스"
+   },
+   {
+    "id": "t-sitges-fragata",
+    "category": "food",
+    "kind": "해산물 레스토랑",
+    "name": "프라가타",
+    "nameLocal": "Fragata",
+    "latlng": [
+     41.23494,
+     1.81112
+    ],
+    "note": "성당 바로 아래, 바다 보며 쌀요리 먹기 좋아요",
+    "price": "1인 35~50유로",
+    "mustTry": "해산물 쌀요리와 시체스식 샐러드 샤토",
+    "reserve": true
+   }
+  ]
+ },
+ "bcn-girona": {
+  "tips": [
+   "구시가지만 돌아도 하루가 꽉 차요",
+   "계단과 돌길이 많아 편한 운동화가 필수예요",
+   "AVE로 40분, 밤 9~10시대 열차까지 있어요"
+  ],
+  "details": {
+   "t-girona-onyar": {
+    "kind": "강변 풍경",
+    "note": "에펠 다리 위에서 찍어야 제일 예뻐요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-girona-cathedral": {
+    "kind": "대성당",
+    "note": "왕좌의 게임 계단, 엄청 넓은 고딕 본당",
+    "closed": "일요일 오전은 미사로 제한",
+    "price": "입장 9유로 안팎(산 펠리우 포함)"
+   },
+   "t-girona-wall": {
+    "kind": "성벽 산책로",
+    "note": "탑에 오르면 시내 지붕이 한눈에 보여요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-girona-banys": {
+    "kind": "목욕탕 유적",
+    "note": "작지만 기둥 사이로 드는 빛이 예뻐요",
+    "closed": "일요일 오후 휴무일 수 있어요",
+    "price": "입장 3~5유로"
+   }
+  },
+  "places": [
+   {
+    "id": "t-girona-peixateries",
+    "category": "sight",
+    "kind": "다리",
+    "name": "에펠 다리",
+    "nameLocal": "Pont de les Peixateries Velles",
+    "latlng": [
+     41.98455,
+     2.8239
+    ],
+    "note": "에펠탑 만든 회사가 지은 빨간 철교예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-girona-santfeliu",
+    "category": "sight",
+    "kind": "성당",
+    "name": "산 펠리우 성당",
+    "nameLocal": "Basílica de Sant Feliu",
+    "latlng": [
+     41.98797,
+     2.82486
+    ],
+    "note": "대성당 표 하나로 같이 볼 수 있어요",
+    "closed": "일요일 오전 미사",
+    "price": "대성당 표에 포함"
+   },
+   {
+    "id": "t-girona-jueus",
+    "category": "sight",
+    "kind": "박물관",
+    "name": "유대인 역사 박물관",
+    "nameLocal": "Museu d'Història dels Jueus",
+    "latlng": [
+     41.98601,
+     2.82544
+    ],
+    "note": "좁은 골목 유대인 지구 한가운데 있어요",
+    "closed": "월요일 오후 휴무",
+    "price": "입장 4유로 안팎"
+   },
+   {
+    "id": "t-girona-rocambolesc",
+    "category": "food",
+    "kind": "아이스크림 가게",
+    "name": "로캄볼레스크",
+    "nameLocal": "Rocambolesc",
+    "latlng": [
+     41.98479,
+     2.82353
+    ],
+    "note": "엘 세예르 데 칸 로카 형제의 젤라토 가게예요",
+    "closed": "연중무휴",
+    "price": "1인 5~8유로",
+    "mustTry": "코 모양 아이스크림 바와 계절 젤라토"
+   },
+   {
+    "id": "t-girona-lafabrica",
+    "category": "food",
+    "kind": "카페",
+    "name": "라 파브리카",
+    "nameLocal": "La Fàbrica",
+    "latlng": [
+     41.98393,
+     2.82595
+    ],
+    "note": "사이클 선수가 차린 브런치 카페예요",
+    "price": "1인 10~18유로",
+    "mustTry": "플랫화이트와 에그 브런치"
+   },
+   {
+    "id": "t-girona-lebistrot",
+    "category": "food",
+    "kind": "카탈루냐 비스트로",
+    "name": "르 비스트로",
+    "nameLocal": "Cafè Le Bistrot",
+    "latlng": [
+     41.98486,
+     2.82614
+    ],
+    "note": "성당 가는 계단 옆 테라스가 그림 같아요",
+    "price": "1인 15~25유로",
+    "mustTry": "얇은 시골빵 피자 피사 데 파제스"
+   }
+  ]
+ },
+ "mad-toledo": {
+  "tips": [
+   "하루 일정으로 잡아야 여유 있어요",
+   "대성당은 일요일 오후만 열고 알카사르는 월요일 휴무",
+   "아반트 열차 33분, 막차는 밤 9시대라 예매 필수"
+  ],
+  "details": {
+   "t-toledo-cathedral": {
+    "kind": "대성당",
+    "note": "스페인 가톨릭의 심장, 성물실 엘 그레코도 꼭",
+    "closed": "일요일 오전 미사로 14시부터",
+    "price": "입장 12유로"
+   },
+   "t-toledo-alcazar": {
+    "kind": "군사 박물관",
+    "note": "언덕 꼭대기 사각 요새, 전망도 좋아요",
+    "closed": "월요일 휴무",
+    "price": "입장 5유로(일요일 무료)"
+   },
+   "t-toledo-mirador": {
+    "kind": "전망대",
+    "note": "해 질 무렵 도시 전체가 금빛으로 물들어요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-toledo-bridge": {
+    "kind": "다리",
+    "note": "강 위 중세 다리, 짚라인도 탈 수 있어요",
+    "closed": "연중무휴",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-toledo-santotome",
+    "category": "sight",
+    "kind": "성당",
+    "name": "산토 토메 성당",
+    "nameLocal": "Iglesia de Santo Tomé",
+    "latlng": [
+     39.85675,
+     -4.0282
+    ],
+    "note": "엘 그레코 대표작 오르가스 백작의 매장이 있어요",
+    "closed": "연중무휴",
+    "price": "입장 4유로 안팎"
+   },
+   {
+    "id": "t-toledo-santamaria",
+    "category": "sight",
+    "kind": "시나고그",
+    "name": "산타 마리아 라 블랑카",
+    "nameLocal": "Sinagoga de Santa María la Blanca",
+    "latlng": [
+     39.85696,
+     -4.03029
+    ],
+    "note": "하얀 말발굽 아치가 줄지은 옛 회당이에요",
+    "closed": "연중무휴",
+    "price": "입장 4유로 안팎"
+   },
+   {
+    "id": "t-toledo-sanjuan",
+    "category": "sight",
+    "kind": "수도원",
+    "name": "산 후안 데 로스 레예스",
+    "nameLocal": "Monasterio de San Juan de los Reyes",
+    "latlng": [
+     39.85782,
+     -4.03193
+    ],
+    "note": "회랑 정원이 톨레도에서 제일 아름다워요",
+    "closed": "연중무휴",
+    "price": "입장 4유로 안팎"
+   },
+   {
+    "id": "t-toledo-confiteria",
+    "category": "food",
+    "kind": "제과점",
+    "name": "산토 토메 마자판",
+    "nameLocal": "Confitería Santo Tomé",
+    "latlng": [
+     39.85681,
+     -4.02739
+    ],
+    "note": "1856년부터 마자판을 만든 노포예요",
+    "closed": "연중무휴",
+    "price": "1인 5~15유로",
+    "mustTry": "아몬드 마자판 피구리타"
+   },
+   {
+    "id": "t-toledo-ludena",
+    "category": "food",
+    "kind": "타파스 바",
+    "name": "바르 루데냐",
+    "nameLocal": "Bar Ludeña",
+    "latlng": [
+     39.85865,
+     -4.02229
+    ],
+    "note": "현지인이 줄 서는 소박한 동네 바예요",
+    "price": "1인 10~20유로",
+    "mustTry": "토마토 소고기 조림 카르카무사스"
+   }
+  ]
+ },
+ "mad-segovia": {
+  "tips": [
+   "반나절도 되지만 새끼돼지 점심까지면 하루예요",
+   "점심 메손 데 칸디도는 주말이라 꼭 예약해요",
+   "AVE 27분, 역에서 시내까지 11번 버스 15분"
+  ],
+  "details": {
+   "t-segovia-aqueduct": {
+    "kind": "로마 수도교",
+    "note": "접착제 없이 쌓은 2천 년 된 다리예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-segovia-cathedral": {
+    "kind": "대성당",
+    "note": "대성당의 귀부인이라 불리는 우아한 고딕",
+    "closed": "연중무휴",
+    "price": "입장 7유로(탑 투어 별도)"
+   },
+   "t-segovia-alcazar": {
+    "kind": "성",
+    "note": "백설공주 성의 모델로 알려진 곳이에요",
+    "closed": "연중무휴",
+    "price": "입장 10유로(탑 포함)"
+   }
+  },
+  "places": [
+   {
+    "id": "t-segovia-picos",
+    "category": "sight",
+    "kind": "저택",
+    "name": "카사 데 로스 피코스",
+    "nameLocal": "Casa de los Picos",
+    "latlng": [
+     40.94812,
+     -4.12039
+    ],
+    "note": "뾰족한 돌 장식 외벽이 독특해요",
+    "price": "무료"
+   },
+   {
+    "id": "t-segovia-veracruz",
+    "category": "sight",
+    "kind": "교회",
+    "name": "베라 크루스 교회",
+    "nameLocal": "Iglesia de la Vera Cruz",
+    "latlng": [
+     40.95569,
+     -4.13224
+    ],
+    "note": "템플기사단 12각형 교회, 탑에서 성이 보여요",
+    "closed": "월요일 휴무",
+    "price": "입장 2.5유로 안팎"
+   },
+   {
+    "id": "t-segovia-sanmarcos",
+    "category": "sight",
+    "kind": "전망대",
+    "name": "산 마르코스 초원 전망대",
+    "nameLocal": "Mirador de la Pradera de San Marcos",
+    "latlng": [
+     40.95444,
+     -4.13416
+    ],
+    "note": "알카사르를 정면에서 올려다보는 명당이에요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-segovia-candido",
+    "category": "food",
+    "kind": "아사도르",
+    "name": "메손 데 칸디도",
+    "nameLocal": "Mesón de Cándido",
+    "latlng": [
+     40.94766,
+     -4.11789
+    ],
+    "note": "수도교 바로 앞, 접시로 고기 자르는 쇼가 유명해요",
+    "closed": "연중무휴",
+    "price": "1인 40~60유로",
+    "mustTry": "새끼돼지 통구이 코치니요",
+    "reserve": true
+   },
+   {
+    "id": "t-segovia-limonymenta",
+    "category": "food",
+    "kind": "제과점",
+    "name": "리몬 이 멘타",
+    "nameLocal": "Limón y Menta",
+    "latlng": [
+     40.94994,
+     -4.12406
+    ],
+    "note": "마요르 광장 근처 디저트 가게예요",
+    "price": "1인 5~10유로",
+    "mustTry": "마지팬 케이크 폰체 세고비아노"
+   }
+  ]
+ },
+ "agp-ronda": {
+  "tips": [
+   "왕복 4시간이라 하루를 통째로 잡아요",
+   "협곡 아래 산책길은 경사가 심해 운동화 필수",
+   "말라가행 버스 막차는 저녁 7시 전후라 미리 확인"
+  ],
+  "details": {
+   "t-ronda-bridge": {
+    "kind": "다리",
+    "note": "아래 산책길로 내려가서 올려다봐야 진짜예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-ronda-bullring": {
+    "kind": "투우장",
+    "note": "근대 투우가 시작된 스페인 최고참 투우장",
+    "closed": "연중무휴",
+    "price": "입장 9유로 안팎"
+   },
+   "t-ronda-cuenca": {
+    "kind": "정원",
+    "note": "협곡 끝에 걸린 계단식 정원이에요",
+    "closed": "연중무휴",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-ronda-banos",
+    "category": "sight",
+    "kind": "목욕탕 유적",
+    "name": "아랍 목욕탕",
+    "nameLocal": "Baños Árabes",
+    "latlng": [
+     36.73899,
+     -5.16271
+    ],
+    "note": "스페인에서 보존 상태가 제일 좋은 편이에요",
+    "price": "입장 5유로 안팎"
+   },
+   {
+    "id": "t-ronda-reymoro",
+    "category": "sight",
+    "kind": "정원과 지하 계단",
+    "name": "무어왕의 집",
+    "nameLocal": "Casa del Rey Moro",
+    "latlng": [
+     36.73984,
+     -5.1643
+    ],
+    "note": "협곡 바닥까지 내려가는 비밀 계단이 있어요",
+    "closed": "연중무휴",
+    "price": "입장 10유로 안팎"
+   },
+   {
+    "id": "t-ronda-puenteviejo",
+    "category": "sight",
+    "kind": "다리",
+    "name": "푸엔테 비에호",
+    "nameLocal": "Puente Viejo",
+    "latlng": [
+     36.7398,
+     -5.16325
+    ],
+    "note": "누에보 다리보다 오래된 작은 다리예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-ronda-pedroromero",
+    "category": "food",
+    "kind": "안달루시아 레스토랑",
+    "name": "페드로 로메로",
+    "nameLocal": "Restaurante Pedro Romero",
+    "latlng": [
+     36.74277,
+     -5.16664
+    ],
+    "note": "투우장 맞은편, 투우 포스터 가득한 노포예요",
+    "price": "1인 25~40유로",
+    "mustTry": "소꼬리찜 라보 데 토로",
+    "reserve": true
+   },
+   {
+    "id": "t-ronda-tragata",
+    "category": "food",
+    "kind": "타파스 바",
+    "name": "트라가타",
+    "nameLocal": "Tragatá",
+    "latlng": [
+     36.74145,
+     -5.16597
+    ],
+    "note": "미쉐린 셰프가 하는 캐주얼 타파스 바예요",
+    "price": "1인 25~40유로",
+    "mustTry": "창작 타파스와 이베리코 요리",
+    "reserve": true
+   }
+  ]
+ },
+ "agp-nerja": {
+  "tips": [
+   "프리힐리아나랑 묶으면 하루가 딱 좋아요",
+   "동굴은 온라인 예매하고 해변용 샌들 챙겨요",
+   "말라가행 알사 버스 1시간 남짓, 밤 9시대까지"
+  ],
+  "details": {
+   "t-nerja-balcon": {
+    "kind": "전망대",
+    "note": "바다로 툭 튀어나온 산책로 끝 전망대예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-nerja-burriana": {
+    "kind": "해변",
+    "note": "네르하에서 제일 크고 활기찬 해변이에요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-nerja-cave": {
+    "kind": "동굴",
+    "note": "세계에서 손꼽히게 큰 석순이 있어요",
+    "closed": "연중무휴",
+    "price": "입장 16유로 안팎",
+    "reserve": true
+   }
+  },
+  "places": [
+   {
+    "id": "t-nerja-calahonda",
+    "category": "sight",
+    "kind": "해변",
+    "name": "칼라온다 해변",
+    "nameLocal": "Playa Calahonda",
+    "latlng": [
+     36.74515,
+     -3.87497
+    ],
+    "note": "발코니 바로 아래 작은 만이라 사진이 예뻐요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-nerja-aguila",
+    "category": "sight",
+    "kind": "수로교",
+    "name": "독수리 수로교",
+    "nameLocal": "Acueducto del Águila",
+    "latlng": [
+     36.75818,
+     -3.84993
+    ],
+    "note": "동굴 가는 길에 있는 붉은 벽돌 아치예요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-nerja-ayo",
+    "category": "food",
+    "kind": "치링기토",
+    "name": "아요",
+    "nameLocal": "Ayo (La Parrala)",
+    "latlng": [
+     36.75121,
+     -3.86589
+    ],
+    "note": "해변에서 장작불로 끓이는 대형 빠에야가 명물",
+    "price": "1인 12~25유로",
+    "mustTry": "장작불 빠에야"
+   },
+   {
+    "id": "t-nerja-pulguilla",
+    "category": "food",
+    "kind": "해산물 타파스 바",
+    "name": "엘 풀길야",
+    "nameLocal": "El Pulguilla",
+    "latlng": [
+     36.74661,
+     -3.87551
+    ],
+    "note": "음료 시키면 해산물 타파스가 공짜로 나와요",
+    "closed": "월요일 휴무",
+    "price": "1인 15~25유로",
+    "mustTry": "조개 볶음과 생선 튀김"
+   }
+  ]
+ },
+ "agp-frigiliana": {
+  "tips": [
+   "반나절이면 충분해서 네르하랑 묶어요",
+   "언덕 골목이 가팔라 낮 더위 피해 오전이 좋아요",
+   "네르하행 버스는 15분, 막차 저녁 8시 전후예요"
+  ],
+  "details": {
+   "t-frigiliana-barrio": {
+    "kind": "옛 마을",
+    "note": "하얀 벽에 꽃 화분 걸린 골목이 끝없어요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   "t-frigiliana-mirador": {
+    "kind": "전망대",
+    "note": "하얀 마을 너머로 바다까지 보여요",
+    "closed": "연중무휴",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-frigiliana-church",
+    "category": "sight",
+    "kind": "성당",
+    "name": "산 안토니오 데 파두아 성당",
+    "nameLocal": "Iglesia de San Antonio de Padua",
+    "latlng": [
+     36.79312,
+     -3.89866
+    ],
+    "note": "옛 동네 위쪽에 있는 마을 성당이에요",
+    "closed": "미사 시간 외 닫힐 수 있어요",
+    "price": "무료"
+   },
+   {
+    "id": "t-frigiliana-fuentevieja",
+    "category": "sight",
+    "kind": "분수",
+    "name": "옛 분수",
+    "nameLocal": "La Fuente Vieja",
+    "latlng": [
+     36.79335,
+     -3.89928
+    ],
+    "note": "17세기 돌 분수, 골목 산책 반환점으로 딱",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-frigiliana-bodeguilla",
+    "category": "food",
+    "kind": "타파스 바",
+    "name": "라 보데길야",
+    "nameLocal": "La Bodeguilla",
+    "latlng": [
+     36.7933,
+     -3.89916
+    ],
+    "note": "옛 분수 옆 소박한 안달루시아 밥집이에요",
+    "price": "1인 15~25유로",
+    "mustTry": "사탕수수 꿀 뿌린 가지 튀김"
+   },
+   {
+    "id": "t-frigiliana-sacristan",
+    "category": "food",
+    "kind": "타파스 레스토랑",
+    "name": "타베르나 델 사크리스탄",
+    "nameLocal": "Taberna del Sacristán",
+    "latlng": [
+     36.79077,
+     -3.89615
+    ],
+    "note": "마을 광장 쪽이라 들르기 편해요",
+    "price": "1인 15~25유로",
+    "mustTry": "현지 와인과 지역 타파스"
+   }
+  ]
+ },
+ "agp-caminito": {
+  "tips": [
+   "걷기 3시간에 이동까지 하루를 잡아요",
+   "공식 사이트 예매 필수, 운동화 신고 짐은 가볍게",
+   "엘 초로역 말라가행 기차가 하루 몇 편뿐이라 확인"
+  ],
+  "details": {
+   "t-caminito-walk": {
+    "kind": "협곡 산책로",
+    "note": "절벽에 붙은 나무 데크 길, 출렁다리가 하이라이트",
+    "closed": "월요일 휴무",
+    "price": "입장 10유로(가이드 18유로)",
+    "reserve": true
+   },
+   "t-caminito-chorro": {
+    "kind": "기차역",
+    "note": "출구에서 셔틀버스로 입구까지 돌아갈 수 있어요",
+    "closed": "연중무휴",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-caminito-presa",
+    "category": "sight",
+    "kind": "댐 호수",
+    "name": "콘데 데 과달오르세 댐",
+    "nameLocal": "Presa del Conde de Guadalhorce",
+    "latlng": [
+     36.93274,
+     -4.8035
+    ],
+    "note": "에메랄드빛 호수 옆, 출발 전 쉬어 가기 좋아요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-caminito-kiosko",
+    "category": "food",
+    "kind": "호숫가 레스토랑",
+    "name": "엘 키오스코",
+    "nameLocal": "El Kiosko",
+    "latlng": [
+     36.93173,
+     -4.80205
+    ],
+    "note": "북쪽 입구 근처 호수 뷰 식당이에요",
+    "price": "1인 15~25유로",
+    "mustTry": "새끼염소 구이와 해물밥"
+   },
+   {
+    "id": "t-caminito-garganta",
+    "category": "food",
+    "kind": "레스토랑",
+    "name": "라 가르간타",
+    "nameLocal": "La Garganta",
+    "latlng": [
+     36.90632,
+     -4.75929
+    ],
+    "note": "엘 초로역 바로 옆이라 기차 기다리며 먹기 좋아요",
+    "price": "1인 15~30유로",
+    "mustTry": "안달루시아식 고기 요리"
+   }
+  ]
+ },
+ "agp-granada": {
+  "tips": [
+   "알함브라 포함이면 무조건 하루예요",
+   "알함브라는 몇 달 전 예매, 여권 꼭 지참해요",
+   "말라가행 버스와 기차 막차는 밤 9시 전후예요"
+  ],
+  "details": {
+   "t-granada-alhambra": {
+    "kind": "궁전",
+    "note": "나스르 궁전은 표에 적힌 시간에만 입장해요",
+    "closed": "연중무휴",
+    "price": "입장 20유로 안팎",
+    "reserve": true
+   },
+   "t-granada-cathedral": {
+    "kind": "대성당",
+    "note": "하얀 기둥이 시원하게 뻗은 르네상스 성당",
+    "closed": "일요일 오전 휴무",
+    "price": "입장 7유로 안팎"
+   },
+   "t-granada-nicolas": {
+    "kind": "전망대",
+    "note": "해 질 녘 알함브라 보러 꼭 가요",
+    "closed": "연중무휴",
+    "price": "무료"
+   }
+  },
+  "places": [
+   {
+    "id": "t-granada-capillareal",
+    "category": "sight",
+    "kind": "왕실 예배당",
+    "name": "왕실 예배당",
+    "nameLocal": "Capilla Real",
+    "latlng": [
+     37.1763,
+     -3.59857
+    ],
+    "note": "이사벨 여왕과 페르난도 왕이 잠든 곳이에요",
+    "closed": "일요일 오전 휴무",
+    "price": "입장 7유로 안팎"
+   },
+   {
+    "id": "t-granada-tristes",
+    "category": "sight",
+    "kind": "강변 산책로",
+    "name": "파세오 데 로스 트리스테스",
+    "nameLocal": "Paseo de los Tristes",
+    "latlng": [
+     37.1789,
+     -3.58942
+    ],
+    "note": "다로강 따라 알함브라를 올려다보며 걸어요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-granada-sancristobal",
+    "category": "sight",
+    "kind": "전망대",
+    "name": "산 크리스토발 전망대",
+    "nameLocal": "Mirador de San Cristóbal",
+    "latlng": [
+     37.18305,
+     -3.59601
+    ],
+    "note": "산 니콜라스보다 한적하고 알바이신이 다 보여요",
+    "closed": "연중무휴",
+    "price": "무료"
+   },
+   {
+    "id": "t-granada-castaneda",
+    "category": "food",
+    "kind": "타파스 바",
+    "name": "보데가스 카스타녜다",
+    "nameLocal": "Bodegas Castañeda",
+    "latlng": [
+     37.17683,
+     -3.59699
+    ],
+    "note": "술 한 잔마다 공짜 타파스가 나오는 노포예요",
+    "closed": "연중무휴",
+    "price": "1인 10~20유로",
+    "mustTry": "하몬 타파스와 베르무트"
+   },
+   {
+    "id": "t-granada-diamantes",
+    "category": "food",
+    "kind": "해산물 타파스 바",
+    "name": "로스 디아만테스",
+    "nameLocal": "Los Diamantes",
+    "latlng": [
+     37.1748,
+     -3.59929
+    ],
+    "note": "나바스 거리 본점, 서서 먹는 생선 튀김 맛집",
+    "price": "1인 15~25유로",
+    "mustTry": "모둠 생선 튀김 프리투라"
+   },
+   {
+    "id": "t-granada-cafefutbol",
+    "category": "food",
+    "kind": "카페",
+    "name": "카페 풋볼",
+    "nameLocal": "Café Fútbol",
+    "latlng": [
+     37.17201,
+     -3.59679
+    ],
+    "note": "1903년부터 이어 온 추로스 카페예요",
+    "closed": "연중무휴",
+    "price": "1인 5~10유로",
+    "mustTry": "추로스와 진한 초콜라테"
+   }
+  ]
+ }
+}

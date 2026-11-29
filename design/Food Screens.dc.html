@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>음식 화면 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --paper:#F6F1E9; --surface:#FFFFFF; --sunken:#F1EBE1; --line:#E9E0D3; --line-strong:#D8CBB8;
+  --ink:#221E19; --ink-2:#4E463D; --muted:#73695C; --stroke:rgba(34,30,25,.20);
+  --terra-50:#FBF0E9; --terra-100:#F6DCCD; --terra-300:#E7A283; --terra-500:#C65A2E; --terra-600:#A9471F;
+  --azul-500:#22508F;
+  --ok:#3F7A44; --ok-bg:#E6F0E2; --warn:#A2700F; --warn-bg:#FBF0D6; --danger:#BE3A2A; --danger-bg:#FBE6E1;
+  --c-bcn:#E2683C; --c-bcn-bg:#FCE7DD; --c-bcn-fg:#9A3A16;
+  --c-mad:#B3343C; --c-mad-bg:#F8E0E1; --c-mad-fg:#8A2129;
+  --c-opo:#2C5DA3; --c-opo-bg:#E1EAF6; --c-opo-fg:#1F4478;
+  --c-lis:#E0A42A; --c-lis-bg:#FBEFD2; --c-lis-fg:#7D5A0E;
+  --c-agp:#2D8C80; --c-agp-bg:#DDF0ED; --c-agp-fg:#1C6359;
+  --land-es:#F3DCCB; --land-pt:#D9E4F2;
+  --serif:'Fraunces',Georgia,serif; --sans:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(34,30,25,.05),0 6px 20px rgba(34,30,25,.06);
+  --sh-2:0 2px 6px rgba(34,30,25,.06),0 18px 40px rgba(34,30,25,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7E0D5;color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none}
+.tnum{font-variant-numeric:tabular-nums}
+.page{max-width:1400px;margin:0 auto;padding:56px 32px 120px}
+.page-h{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.02em}
+.page-p{color:var(--ink-2);margin-top:8px;font-size:15px}
+.board{display:flex;flex-wrap:wrap;gap:40px 32px;margin-top:40px;align-items:flex-start}
+.slot-l{font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 12px 6px}
+.slot-l span{font-weight:500;color:var(--muted);margin-left:6px}
+
+.phone{width:390px;min-height:844px;background:var(--paper);border-radius:44px;box-shadow:0 0 0 10px #1c1a17,0 30px 60px rgba(0,0,0,.25);position:relative;overflow:hidden;padding-bottom:116px}
+.status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:600}
+.status i{display:flex;gap:6px}
+.status svg{width:17px;height:17px}
+.scr{padding:6px 16px 0}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;justify-content:space-around;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:24px;padding:10px 6px;box-shadow:var(--sh-2);z-index:1000}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);flex:1}
+.tab svg{width:22px;height:22px;stroke-width:1.9}
+.tab.on{color:var(--ink)}
+.tab.on svg{stroke-width:2.3}
+
+.eyebrow{font-size:12px;font-weight:700;color:var(--terra-600);letter-spacing:.02em}
+.h1{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.serif{font-family:var(--serif)}
+.k{font-size:12px;color:var(--muted);font-weight:500}
+.v{font-size:17px;font-weight:700;margin-top:2px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;margin:26px 4px 12px}
+.sec-t h3{font-size:17px;font-weight:700}
+.sec-t a{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;display:flex;align-items:center;gap:2px}
+.sec-t a svg{width:15px;height:15px}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.row{display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge svg{width:13px;height:13px}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-danger{background:var(--danger-bg);color:var(--danger)} .b-mute{background:var(--sunken);color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:600 14px var(--sans);white-space:nowrap;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--terra-500);color:#fff;box-shadow:0 6px 16px rgba(198,90,46,.28)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-soft{background:var(--sunken);color:var(--ink)}
+.btn-outline{background:var(--surface);color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.btn-sm{height:34px;padding:0 13px;font-size:13px}
+.btn-sm svg{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke);white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.chip i.dot{width:8px;height:8px;border-radius:50%}
+.chip svg{width:15px;height:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+
+/* 홈 */
+.hero{padding:8px 4px 4px}
+.hero-title{font:500 34px/1.05 var(--serif);letter-spacing:-.02em;margin-top:8px}
+.hero-title em{font-style:italic;color:var(--terra-500)}
+.hero-meta{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.dday-big{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:.9;color:var(--terra-500)}
+.summary{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:20px;box-shadow:var(--sh-2)}
+.summary .s-l{font-size:13px;color:rgba(255,255,255,.62)}
+.summary .s-n{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.summary .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
+.summary .bar b{display:block;height:100%;background:var(--terra-300);border-radius:99px}
+.next{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.08)}
+.next svg{width:18px;height:18px;color:var(--terra-300)}
+.next .t{font-size:14px;font-weight:600}
+.next .s{font-size:12px;color:rgba(255,255,255,.6);margin-top:1px}
+.next .d{margin-left:auto;font-size:17px;font-weight:800}
+
+/* 캘린더 */
+.calendar{padding:16px 12px 6px}
+.dows,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dows div{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:6px}
+.dows div:last-child{color:var(--danger)}
+.week{grid-template-rows:auto 26px 26px;row-gap:5px;padding:8px 0 10px}
+.week+.week{border-top:1px solid var(--line)}
+.date{grid-row:1;text-align:center;font-size:14px;font-weight:700;line-height:28px}
+.date span{display:inline-block;min-width:28px;height:28px;padding:0 4px;border-radius:999px}
+.date.out{color:var(--muted);font-weight:500}
+.date.sun{color:var(--danger)}
+.date.today span{background:var(--ink);color:#fff}
+.stay-pill{grid-row:2;margin:0 2px;border-radius:8px;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.stay-pill.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.stay-pill.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.stay-pill small{font-weight:500;opacity:.85;margin-left:4px;font-size:12px}
+.evt{grid-row:3;display:flex;justify-content:center;align-items:center;gap:2px;min-width:0}
+.evt svg{width:17px;height:17px;stroke-width:1.75;flex-shrink:0}
+.e-ok{color:var(--muted)} .e-need{color:var(--danger)} .e-tbd{color:var(--warn)}
+.cal-lg .week{grid-template-rows:auto 28px auto;padding:12px 0 14px;min-height:118px}
+.cal-lg .date{text-align:left;padding-left:8px;font-size:15px}
+.cal-lg .evt{flex-direction:column;align-items:stretch;gap:4px;padding:2px 6px 0;justify-content:flex-start}
+.cal-lg .evt div{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-lg .evt svg{width:15px;height:15px}
+.cal-lg .stay-pill{font-size:13px;margin:0 3px}
+
+/* 지도 일러스트 */
+.atlas{padding:10px 8px 4px;overflow:hidden}
+.atlas svg{display:block;width:100%;height:auto}
+.land{filter:drop-shadow(0 10px 14px rgba(120,80,40,.16))}
+
+/* 할 일 */
+.task{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px}
+.task-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.chk{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--line-strong);display:grid;place-items:center;margin-top:1px}
+.chk.lock{box-shadow:none;background:var(--sunken);color:var(--ink-2)}
+.chk svg{width:15px;height:15px}
+.task .t{font-size:15px;font-weight:700;line-height:1.4}
+.task .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;background:var(--sunken);color:var(--ink-2);font-size:12px;font-weight:600}
+.tag svg{width:13px;height:13px}
+.dday{text-align:right}
+.dday .n{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dday .s{font-size:12px;color:var(--ink-2);margin-top:4px;white-space:nowrap}
+.window{margin:14px 0 0 38px}
+.track{position:relative;height:6px;border-radius:99px;background:var(--sunken)}
+.track b{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.track i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 3px currentColor}
+.window-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:7px}
+.open-hint{display:flex;align-items:center;gap:6px;margin:12px 0 0 38px;padding:9px 12px;border-radius:var(--r-sm);background:var(--sunken);font-size:13px;color:var(--ink-2);font-weight:500}
+.open-hint svg{width:15px;height:15px}
+.group-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:22px 4px 10px}
+.group-h .cnt{font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--sunken)}
+.stack{display:grid;gap:10px}
+
+/* 예약 */
+.pass{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);position:relative}
+.pass-top{padding:18px 20px 16px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:16px}
+.iata{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.route-line{display:flex;align-items:center;gap:8px;color:var(--terra-500)}
+.route-line span{flex:1;border-top:1.5px dashed var(--line-strong)}
+.route-line svg{width:20px;height:20px}
+.pass-times{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+.pass-times .r{text-align:right}
+.pass-cut{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.pass-cut::before,.pass-cut::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.pass-cut::before{left:-29px} .pass-cut::after{right:-29px}
+.pass-bottom{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:14px 20px 18px;font-size:13px}
+.pass-bottom .val{font-weight:600}
+.stay{padding:18px}
+.city-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:italic 600 20px var(--serif);flex-shrink:0}
+.stay-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.time-tile{background:var(--sunken);border-radius:var(--r-md);padding:11px 13px}
+.time-tile .v{font-size:17px}
+.time-tile .sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.actions .btn{padding:0 8px;width:100%}
+.mini{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.mini .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.mini .t{font-size:16px;font-weight:700}
+.mini .s{font-size:13px;color:var(--muted);margin-top:2px}
+.month-h{font-size:13px;font-weight:700;color:var(--muted);margin:22px 4px 10px}
+
+/* 일정 */
+.city-head{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-top:6px}
+.city-head svg.stamp{width:92px;height:70px;flex-shrink:0}
+.day{margin-top:14px}
+.day-h{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px}
+.day-h .n{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.day-h .w{font-size:14px;font-weight:600;color:var(--ink-2)}
+.day-h .tag2{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.slot{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start}
+.slot+.slot{margin-top:8px}
+.slot .time{font-size:13px;font-weight:700;color:var(--ink-2);padding-top:15px;text-align:right}
+.item{padding:13px 14px;display:flex;align-items:center;gap:12px}
+.item .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.item .ic svg{width:19px;height:19px}
+.item .t{font-size:15px;font-weight:700}
+.item .s{font-size:12px;color:var(--muted);margin-top:2px}
+.memo{margin-top:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;color:var(--ink-2);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.memo svg{width:16px;height:16px;margin-top:2px;flex-shrink:0;color:var(--muted)}
+.memo.empty{color:var(--muted)}
+.idea{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* 지도 화면 */
+.map-scr{position:absolute;inset:0;padding-bottom:0}
+.map{position:absolute;inset:0}
+.map-top{position:absolute;top:50px;left:0;right:0;z-index:900;padding:6px 16px;display:grid;gap:8px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:950;background:var(--paper);border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(34,30,25,.14);padding:10px 16px 118px}
+.grab{width:40px;height:5px;border-radius:99px;background:var(--line-strong);margin:0 auto 12px}
+.place-row{display:flex;align-items:center;gap:12px;padding:10px 4px}
+.place-row+.place-row{border-top:1px solid var(--line)}
+.p-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.p-ic svg{width:17px;height:17px}
+.pin{width:32px;height:32px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.22);border:2.5px solid #fff}
+.pin svg{transform:rotate(45deg);width:14px;height:14px;color:#fff}
+.pin.big{width:42px;height:42px}
+.pin.big svg{width:18px;height:18px}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-tile-pane{filter:saturate(.5) sepia(.2) brightness(1.04) contrast(.95)}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.7)!important}
+
+/* PC */
+.desk{width:1280px;height:820px;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px rgba(0,0,0,.18);display:grid;grid-template-columns:232px 1fr 340px;overflow:hidden}
+.side{padding:28px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.side .logo{font:500 24px/1.05 var(--serif);letter-spacing:-.02em;padding:0 10px 22px}
+.side .logo em{font-style:italic;color:var(--terra-500)}
+.nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav svg{width:20px;height:20px}
+.nav.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.nav .cnt{margin-left:auto;font-size:12px;font-weight:700;background:var(--sunken);border-radius:99px;padding:2px 8px}
+.sync{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:0 12px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.main{padding:28px 32px;overflow:hidden}
+.aside{padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.seg{display:flex;background:var(--sunken);border-radius:999px;padding:4px}
+.seg button{flex:1;height:38px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.seg button span{font-weight:600;color:var(--muted);margin-left:4px}
+.chips{display:flex;gap:8px;overflow:hidden;margin-top:14px}
+.chip.on{background:var(--ink)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px}
+.prog .n{font-size:22px;font-weight:800}
+.prog .bar2{flex:1;height:8px;border-radius:999px;background:var(--sunken);overflow:hidden}
+.prog .bar2 b{display:block;height:100%;background:var(--ok);border-radius:999px}
+.grp{font-size:13px;font-weight:700;color:var(--ink-2);margin:22px 4px 10px}
+.grp span{color:var(--muted);font-weight:600;margin-left:4px}
+.dish{display:flex;gap:12px;padding:10px;align-items:flex-start;margin-bottom:10px}
+.dish .ph{width:84px;height:84px;border-radius:14px;background:var(--sunken) center/cover;flex:none;display:grid;place-items:center;color:var(--muted)}
+.dish .ph svg{width:26px;height:26px}
+.dish .b{flex:1;min-width:0;padding-top:2px}
+.dish .nm{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.dish .lc{font-size:12px;color:var(--muted);margin-top:1px}
+.dish .w{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.tag{height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center}
+.ck{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line-strong);color:transparent;margin-top:2px}
+.ck svg{width:17px;height:17px;stroke-width:3}
+.ck.on{background:var(--ok);box-shadow:none;color:#fff}
+.fs-bg{position:absolute;inset:0;background:rgba(34,30,25,.4)}
+.fs{position:absolute;left:0;right:0;bottom:0;top:56px;background:var(--paper);border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column}
+.fs .hero-img{height:190px;background:var(--sunken) center/cover;position:relative}
+.fs .hero-img small{position:absolute;right:10px;bottom:8px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fs .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.fs .x svg{width:19px;height:19px}
+.fs .in{padding:18px 20px;overflow:hidden;flex:1}
+.tip{display:flex;gap:10px;background:var(--warn-bg);border-radius:var(--r-md);padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.tip svg{width:18px;height:18px;color:var(--warn);flex:none;margin-top:1px}
+.tip b{display:block;color:var(--warn);font-size:12px;margin-bottom:2px}
+.spot{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.spot:last-child{border:0}
+.spot .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.spot .ic svg{width:18px;height:18px}
+.spot .t{font-size:14px;font-weight:700}
+.spot .s{font-size:12px;color:var(--muted);margin-top:1px}
+.spot > svg{width:18px;height:18px;color:var(--muted);margin-left:auto}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 20px 30px;background:var(--paper)}
+.pc{width:1180px;background:var(--paper);border-radius:20px;box-shadow:var(--sh-2);padding:36px 40px 44px}
+.pc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc .dish{margin:0}
+.home-card{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.stack{display:flex}
+.stack i{width:40px;height:40px;border-radius:50%;background:var(--sunken) center/cover;box-shadow:0 0 0 3px var(--surface);margin-left:-10px}
+.stack i:first-child{margin-left:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="page-h">음식 화면 시안</h1>
+  <p class="page-p">나라별로 꼭 먹어 볼 음식 27가지. 사진은 위키백과에서 가져오고 출처를 작게 표시해요. 체크는 둘이 함께 쓰는 기록이라 한 사람이 체크하면 둘 다 보여요.</p>
+
+  <div class="board">
+    <div>
+      <div class="slot-l">음식<span>목록</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></i></div>
+        <div class="scr">
+          <div style="margin:10px 4px 16px"><div class="h1">꼭 먹어 볼 음식</div></div>
+          <div class="seg"><button class="on">스페인<span>15</span></button><button>포르투갈<span>12</span></button></div>
+          <div class="chips"><span class="chip on">전체</span><span class="chip">바르셀로나</span><span class="chip">마드리드</span><span class="chip">말라가</span></div>
+          <div class="card prog"><div><div class="k">먹어 본 음식</div><div class="n tnum">4<span style="font-size:15px;color:var(--muted);font-weight:600"> / 15</span></div></div><div class="bar2"><b style="width:27%"></b></div></div>
+          <div id="list-a"></div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><i data-lucide="house"></i>홈</div><div class="tab"><i data-lucide="calendar-days"></i>일정</div><div class="tab"><i data-lucide="ticket"></i>예약</div><div class="tab"><i data-lucide="list-checks"></i>할 일</div><div class="tab"><i data-lucide="map"></i>지도</div><div class="tab"><i data-lucide="wallet"></i>가계부</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="slot-l">음식<span>상세</span></div>
+      <div class="phone" style="padding-bottom:0">
+        <div class="status"><span>9:41</span></div>
+        <div class="fs-bg"></div>
+        <div class="fs">
+          <div class="hero-img" id="hero"><div class="x"><i data-lucide="x"></i></div><small>사진 위키백과</small></div>
+          <div class="in">
+            <div class="row" style="justify-content:space-between;align-items:flex-start">
+              <div><div style="font-size:22px;font-weight:800;letter-spacing:-.03em">빠에야</div><div class="k" style="margin-top:2px">Paella</div></div>
+              <div class="tags" style="margin-top:4px" id="hero-tags"></div>
+            </div>
+            <p style="font-size:14px;line-height:1.6;color:var(--ink-2);margin-top:12px">넓은 팬에 쌀과 해산물이나 고기를 넣고 졸여 만든 쌀 요리예요. 원래 발렌시아 음식이지만 바르셀로나 바닷가 식당에서도 많이 먹어요.</p>
+            <div class="tip"><i data-lucide="lightbulb"></i><div><b>알아 두면 좋아요</b>스페인 사람들은 빠에야를 주로 점심에 먹어요. 보통 2인분부터 주문받아요.</div></div>
+            <div class="grp" style="margin-top:20px">여기서 먹어 볼 수 있어요<span>2</span></div>
+            <div class="card">
+              <div class="spot"><div class="ic" style="background:#F9E3DC;color:#B2457A"><i data-lucide="utensils"></i></div><div><div class="t">칸 솔레</div><div class="s">바르셀로나, 1인 50~70유로</div></div><i data-lucide="chevron-right"></i></div>
+              <div class="spot"><div class="ic" style="background:#F9E3DC;color:#B2457A"><i data-lucide="utensils"></i></div><div><div class="t">세트 포르테스</div><div class="s">바르셀로나, 1인 40~60유로</div></div><i data-lucide="chevron-right"></i></div>
+            </div>
+          </div>
+          <div class="foot"><button class="btn btn-outline"><i data-lucide="map"></i>지도에서 보기</button><button class="btn btn-dark"><i data-lucide="check"></i>먹어 봤어요</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="slot-l">홈<span>들어가는 곳</span></div>
+      <div class="phone" style="min-height:0;height:300px;padding:0">
+        <div class="status"><span>9:41</span></div>
+        <div class="scr">
+          <div class="sec-t"><h3>꼭 먹어 볼 음식</h3><a href="#">전체<i data-lucide="chevron-right"></i></a></div>
+          <div class="card home-card"><div class="stack" id="stack"></div><div><div style="font-weight:700">27가지 중 4가지 먹어 봤어요</div><div class="k" style="margin-top:2px">스페인 15, 포르투갈 12</div></div></div>
+          <p class="k" style="margin:14px 4px 0;line-height:1.5">지도에서 맛집을 열면 추천 메뉴 옆에도 이 음식으로 가는 링크가 붙어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div>
+      <div class="slot-l">음식<span>PC</span></div>
+      <div class="pc">
+        <div class="row" style="justify-content:space-between">
+          <div class="h1" style="font-size:28px">꼭 먹어 볼 음식</div>
+          <div class="seg" style="width:300px"><button>스페인<span>15</span></button><button class="on">포르투갈<span>12</span></button></div>
+        </div>
+        <div id="list-pc"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DISHES = [ { "id": "es-paella", "country": "ES", "kind": "식사", "name": "빠에야", "nameLocal": "Paella", "what": "넓은 팬에 쌀과 해산물이나 고기를 넣고 졸여 만든 쌀 요리예요. 원래 발렌시아 음식이지만 바르셀로나 바닷가 식당에서도 많이 먹어요.", "where": [ "bcn", "any" ], "tip": "스페인 사람들은 빠에야를 주로 점심에 먹어요. 보통 2인분부터 주문받아요.", "wikiTitle": "Paella" }, { "id": "es-jamon-iberico", "country": "ES", "kind": "타파스와 간식", "name": "하몽 이베리코", "nameLocal": "Jamón ibérico", "what": "이베리코 흑돼지 뒷다리를 소금에 절여 오래 말린 햄이에요. 얇게 썰어서 그냥 먹어도 고소하고 기름이 사르르 녹아요.", "where": [ "any" ], "tip": "도토리를 먹여 키운 최고 등급은 'bellota'라고 적혀 있어요.", "wikiTitle": "Jamón ibérico" }, { "id": "es-tortilla", "country": "ES", "kind": "타파스와 간식", "name": "또르띠야 데 빠따따스", "nameLocal": "Tortilla de patatas", "what": "감자와 달걀로 두툼하게 부친 스페인식 오믈렛이에요. 바에서 한 조각씩 파는 가장 기본적인 타파스예요.", "where": [ "any" ], "tip": "한 조각만 시키고 싶으면 'un pincho de tortilla'라고 하면 돼요.", "wikiTitle": "Spanish omelette" }, { "id": "es-patatas-bravas", "country": "ES", "kind": "타파스와 간식", "name": "빠따따스 브라바스", "nameLocal": "Patatas bravas", "what": "깍둑 썬 감자튀김에 매콤한 브라바 소스를 뿌린 타파스예요. 마요네즈 같은 알리올리를 같이 올려 주는 곳도 많아요.", "where": [ "mad", "bcn" ], "tip": "맥주 한 잔이랑 같이 시키기 좋은 첫 안주예요.", "wikiTitle": "Patatas bravas" }, { "id": "es-pa-amb-tomaquet", "country": "ES", "kind": "타파스와 간식", "name": "판 콘 토마테", "nameLocal": "Pa amb tomàquet", "what": "구운 빵에 잘 익은 토마토를 문질러 바르고 올리브유와 소금을 뿌린 카탈루냐식 빵이에요. 단순한데 자꾸 손이 가는 맛이에요.", "where": [ "bcn" ], "tip": "하몽이나 치즈를 올려 먹으면 한 끼 식사가 돼요.", "wikiTitle": "Pa amb tomàquet" }, { "id": "es-bomba", "country": "ES", "kind": "타파스와 간식", "name": "봄바", "nameLocal": "Bomba", "what": "으깬 감자 안에 다진 고기를 넣고 튀긴 다음 알리올리와 매운 소스를 얹은 바르셀로네타 명물이에요. 1944년부터 이어온 바 '라 코바 푸마다'에서 처음 만들었다고 알려져 있어요.", "where": [ "bcn" ], "tip": "바르셀로네타 해변 근처 바에서 맥주와 함께 먹어 보세요.", "wikiTitle": "" }, { "id": "es-crema-catalana", "country": "ES", "kind": "디저트와 빵", "name": "크레마 카탈라나", "nameLocal": "Crema catalana", "what": "부드러운 커스터드 위에 설탕을 뿌려 불로 그을린 카탈루냐 디저트예요. 크렘 브륄레랑 비슷한데 레몬과 계피 향이 나요.", "where": [ "bcn" ], "tip": "숟가락으로 위에 바삭한 설탕층을 톡 깨서 드세요.", "wikiTitle": "Crema catalana" }, { "id": "es-bocadillo-de-calamares", "country": "ES", "kind": "타파스와 간식", "name": "오징어 샌드위치", "nameLocal": "Bocadillo de calamares", "what": "바게트에 오징어 튀김을 가득 끼운 마드리드 대표 길거리 음식이에요. 2017년에 마드리드 지역 미식 문화유산 목록에도 올랐어요.", "where": [ "mad" ], "tip": "마요르 광장 주변 골목 바들이 특히 유명하고 가격도 저렴한 편이에요.", "wikiTitle": "Squid sandwich" }, { "id": "es-cocido-madrileno", "country": "ES", "kind": "식사", "name": "꼬시도 마드릴레뇨", "nameLocal": "Cocido madrileño", "what": "병아리콩과 고기, 채소를 오래 끓인 마드리드식 스튜예요. 국물에 면을 넣은 수프, 병아리콩과 채소, 고기 순서로 세 번에 나눠 나와요.", "where": [ "mad" ], "tip": "원래 겨울 음식이라 5월엔 메뉴에서 빠지는 곳도 있으니 미리 확인해 보세요.", "wikiTitle": "Cocido madrileño" }, { "id": "es-churros-con-chocolate", "country": "ES", "kind": "디저트와 빵", "name": "추로스 콘 초콜라테", "nameLocal": "Churros con chocolate", "what": "갓 튀긴 추로스를 걸쭉한 핫초코에 찍어 먹는 스페인식 간식이에요. 마드리드에선 아침이나 밤늦게 먹는 사람이 많아요.", "where": [ "mad", "any" ], "tip": "더 굵고 폭신한 '포라스(porras)'도 같이 시켜서 비교해 보세요.", "wikiTitle": "Churro" }, { "id": "es-espetos-de-sardinas", "country": "ES", "kind": "식사", "name": "에스페토", "nameLocal": "Espetos de sardinas", "what": "정어리를 꼬챙이에 꽂아 해변 모래 위 숯불에 구운 말라가 명물이에요. 현지에선 이름에 'r'이 없는 5~8월이 가장 맛있는 시기라고 해요.", "where": [ "agp" ], "tip": "해변 식당 '치링기토'에서 바다 보며 먹는 게 정석이에요.", "wikiTitle": "Espeto" }, { "id": "es-fritura-malaguena", "country": "ES", "kind": "식사", "name": "말라가식 생선튀김", "nameLocal": "Fritura malagueña (pescaíto frito)", "what": "멸치, 오징어, 작은 생선을 밀가루만 살짝 묻혀 바삭하게 튀겨낸 모둠 튀김이에요. 레몬을 뿌려 뜨거울 때 먹어요.", "where": [ "agp" ], "tip": "식초에 절인 멸치 '보케로네스 엔 비나그레'도 같이 시켜 보세요.", "wikiTitle": "Pescado frito" }, { "id": "es-porra-antequerana", "country": "ES", "kind": "식사", "name": "포라 안테케라나", "nameLocal": "Porra antequerana", "what": "토마토와 빵, 피망, 올리브유를 갈아 만든 말라가 지방의 차가운 수프예요. 살모레호보다 걸쭉하고 참치와 삶은 달걀을 얹어 먹어요.", "where": [ "agp" ], "tip": "더운 날 점심 첫 접시로 시원하게 먹기 좋아요.", "wikiTitle": "Porra antequerana" }, { "id": "es-vermut", "country": "ES", "kind": "음료", "name": "베르무트", "nameLocal": "Vermut", "what": "허브와 향신료를 넣은 달콤쌉싸름한 와인이에요. 주말 점심 전에 올리브 같은 가벼운 안주와 한 잔 하는 게 마드리드식 문화예요.", "where": [ "mad", "bcn" ], "tip": "오래된 바에서는 통에서 바로 따라 주는 'vermut de grifo'를 시켜 보세요.", "wikiTitle": "Vermouth" }, { "id": "es-tinto-de-verano", "country": "ES", "kind": "음료", "name": "띤또 데 베라노", "nameLocal": "Tinto de verano", "what": "레드와인에 레몬 탄산수를 섞은 시원한 음료예요. 상그리아보다 가볍고 현지인들이 더 즐겨 마셔요.", "where": [ "any" ], "tip": "말라가 해변에서 생선 요리와 같이 마시기 좋아요.", "wikiTitle": "Tinto de verano" }, { "id": "pt-pastel-de-nata", "country": "PT", "kind": "디저트와 빵", "name": "에그타르트", "nameLocal": "Pastel de nata", "what": "바삭한 페이스트리 안에 부드러운 커스터드를 채워 구운 포르투갈 대표 디저트예요. 리스본 벨렝 지구의 '파스테이스 드 벨렝'이 원조로 유명해요.", "where": [ "lis", "any" ], "tip": "따뜻할 때 계피 가루와 슈가파우더를 뿌려 먹어 보세요.", "wikiTitle": "Pastel de nata" }, { "id": "pt-francesinha", "country": "PT", "kind": "식사", "name": "프란세지냐", "nameLocal": "Francesinha", "what": "빵 사이에 햄, 소시지, 스테이크를 겹겹이 넣고 치즈로 덮은 뒤 맥주가 들어간 토마토 소스를 부은 포르투 명물이에요. 감자튀김이 거의 항상 같이 나와요.", "where": [ "opo" ], "tip": "양이 정말 많으니 두 명이면 하나 시켜 나눠 먹어도 돼요. 달걀프라이를 올리면 '에스페시알'이에요.", "wikiTitle": "Francesinha" }, { "id": "pt-tripas-a-moda-do-porto", "country": "PT", "kind": "식사", "name": "포르투식 곱창 스튜", "nameLocal": "Tripas à moda do Porto", "what": "소 곱창과 흰 강낭콩, 소시지, 당근을 푹 끓여 밥과 함께 먹는 포르투 전통 요리예요. 포르투 사람들을 '트리페이루스(곱창 먹는 사람)'라고 부를 만큼 상징적인 음식이에요.", "where": [ "opo" ], "tip": "내장 요리에 거부감이 없다면 포르투에서 꼭 도전해 보세요.", "wikiTitle": "Tripas à moda do Porto" }, { "id": "pt-bifana", "country": "PT", "kind": "타파스와 간식", "name": "비파나", "nameLocal": "Bifana", "what": "화이트와인과 마늘 양념에 졸인 얇은 돼지고기를 빵에 끼운 샌드위치예요. 싸고 빨리 나와서 현지인들이 간단히 끼니를 때울 때 자주 먹어요.", "where": [ "lis", "opo" ], "tip": "머스터드를 뿌려 맥주 한 잔과 같이 먹어 보세요.", "wikiTitle": "Bifana" }, { "id": "pt-sardinhas-assadas", "country": "PT", "kind": "식사", "name": "정어리 구이", "nameLocal": "Sardinhas assadas", "what": "통정어리에 굵은소금을 뿌려 숯불에 구운 리스본의 여름 음식이에요. 6월 산투 안토니우 축제 때 거리 곳곳에서 구워 먹어요.", "where": [ "lis" ], "tip": "정어리 제철은 6월부터라 5월에는 아직 조금 이른 편이에요.", "wikiTitle": "Sardines as food" }, { "id": "pt-bacalhau-a-bras", "country": "PT", "kind": "식사", "name": "바칼라우 아 브라스", "nameLocal": "Bacalhau à Brás", "what": "잘게 찢은 소금 대구와 얇은 감자튀김을 달걀로 부드럽게 볶은 요리예요. 포르투갈 사람들이 사랑하는 대구 요리 중에서도 처음 먹기 가장 편해요.", "where": [ "lis", "any" ], "tip": "짭짤한 편이라 화이트와인이나 비뉴 베르드와 잘 어울려요.", "wikiTitle": "Bacalhau à Brás" }, { "id": "pt-polvo-a-lagareiro", "country": "PT", "kind": "식사", "name": "문어 구이", "nameLocal": "Polvo à lagareiro", "what": "부드럽게 삶은 문어를 올리브유와 마늘을 듬뿍 둘러 오븐에 구운 요리예요. 주먹으로 눌러 으깬 작은 감자가 같이 나와요.", "where": [ "any" ], "tip": "", "wikiTitle": "Polvo à lagareiro" }, { "id": "pt-caldo-verde", "country": "PT", "kind": "식사", "name": "칼두 베르드", "nameLocal": "Caldo verde", "what": "감자 수프에 가늘게 썬 케일을 넣고 초리소 한 조각을 얹은 포르투갈 국민 수프예요. 담백하고 따뜻해서 속이 편해요.", "where": [ "opo", "any" ], "tip": "식사 전에 가볍게 첫 접시로 시키기 좋아요.", "wikiTitle": "Caldo verde" }, { "id": "pt-arroz-de-marisco", "country": "PT", "kind": "식사", "name": "해물밥", "nameLocal": "Arroz de marisco", "what": "새우, 조개, 게 같은 해산물을 토마토 국물에 넣고 밥을 촉촉하게 끓인 요리예요. 빠에야보다 국물이 자작해서 한국 사람 입맛에도 잘 맞아요.", "where": [ "lis", "opo" ], "tip": "보통 2인분 냄비로 나오니 둘이 나눠 먹기 좋아요.", "wikiTitle": "Arroz de marisco" }, { "id": "pt-port-wine", "country": "PT", "kind": "음료", "name": "포트와인", "nameLocal": "Vinho do Porto", "what": "발효 중에 브랜디를 넣어 달콤하고 도수가 높은 포르투갈 주정강화 와인이에요. 강 건너 빌라 노바 드 가이아에 와인 저장고들이 모여 있어요.", "where": [ "opo" ], "tip": "와이너리 투어를 하면 시음이 포함된 경우가 많아요.", "wikiTitle": "Port wine" }, { "id": "pt-ginjinha", "country": "PT", "kind": "음료", "name": "진지냐", "nameLocal": "Ginjinha", "what": "신맛 나는 체리를 브랜디에 담가 설탕을 넣은 리스본 전통 체리주예요. 호시우 광장 근처 작은 가게에서 서서 한 잔 마시는 게 정석이에요.", "where": [ "lis" ], "tip": "체리를 넣을지 물어보면 넣을 땐 'com elas', 뺄 땐 'sem elas'라고 하면 돼요.", "wikiTitle": "Ginjinha" }, { "id": "pt-vinho-verde", "country": "PT", "kind": "음료", "name": "비뉴 베르드", "nameLocal": "Vinho Verde", "what": "포르투갈 북부 미뉴 지방에서 만드는 가볍고 상큼한 와인이에요. 살짝 기포가 느껴져서 해산물 요리와 잘 어울려요.", "where": [ "opo", "any" ], "tip": "차갑게 마셔야 맛있어요.", "wikiTitle": "Vinho Verde" } ]
+const CITY = { bcn: ['바르셀로나', '#FCE7DD', '#9A3A16'], mad: ['마드리드', '#F8E0E1', '#8A2129'], opo: ['포르투', '#E1EAF6', '#1F4478'], lis: ['리스본', '#FBEFD2', '#7D5A0E'], agp: ['말라가', '#DDF0ED', '#1C6359'], any: ['어디서나', '#F1EBE1', '#4E463D'] }
+const EATEN = new Set(['es-tortilla', 'es-patatas-bravas', 'es-pa-amb-tomaquet', 'es-crema-catalana', 'pt-pastel-de-nata'])
+const KINDS = ['식사', '타파스와 간식', '디저트와 빵', '음료']
+const tags = (d) => d.where.map((c) => `<span class="tag" style="background:${CITY[c][1]};color:${CITY[c][2]}">${CITY[c][0]}</span>`).join('')
+const card = (d) => `<div class="card dish"><div class="ph" data-wiki="${d.wikiTitle}"><i data-lucide="utensils"></i></div><div class="b"><div class="nm">${d.name}</div><div class="lc">${d.nameLocal}</div><div class="w">${d.what}</div><div class="tags">${tags(d)}</div></div><div class="ck ${EATEN.has(d.id) ? 'on' : ''}"><i data-lucide="check"></i></div></div>`
+function render(el, country, grid) {
+  const list = DISHES.filter((d) => d.country === country)
+  el.innerHTML = KINDS.map((k) => {
+    const items = list.filter((d) => d.kind === k)
+    if (!items.length) return ''
+    return `<div class="grp">${k}<span>${items.length}</span></div>${grid ? `<div class="grid">${items.map(card).join('')}</div>` : items.map(card).join('')}`
+  }).join('')
+}
+render(document.getElementById('list-a'), 'ES')
+render(document.getElementById('list-pc'), 'PT', true)
+document.getElementById('hero-tags').innerHTML = tags(DISHES[0])
+document.getElementById('stack').innerHTML = ['Paella', 'Pastel de nata', 'Francesinha', 'Jamón ibérico'].map((t) => `<i data-wiki="${t}"></i>`).join('')
+const cache = {}
+async function photo(title) {
+  if (!title) return null
+  cache[title] ??= fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`).then((r) => r.json()).then((j) => j.thumbnail?.source?.replace(/\/\d+px-/, '/500px-')).catch(() => null)
+  return cache[title]
+}
+document.querySelectorAll('[data-wiki]').forEach(async (el) => {
+  const src = await photo(el.dataset.wiki)
+  if (src) { el.style.backgroundImage = `url(${src})`; el.innerHTML = '' }
+})
+photo('Paella').then((s) => s && (document.getElementById('hero').style.backgroundImage = `url(${s.replace('/500px-', '/960px-')})`))
+lucide.createIcons()
+</script>
+</body>
+</html>
