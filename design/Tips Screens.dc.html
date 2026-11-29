@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>여행 팁 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --paper:#F6F1E9; --surface:#FFFFFF; --sunken:#F1EBE1; --line:#E9E0D3; --line-strong:#D8CBB8;
+  --ink:#221E19; --ink-2:#4E463D; --muted:#73695C; --stroke:rgba(34,30,25,.20);
+  --terra-50:#FBF0E9; --terra-100:#F6DCCD; --terra-300:#E7A283; --terra-500:#C65A2E; --terra-600:#A9471F;
+  --azul-500:#22508F;
+  --ok:#3F7A44; --ok-bg:#E6F0E2; --warn:#A2700F; --warn-bg:#FBF0D6; --danger:#BE3A2A; --danger-bg:#FBE6E1;
+  --c-bcn:#E2683C; --c-bcn-bg:#FCE7DD; --c-bcn-fg:#9A3A16;
+  --c-mad:#B3343C; --c-mad-bg:#F8E0E1; --c-mad-fg:#8A2129;
+  --c-opo:#2C5DA3; --c-opo-bg:#E1EAF6; --c-opo-fg:#1F4478;
+  --c-lis:#E0A42A; --c-lis-bg:#FBEFD2; --c-lis-fg:#7D5A0E;
+  --c-agp:#2D8C80; --c-agp-bg:#DDF0ED; --c-agp-fg:#1C6359;
+  --land-es:#F3DCCB; --land-pt:#D9E4F2;
+  --serif:'Fraunces',Georgia,serif; --sans:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --sh-1:0 1px 2px rgba(34,30,25,.05),0 6px 20px rgba(34,30,25,.06);
+  --sh-2:0 2px 6px rgba(34,30,25,.06),0 18px 40px rgba(34,30,25,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7E0D5;color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none}
+.tnum{font-variant-numeric:tabular-nums}
+.page{max-width:1400px;margin:0 auto;padding:56px 32px 120px}
+.page-h{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.02em}
+.page-p{color:var(--ink-2);margin-top:8px;font-size:15px}
+.board{display:flex;flex-wrap:wrap;gap:40px 32px;margin-top:40px;align-items:flex-start}
+.slot-l{font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 12px 6px}
+.slot-l span{font-weight:500;color:var(--muted);margin-left:6px}
+
+.phone{width:390px;min-height:844px;background:var(--paper);border-radius:44px;box-shadow:0 0 0 10px #1c1a17,0 30px 60px rgba(0,0,0,.25);position:relative;overflow:hidden;padding-bottom:116px}
+.status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:600}
+.status i{display:flex;gap:6px}
+.status svg{width:17px;height:17px}
+.scr{padding:6px 16px 0}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;justify-content:space-around;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:24px;padding:10px 6px;box-shadow:var(--sh-2);z-index:1000}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);flex:1}
+.tab svg{width:22px;height:22px;stroke-width:1.9}
+.tab.on{color:var(--ink)}
+.tab.on svg{stroke-width:2.3}
+
+.eyebrow{font-size:12px;font-weight:700;color:var(--terra-600);letter-spacing:.02em}
+.h1{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.serif{font-family:var(--serif)}
+.k{font-size:12px;color:var(--muted);font-weight:500}
+.v{font-size:17px;font-weight:700;margin-top:2px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;margin:26px 4px 12px}
+.sec-t h3{font-size:17px;font-weight:700}
+.sec-t a{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;display:flex;align-items:center;gap:2px}
+.sec-t a svg{width:15px;height:15px}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.row{display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge svg{width:13px;height:13px}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-warn{background:var(--warn-bg);color:var(--warn)} .b-danger{background:var(--danger-bg);color:var(--danger)} .b-mute{background:var(--sunken);color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:600 14px var(--sans);white-space:nowrap;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--terra-500);color:#fff;box-shadow:0 6px 16px rgba(198,90,46,.28)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-soft{background:var(--sunken);color:var(--ink)}
+.btn-outline{background:var(--surface);color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+.btn-sm{height:34px;padding:0 13px;font-size:13px}
+.btn-sm svg{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--stroke);white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.chip i.dot{width:8px;height:8px;border-radius:50%}
+.chip svg{width:15px;height:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+
+/* 홈 */
+.hero{padding:8px 4px 4px}
+.hero-title{font:500 34px/1.05 var(--serif);letter-spacing:-.02em;margin-top:8px}
+.hero-title em{font-style:italic;color:var(--terra-500)}
+.hero-meta{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.dday-big{font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:.9;color:var(--terra-500)}
+.summary{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:20px;box-shadow:var(--sh-2)}
+.summary .s-l{font-size:13px;color:rgba(255,255,255,.62)}
+.summary .s-n{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.summary .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
+.summary .bar b{display:block;height:100%;background:var(--terra-300);border-radius:99px}
+.next{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.08)}
+.next svg{width:18px;height:18px;color:var(--terra-300)}
+.next .t{font-size:14px;font-weight:600}
+.next .s{font-size:12px;color:rgba(255,255,255,.6);margin-top:1px}
+.next .d{margin-left:auto;font-size:17px;font-weight:800}
+
+/* 캘린더 */
+.calendar{padding:16px 12px 6px}
+.dows,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dows div{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:6px}
+.dows div:last-child{color:var(--danger)}
+.week{grid-template-rows:auto 26px 26px;row-gap:5px;padding:8px 0 10px}
+.week+.week{border-top:1px solid var(--line)}
+.date{grid-row:1;text-align:center;font-size:14px;font-weight:700;line-height:28px}
+.date span{display:inline-block;min-width:28px;height:28px;padding:0 4px;border-radius:999px}
+.date.out{color:var(--muted);font-weight:500}
+.date.sun{color:var(--danger)}
+.date.today span{background:var(--ink);color:#fff}
+.stay-pill{grid-row:2;margin:0 2px;border-radius:8px;display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.stay-pill.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.stay-pill.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.stay-pill small{font-weight:500;opacity:.85;margin-left:4px;font-size:12px}
+.evt{grid-row:3;display:flex;justify-content:center;align-items:center;gap:2px;min-width:0}
+.evt svg{width:17px;height:17px;stroke-width:1.75;flex-shrink:0}
+.e-ok{color:var(--muted)} .e-need{color:var(--danger)} .e-tbd{color:var(--warn)}
+.cal-lg .week{grid-template-rows:auto 28px auto;padding:12px 0 14px;min-height:118px}
+.cal-lg .date{text-align:left;padding-left:8px;font-size:15px}
+.cal-lg .evt{flex-direction:column;align-items:stretch;gap:4px;padding:2px 6px 0;justify-content:flex-start}
+.cal-lg .evt div{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-lg .evt svg{width:15px;height:15px}
+.cal-lg .stay-pill{font-size:13px;margin:0 3px}
+
+/* 지도 일러스트 */
+.atlas{padding:10px 8px 4px;overflow:hidden}
+.atlas svg{display:block;width:100%;height:auto}
+.land{filter:drop-shadow(0 10px 14px rgba(120,80,40,.16))}
+
+/* 할 일 */
+.task{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:16px}
+.task-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.chk{width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--line-strong);display:grid;place-items:center;margin-top:1px}
+.chk.lock{box-shadow:none;background:var(--sunken);color:var(--ink-2)}
+.chk svg{width:15px;height:15px}
+.task .t{font-size:15px;font-weight:700;line-height:1.4}
+.task .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;background:var(--sunken);color:var(--ink-2);font-size:12px;font-weight:600}
+.tag svg{width:13px;height:13px}
+.dday{text-align:right}
+.dday .n{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dday .s{font-size:12px;color:var(--ink-2);margin-top:4px;white-space:nowrap}
+.window{margin:14px 0 0 38px}
+.track{position:relative;height:6px;border-radius:99px;background:var(--sunken)}
+.track b{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.track i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 3px currentColor}
+.window-l{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:7px}
+.open-hint{display:flex;align-items:center;gap:6px;margin:12px 0 0 38px;padding:9px 12px;border-radius:var(--r-sm);background:var(--sunken);font-size:13px;color:var(--ink-2);font-weight:500}
+.open-hint svg{width:15px;height:15px}
+.group-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:22px 4px 10px}
+.group-h .cnt{font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--sunken)}
+.stack{display:grid;gap:10px}
+
+/* 예약 */
+.pass{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-2);position:relative}
+.pass-top{padding:18px 20px 16px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:16px}
+.iata{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.route-line{display:flex;align-items:center;gap:8px;color:var(--terra-500)}
+.route-line span{flex:1;border-top:1.5px dashed var(--line-strong)}
+.route-line svg{width:20px;height:20px}
+.pass-times{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+.pass-times .r{text-align:right}
+.pass-cut{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.pass-cut::before,.pass-cut::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.pass-cut::before{left:-29px} .pass-cut::after{right:-29px}
+.pass-bottom{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:14px 20px 18px;font-size:13px}
+.pass-bottom .val{font-weight:600}
+.stay{padding:18px}
+.city-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:italic 600 20px var(--serif);flex-shrink:0}
+.stay-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.time-tile{background:var(--sunken);border-radius:var(--r-md);padding:11px 13px}
+.time-tile .v{font-size:17px}
+.time-tile .sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.actions .btn{padding:0 8px;width:100%}
+.mini{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.mini .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.mini .t{font-size:16px;font-weight:700}
+.mini .s{font-size:13px;color:var(--muted);margin-top:2px}
+.month-h{font-size:13px;font-weight:700;color:var(--muted);margin:22px 4px 10px}
+
+/* 일정 */
+.city-head{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-top:6px}
+.city-head svg.stamp{width:92px;height:70px;flex-shrink:0}
+.day{margin-top:14px}
+.day-h{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px}
+.day-h .n{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.day-h .w{font-size:14px;font-weight:600;color:var(--ink-2)}
+.day-h .tag2{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.slot{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start}
+.slot+.slot{margin-top:8px}
+.slot .time{font-size:13px;font-weight:700;color:var(--ink-2);padding-top:15px;text-align:right}
+.item{padding:13px 14px;display:flex;align-items:center;gap:12px}
+.item .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.item .ic svg{width:19px;height:19px}
+.item .t{font-size:15px;font-weight:700}
+.item .s{font-size:12px;color:var(--muted);margin-top:2px}
+.memo{margin-top:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;color:var(--ink-2);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.memo svg{width:16px;height:16px;margin-top:2px;flex-shrink:0;color:var(--muted)}
+.memo.empty{color:var(--muted)}
+.idea{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* 지도 화면 */
+.map-scr{position:absolute;inset:0;padding-bottom:0}
+.map{position:absolute;inset:0}
+.map-top{position:absolute;top:50px;left:0;right:0;z-index:900;padding:6px 16px;display:grid;gap:8px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:950;background:var(--paper);border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(34,30,25,.14);padding:10px 16px 118px}
+.grab{width:40px;height:5px;border-radius:99px;background:var(--line-strong);margin:0 auto 12px}
+.place-row{display:flex;align-items:center;gap:12px;padding:10px 4px}
+.place-row+.place-row{border-top:1px solid var(--line)}
+.p-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.p-ic svg{width:17px;height:17px}
+.pin{width:32px;height:32px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.22);border:2.5px solid #fff}
+.pin svg{transform:rotate(45deg);width:14px;height:14px;color:#fff}
+.pin.big{width:42px;height:42px}
+.pin.big svg{width:18px;height:18px}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-tile-pane{filter:saturate(.5) sepia(.2) brightness(1.04) contrast(.95)}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.7)!important}
+
+/* PC */
+.desk{width:1280px;height:820px;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px rgba(0,0,0,.18);display:grid;grid-template-columns:232px 1fr 340px;overflow:hidden}
+.side{padding:28px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.side .logo{font:500 24px/1.05 var(--serif);letter-spacing:-.02em;padding:0 10px 22px}
+.side .logo em{font-style:italic;color:var(--terra-500)}
+.nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav svg{width:20px;height:20px}
+.nav.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.nav .cnt{margin-left:auto;font-size:12px;font-weight:700;background:var(--sunken);border-radius:99px;padding:2px 8px}
+.sync{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);padding:0 12px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.main{padding:28px 32px;overflow:hidden}
+.aside{padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.ttabs{display:flex;gap:16px;align-items:baseline;margin:10px 4px 14px}
+.ttabs span{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--muted)}
+.ttabs span.on{color:var(--ink)}
+.now{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--ink);color:#fff}
+.now .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.now .ic svg{width:20px;height:20px}
+.now .t{font-size:15px;font-weight:700}
+.now .s{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px}
+.sh{display:flex;align-items:center;gap:8px;margin:22px 4px 10px;font-size:15px;font-weight:800}
+.sh svg{width:18px;height:18px;color:var(--terra-500)}
+.mt{padding:14px 16px}
+.mt .row2{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px;margin-top:10px}
+.mt .lab{font-size:12px;font-weight:700;color:var(--ink-2)}
+.bar{position:relative;height:28px;border-radius:8px;background:var(--sunken);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10.5px;font-weight:700}
+.bar .meal{background:var(--terra-100);color:var(--terra-600)}
+.bar .shut{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(34,30,25,.08) 5px 7px);color:var(--muted)}
+.ticks{display:grid;grid-template-columns:52px 1fr;gap:8px;margin-top:6px}
+.ticks div{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.tip{display:flex;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.tip:last-child{border:0}
+.tip .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--sunken);color:var(--ink-2)}
+.tip .ic svg{width:17px;height:17px}
+.tip .t{font-size:14px;font-weight:700}
+.tip .s{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.5}
+.flag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:800;margin-left:6px;vertical-align:1px}
+.f-es{background:#F8E0E1;color:#8A2129}
+.f-pt{background:#E1EAF6;color:#1F4478}
+.f-warn{background:var(--warn-bg);color:var(--warn)}
+.ph{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ph:last-child{border:0}
+.ph .ko{font-size:12px;color:var(--muted)}
+.ph .lo{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.ph .pr{font-size:12.5px;color:var(--ink-2)}
+.ph .sp{grid-row:1/4;grid-column:2;align-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--stroke);color:var(--ink-2)}
+.ph .sp svg{width:16px;height:16px}
+.cap{max-width:390px;font-size:13px;color:var(--ink-2);line-height:1.6;margin:14px 4px 0}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="page-h">여행 팁 시안</h1>
+  <p class="page-p">할 일 탭에 "팁"을 더해요. 밥시간은 막대로 한눈에, 나머지는 주제별 카드로 모으고, 나라마다 다른 건 작은 국기색 태그로 표시해요.</p>
+
+  <div class="board">
+    <div>
+      <div class="slot-l">팁<span>위쪽</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span></div>
+        <div class="scr">
+          <div class="ttabs"><span>할 일</span><span>음식</span><span class="on">팁</span></div>
+          <div class="now"><div class="ic"><i data-lucide="clock"></i></div><div><div class="t">지금 마드리드 16:40</div><div class="s">식당 부엌이 쉬는 시간이에요. 배고프면 타파스 바나 시장으로</div></div></div>
+
+          <div class="sh"><i data-lucide="utensils"></i>밥시간</div>
+          <div class="card mt">
+            <div class="ticks"><span></span><div><span>8시</span><span>12</span><span>16</span><span>20</span><span>24</span></div></div>
+            <div class="row2"><span class="lab">스페인</span>
+              <div class="bar"><i class="meal" style="left:0%;width:12.5%">아침</i><i class="meal" style="left:37.5%;width:12.5%">점심</i><i class="shut" style="left:50%;width:25%">부엌 쉼</i><i class="meal" style="left:81.25%;width:12.5%">저녁</i></div></div>
+            <div class="row2"><span class="lab">포르투갈</span>
+              <div class="bar"><i class="meal" style="left:0%;width:12.5%">아침</i><i class="meal" style="left:28.1%;width:12.5%">점심</i><i class="shut" style="left:40.6%;width:28%">부엌 쉼</i><i class="meal" style="left:71.9%;width:12.5%">저녁</i></div></div>
+            <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:12px">스페인은 점심 14시, 저녁 21시부터가 기본이에요. 평일 점심 정식(메뉴 델 디아)이 15~20유로로 제일 알차요.</p>
+          </div>
+
+          <div class="sh"><i data-lucide="store"></i>쉬는 시간과 휴일</div>
+          <div class="card">
+            <div class="tip"><div class="ic"><i data-lucide="sun"></i></div><div><div class="t">시에스타<span class="flag f-es">스페인</span></div><div class="s">작은 가게는 14~17시쯤 닫아요. 말라가와 소도시는 더 그래요.</div></div></div>
+            <div class="tip"><div class="ic"><i data-lucide="calendar-x"></i></div><div><div class="t">일요일과 월요일</div><div class="s">스페인은 일요일에 상점이 많이 닫고, 두 나라 모두 월요일엔 박물관이 쉬어요.</div></div></div>
+            <div class="tip"><div class="ic" style="background:var(--danger-bg);color:var(--danger)"><i data-lucide="flag"></i></div><div><div class="t">우리 일정의 공휴일</div><div class="s">5/1 노동절, 5/2 마드리드 자치주의 날</div></div></div>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="tab"><i data-lucide="house"></i>홈</span><span class="tab"><i data-lucide="calendar-days"></i>일정</span><span class="tab"><i data-lucide="wallet"></i>예약</span><span class="tab on"><i data-lucide="list-checks"></i>할 일</span><span class="tab"><i data-lucide="map"></i>지도</span><span class="tab"><i data-lucide="receipt-text"></i>가계부</span></nav>
+      </div>
+      <p class="cap">맨 위 카드는 여행 중에만 나와요. 지금 있는 도시의 현지 시각을 보고 "부엌 쉬는 시간", "저녁 먹기 좋은 시간" 같은 한 줄을 띄워요. 여행 전에는 이 자리에 "포르투갈은 1시간 느려요"를 보여 줘요.</p>
+    </div>
+
+    <div>
+      <div class="slot-l">팁<span>아래로 내리면</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span></div>
+        <div class="scr">
+          <div class="sh" style="margin-top:6px"><i data-lucide="receipt-text"></i>식당에서</div>
+          <div class="card">
+            <div class="tip"><div class="ic" style="background:var(--warn-bg);color:var(--warn)"><i data-lucide="croissant"></i></div><div><div class="t">빵은 먹으면 돈을 내요<span class="flag f-pt">포르투갈</span></div><div class="s">앉으면 나오는 빵, 올리브(쿠베르)는 1인 2~5유로. 안 먹을 거면 치워 달라고 해요.</div></div></div>
+            <div class="tip"><div class="ic"><i data-lucide="hand"></i></div><div><div class="t">계산은 불러서</div><div class="s">먼저 갖다 주지 않아요. 손 들고 계산서를 달라고 해요.</div></div></div>
+            <div class="tip"><div class="ic"><i data-lucide="coins"></i></div><div><div class="t">팁은 선택</div><div class="s">좋았으면 잔돈이나 5~10% 정도면 충분해요.</div></div></div>
+          </div>
+
+          <div class="sh"><i data-lucide="footprints"></i>다닐 때</div>
+          <div class="card">
+            <div class="tip"><div class="ic" style="background:var(--danger-bg);color:var(--danger)"><i data-lucide="shield-alert"></i></div><div><div class="t">소매치기</div><div class="s">람블라스, 솔 광장, 리스본 28번 트램. 휴대폰은 테이블에 두지 말아요.</div></div></div>
+            <div class="tip"><div class="ic"><i data-lucide="credit-card"></i></div><div><div class="t">카드는 유로로 결제</div><div class="s">"원화로 결제할까요?"가 나오면 유로를 골라야 수수료가 덜 나와요.</div></div></div>
+            <div class="tip"><div class="ic"><i data-lucide="clock-3"></i></div><div><div class="t">포르투갈은 1시간 느려요</div><div class="s">마드리드에서 포르투로 가는 비행기 시간 볼 때 꼭 확인해요.</div></div></div>
+          </div>
+
+          <div class="sh"><i data-lucide="message-circle"></i>알아 두면 좋은 말</div>
+          <div class="card">
+            <div class="ph"><span class="ko">계산서 주세요<span class="flag f-es">스페인</span></span><span class="lo">La cuenta, por favor</span><span class="pr">라 쿠엔타, 포르 파보르</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
+            <div class="ph"><span class="ko">고마워요<span class="flag f-pt">포르투갈</span></span><span class="lo">Obrigado / Obrigada</span><span class="pr">오브리가두(남) / 오브리가다(여)</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
+          </div>
+        </div>
+        <nav class="tabbar"><span class="tab"><i data-lucide="house"></i>홈</span><span class="tab"><i data-lucide="calendar-days"></i>일정</span><span class="tab"><i data-lucide="wallet"></i>예약</span><span class="tab on"><i data-lucide="list-checks"></i>할 일</span><span class="tab"><i data-lucide="map"></i>지도</span><span class="tab"><i data-lucide="receipt-text"></i>가계부</span></nav>
+      </div>
+      <p class="cap">말 카드의 스피커를 누르면 휴대폰이 현지 발음으로 읽어 줘요(브라우저 음성 기능이라 인터넷 없이도 돼요). 커피 주문법도 같은 모양으로 넣어요.</p>
+    </div>
+  </div>
+</div>
+<script>lucide.createIcons()</script>
+</body>
+</html>
