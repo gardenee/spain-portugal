@@ -270,6 +270,11 @@ button{font:inherit;color:inherit;border:0;background:none}
 .ph .pr{font-size:12.5px;color:var(--ink-2)}
 .ph .sp{grid-row:1/4;grid-column:2;align-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--stroke);color:var(--ink-2)}
 .ph .sp svg{width:16px;height:16px}
+.seg{display:flex;background:var(--sunken);border-radius:999px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;height:36px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+.tchips{display:flex;gap:6px;overflow:hidden;margin:0 0 14px}
+.tchips .chip{height:32px;font-size:12.5px;padding:0 12px}
 .cap{max-width:390px;font-size:13px;color:var(--ink-2);line-height:1.6;margin:14px 4px 0}
 </style>
 </head>
@@ -285,6 +290,8 @@ button{font:inherit;color:inherit;border:0;background:none}
         <div class="status"><span>9:41</span></div>
         <div class="scr">
           <div class="ttabs"><span>할 일</span><span>음식</span><span class="on">팁</span></div>
+          <div class="seg"><button class="on">스페인</button><button>포르투갈</button></div>
+          <div class="tchips"><span class="chip on">전체</span><span class="chip">밥시간</span><span class="chip">휴일</span><span class="chip">식당</span><span class="chip">다닐 때</span><span class="chip">말</span></div>
           <div class="now"><div class="ic"><i data-lucide="clock"></i></div><div><div class="t">지금 마드리드 16:40</div><div class="s">식당 부엌이 쉬는 시간이에요. 배고프면 타파스 바나 시장으로</div></div></div>
 
           <div class="sh"><i data-lucide="utensils"></i>밥시간</div>
@@ -292,9 +299,7 @@ button{font:inherit;color:inherit;border:0;background:none}
             <div class="ticks"><span></span><div><span>8시</span><span>12</span><span>16</span><span>20</span><span>24</span></div></div>
             <div class="row2"><span class="lab">스페인</span>
               <div class="bar"><i class="meal" style="left:0%;width:12.5%">아침</i><i class="meal" style="left:37.5%;width:12.5%">점심</i><i class="shut" style="left:50%;width:25%">부엌 쉼</i><i class="meal" style="left:81.25%;width:12.5%">저녁</i></div></div>
-            <div class="row2"><span class="lab">포르투갈</span>
-              <div class="bar"><i class="meal" style="left:0%;width:12.5%">아침</i><i class="meal" style="left:28.1%;width:12.5%">점심</i><i class="shut" style="left:40.6%;width:28%">부엌 쉼</i><i class="meal" style="left:71.9%;width:12.5%">저녁</i></div></div>
-            <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:12px">스페인은 점심 14시, 저녁 21시부터가 기본이에요. 평일 점심 정식(메뉴 델 디아)이 15~20유로로 제일 알차요.</p>
+            <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:12px">점심 14시, 저녁 21시부터가 기본이에요. 16~20시엔 부엌이 쉬는 곳이 많아요. 평일 점심 정식(메뉴 델 디아)이 15~20유로로 제일 알차요.</p>
           </div>
 
           <div class="sh"><i data-lucide="store"></i>쉬는 시간과 휴일</div>
@@ -310,33 +315,30 @@ button{font:inherit;color:inherit;border:0;background:none}
     </div>
 
     <div>
-      <div class="slot-l">팁<span>아래로 내리면</span></div>
+      <div class="slot-l">팁<span>포르투갈, 식당만</span></div>
       <div class="phone">
         <div class="status"><span>9:41</span></div>
         <div class="scr">
-          <div class="sh" style="margin-top:6px"><i data-lucide="receipt-text"></i>식당에서</div>
+          <div class="ttabs"><span>할 일</span><span>음식</span><span class="on">팁</span></div>
+          <div class="seg"><button>스페인</button><button class="on">포르투갈</button></div>
+          <div class="tchips"><span class="chip">전체</span><span class="chip">밥시간</span><span class="chip">휴일</span><span class="chip on">식당</span><span class="chip">다닐 때</span><span class="chip">말</span></div>
+          <div class="sh" style="margin-top:2px"><i data-lucide="receipt-text"></i>식당에서</div>
           <div class="card">
             <div class="tip"><div class="ic" style="background:var(--warn-bg);color:var(--warn)"><i data-lucide="croissant"></i></div><div><div class="t">빵은 먹으면 돈을 내요<span class="flag f-pt">포르투갈</span></div><div class="s">앉으면 나오는 빵, 올리브(쿠베르)는 1인 2~5유로. 안 먹을 거면 치워 달라고 해요.</div></div></div>
             <div class="tip"><div class="ic"><i data-lucide="hand"></i></div><div><div class="t">계산은 불러서</div><div class="s">먼저 갖다 주지 않아요. 손 들고 계산서를 달라고 해요.</div></div></div>
             <div class="tip"><div class="ic"><i data-lucide="coins"></i></div><div><div class="t">팁은 선택</div><div class="s">좋았으면 잔돈이나 5~10% 정도면 충분해요.</div></div></div>
           </div>
 
-          <div class="sh"><i data-lucide="footprints"></i>다닐 때</div>
+          <div class="sh"><i data-lucide="coffee"></i>커피와 주문</div>
           <div class="card">
-            <div class="tip"><div class="ic" style="background:var(--danger-bg);color:var(--danger)"><i data-lucide="shield-alert"></i></div><div><div class="t">소매치기</div><div class="s">람블라스, 솔 광장, 리스본 28번 트램. 휴대폰은 테이블에 두지 말아요.</div></div></div>
-            <div class="tip"><div class="ic"><i data-lucide="credit-card"></i></div><div><div class="t">카드는 유로로 결제</div><div class="s">"원화로 결제할까요?"가 나오면 유로를 골라야 수수료가 덜 나와요.</div></div></div>
-            <div class="tip"><div class="ic"><i data-lucide="clock-3"></i></div><div><div class="t">포르투갈은 1시간 느려요</div><div class="s">마드리드에서 포르투로 가는 비행기 시간 볼 때 꼭 확인해요.</div></div></div>
-          </div>
-
-          <div class="sh"><i data-lucide="message-circle"></i>알아 두면 좋은 말</div>
-          <div class="card">
-            <div class="ph"><span class="ko">계산서 주세요<span class="flag f-es">스페인</span></span><span class="lo">La cuenta, por favor</span><span class="pr">라 쿠엔타, 포르 파보르</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
-            <div class="ph"><span class="ko">고마워요<span class="flag f-pt">포르투갈</span></span><span class="lo">Obrigado / Obrigada</span><span class="pr">오브리가두(남) / 오브리가다(여)</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
+            <div class="ph"><span class="ko">에스프레소 한 잔</span><span class="lo">Uma bica</span><span class="pr">우마 비카 (포르투에선 심발리누)</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
+            <div class="ph"><span class="ko">유리잔 카페라테</span><span class="lo">Um galão</span><span class="pr">웅 갈랑</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
+            <div class="ph"><span class="ko">계산서 주세요</span><span class="lo">A conta, por favor</span><span class="pr">아 콘타, 포르 파보르</span><span class="sp"><i data-lucide="volume-2"></i></span></div>
           </div>
         </div>
         <nav class="tabbar"><span class="tab"><i data-lucide="house"></i>홈</span><span class="tab"><i data-lucide="calendar-days"></i>일정</span><span class="tab"><i data-lucide="wallet"></i>예약</span><span class="tab on"><i data-lucide="list-checks"></i>할 일</span><span class="tab"><i data-lucide="map"></i>지도</span><span class="tab"><i data-lucide="receipt-text"></i>가계부</span></nav>
       </div>
-      <p class="cap">말 카드의 스피커를 누르면 휴대폰이 현지 발음으로 읽어 줘요(브라우저 음성 기능이라 인터넷 없이도 돼요). 커피 주문법도 같은 모양으로 넣어요.</p>
+      <p class="cap">나라를 고르면 그 나라 팁과 공통 팁이 함께 보여요. 여행 중에는 지금 있는 나라가 먼저 골라져 있어요. 말 카드의 스피커를 누르면 휴대폰이 현지 발음으로 읽어 줘요(브라우저 음성 기능이라 인터넷 없이도 돼요). 커피 주문법도 같은 모양으로 넣어요.</p>
     </div>
   </div>
 </div>
